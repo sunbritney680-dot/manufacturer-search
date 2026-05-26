@@ -1,0 +1,1317 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>中国礼品行业制造城市搜索</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+:root{
+  --primary:#0d9488;--primary-dark:#0f766e;--primary-light:#ccfbf1;
+  --accent:#f59e0b;--bg:#f0fdfa;--card:#fff;--text:#1e293b;--text-muted:#64748b;
+  --border:#e2e8f0;--shadow:0 4px 24px rgba(0,0,0,.08);
+}
+body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Hiragino Sans GB","Microsoft YaHei",sans-serif;background:var(--bg);color:var(--text);line-height:1.6}
+.header{background:linear-gradient(135deg,#0d9488 0%,#0f766e 50%,#115e59 100%);color:#fff;padding:40px 20px 50px;text-align:center;position:relative;overflow:hidden}
+.header::before{content:"";position:absolute;top:-50%;left:-50%;width:200%;height:200%;background:radial-gradient(circle,rgba(255,255,255,.06) 0%,transparent 70%);animation:pulse 8s ease-in-out infinite}
+@keyframes pulse{0%,100%{transform:scale(1)}50%{transform:scale(1.05)}}
+.header h1{font-size:2rem;font-weight:700;margin-bottom:8px;position:relative;z-index:1}
+.header p{font-size:1rem;opacity:.9;position:relative;z-index:1}
+.stats-bar{display:flex;justify-content:center;gap:32px;margin-top:20px;position:relative;z-index:1;flex-wrap:wrap}
+.stat{text-align:center}
+.stat-num{font-size:1.6rem;font-weight:700;color:#fbbf24}
+.stat-label{font-size:.8rem;opacity:.8}
+
+.container{max-width:1200px;margin:0 auto;padding:0 20px}
+
+.search-section{margin-top:-30px;position:relative;z-index:10;margin-bottom:30px}
+.search-box{display:flex;max-width:700px;margin:0 auto;background:#fff;border-radius:16px;box-shadow:var(--shadow);overflow:hidden;transition:box-shadow .3s}
+.search-box:focus-within{box-shadow:0 4px 32px rgba(13,148,136,.25)}
+.search-box input{flex:1;border:none;outline:none;padding:16px 24px;font-size:1rem;background:transparent}
+.search-box input::placeholder{color:#94a3b8}
+.search-btn{background:var(--primary);color:#fff;border:none;padding:16px 28px;font-size:1rem;cursor:pointer;transition:background .3s;display:flex;align-items:center;gap:6px}
+.search-btn:hover{background:var(--primary-dark)}
+
+.filter-bar{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin-top:16px;max-width:900px;margin-left:auto;margin-right:auto}
+.filter-tag{padding:6px 16px;border-radius:20px;font-size:.85rem;cursor:pointer;transition:all .25s;border:1.5px solid var(--border);background:#fff;color:var(--text-muted);user-select:none}
+.filter-tag:hover{border-color:var(--primary);color:var(--primary)}
+.filter-tag.active{background:var(--primary);color:#fff;border-color:var(--primary)}
+
+/* City filter section */
+.city-section{margin-top:24px;margin-bottom:10px}
+.city-section-title{font-size:.9rem;font-weight:600;color:var(--text-muted);margin-bottom:10px;display:flex;align-items:center;gap:6px}
+.city-section-title span{color:var(--primary)}
+.city-filter-bar{display:flex;gap:6px;flex-wrap:wrap;max-width:100%}
+.city-tag{padding:5px 14px;border-radius:16px;font-size:.8rem;cursor:pointer;transition:all .25s;border:1.5px solid #e2e8f0;background:#fff;color:var(--text-muted);user-select:none;display:flex;align-items:center;gap:4px}
+.city-tag:hover{border-color:var(--accent);color:#b45309;background:#fffbeb}
+.city-tag.active{background:#f59e0b;color:#fff;border-color:#f59e0b}
+.city-tag .city-count{background:rgba(0,0,0,.08);padding:1px 6px;border-radius:10px;font-size:.7rem;font-weight:600}
+.city-tag.active .city-count{background:rgba(255,255,255,.3)}
+.city-province-group{margin-bottom:14px}
+.city-province-label{font-size:.78rem;font-weight:700;color:var(--primary-dark);margin-bottom:6px;padding-left:2px;letter-spacing:.5px;text-transform:uppercase;cursor:pointer;display:flex;align-items:center;gap:4px;user-select:none}
+.city-province-label:hover{color:var(--primary)}
+.city-province-label::before{content:'▼';font-size:.65rem;transition:transform .2s}
+.city-province-group.collapsed .city-province-label::before{transform:rotate(-90deg)}
+.city-province-group.collapsed .city-province-tags{display:none}
+.city-province-tags{display:flex;gap:6px;flex-wrap:wrap;transition:all .2s}
+
+/* City stats panel */
+.city-stats-panel{margin-top:20px;background:#fff;border-radius:14px;padding:20px;box-shadow:var(--shadow);display:none}
+.city-stats-panel.show{display:block}
+.city-stats-title{font-size:1rem;font-weight:700;color:var(--text);margin-bottom:16px;display:flex;align-items:center;gap:8px}
+.city-stats-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:10px}
+.city-stat-item{display:flex;align-items:center;justify-content:space-between;padding:10px 14px;background:#f8fafc;border-radius:10px;border:1px solid #e2e8f0;cursor:pointer;transition:all .2s}
+.city-stat-item:hover{background:#ecfdf5;border-color:var(--primary)}
+.city-stat-item.selected{background:var(--primary-light);border-color:var(--primary)}
+.city-stat-name{font-weight:600;font-size:.9rem;color:var(--text)}
+.city-stat-detail{font-size:.78rem;color:var(--text-muted)}
+.city-stat-bar{height:4px;background:#e2e8f0;border-radius:2px;margin-top:6px;overflow:hidden}
+.city-stat-bar-fill{height:100%;background:var(--primary);border-radius:2px;transition:width .3s}
+.city-stat-count{font-weight:700;font-size:1rem;color:var(--primary)}
+
+.results-info{display:flex;justify-content:space-between;align-items:center;margin-bottom:16px;padding:0 4px;flex-wrap:wrap;gap:8px}
+.results-count{font-size:.9rem;color:var(--text-muted)}
+.view-toggle{display:flex;gap:4px}
+.view-btn{padding:6px 12px;border:1px solid var(--border);background:#fff;cursor:pointer;font-size:.85rem;transition:all .2s}
+.view-btn:first-child{border-radius:6px 0 0 6px}
+.view-btn:last-child{border-radius:0 6px 6px 0}
+.view-btn.active{background:var(--primary);color:#fff;border-color:var(--primary)}
+
+.results-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(340px,1fr));gap:20px;margin-bottom:40px}
+.card{background:var(--card);border-radius:14px;padding:24px;box-shadow:var(--shadow);transition:transform .25s,box-shadow .25s;border:1px solid transparent}
+.card:hover{transform:translateY(-3px);box-shadow:0 8px 32px rgba(0,0,0,.12);border-color:var(--primary-light)}
+.card-category{display:inline-block;padding:3px 12px;border-radius:12px;font-size:.75rem;font-weight:600;margin-bottom:12px;color:#fff}
+.card-products{font-size:.95rem;font-weight:600;margin-bottom:8px;color:var(--text)}
+.card-city{display:flex;align-items:center;gap:8px;margin-top:10px;padding:10px 14px;background:var(--primary-light);border-radius:10px}
+.city-icon{font-size:1.2rem}
+.city-name{font-weight:700;color:var(--primary-dark);font-size:1rem}
+.city-province{color:var(--text-muted);font-size:.85rem;margin-left:auto}
+
+.results-list{display:none;flex-direction:column;gap:2px;margin-bottom:40px}
+.list-header{display:grid;grid-template-columns:180px 1fr 180px 160px;padding:12px 20px;background:#e0f2fe;font-weight:700;font-size:.85rem;border-radius:10px 10px 0 0;color:var(--primary-dark)}
+.list-row{display:grid;grid-template-columns:180px 1fr 180px 160px;padding:12px 20px;background:#fff;font-size:.9rem;border-bottom:1px solid var(--border);transition:background .2s;align-items:center}
+.list-row:hover{background:#f0fdfa}
+.list-row:nth-child(even){background:#fafafa}
+.list-row:nth-child(even):hover{background:#f0fdfa}
+.list-cat{font-weight:600;color:var(--primary-dark)}
+.list-city{font-weight:600}
+
+.no-results{text-align:center;padding:60px 20px;color:var(--text-muted)}
+.no-results svg{width:64px;height:64px;margin-bottom:16px;opacity:.4}
+.no-results h3{font-size:1.2rem;margin-bottom:8px;color:var(--text)}
+
+.footer{text-align:center;padding:30px 20px;color:var(--text-muted);font-size:.85rem;border-top:1px solid var(--border);background:#fff}
+
+/* Category colors */
+.cat-bag{background:#0d9488}.cat-clothing{background:#8b5cf6}.cat-drinkware{background:#3b82f6}
+.cat-exhibition{background:#ec4899}.cat-fun{background:#f59e0b}.cat-headwear{background:#ef4444}
+.cat-health{background:#10b981}.cat-home{background:#6366f1}.cat-keyring{background:#f97316}
+.cat-leisure{background:#14b8a6}.cat-office{background:#64748b}.cat-pen{background:#a855f7}
+.cat-print{background:#0891b2}.cat-usb{background:#2563eb}.cat-writing{background:#7c3aed}
+.cat-food{background:#d97706}.cat-pet{background:#9333ea}.cat-eco{background:#059669}
+.cat-jewelry{background:#c026d3}.cat-sports{background:#dc2626}.cat-craft{background:#b45309}
+.cat-textile{background:#0284c7}.cat-cosmetic{background:#db2777}.cat-ceramic{background:#9a3412}
+.cat-festival{background:#c2410c}.cat-outdoor{background:#15803d}.cat-auto{background:#475569}
+.cat-smart{background:#1d4ed8}.cat-stationery{background:#7e22ce}.cat-candle{background:#ea580c}
+.cat-clock{background:#4f46e5}.cat-trophy{background:#b91c1c}
+
+.highlight{background:#fef08a;padding:0 2px;border-radius:3px}
+
+@media(max-width:768px){
+  .header h1{font-size:1.5rem}
+  .stats-bar{gap:16px}
+  .stat-num{font-size:1.2rem}
+  .results-grid{grid-template-columns:1fr}
+  .list-header,.list-row{grid-template-columns:100px 1fr 120px;font-size:.8rem}
+  .filter-bar{gap:6px}
+  .filter-tag{padding:5px 10px;font-size:.78rem}
+}
+
+/* Scroll animation */
+.card{opacity:0;transform:translateY(20px);animation:fadeInUp .4s forwards}
+@keyframes fadeInUp{to{opacity:1;transform:translateY(0)}}
+.card:nth-child(1){animation-delay:.02s}.card:nth-child(2){animation-delay:.04s}
+.card:nth-child(3){animation-delay:.06s}.card:nth-child(4){animation-delay:.08s}
+.card:nth-child(5){animation-delay:.1s}.card:nth-child(6){animation-delay:.12s}
+.card:nth-child(7){animation-delay:.14s}.card:nth-child(8){animation-delay:.16s}
+.card:nth-child(9){animation-delay:.18s}.card:nth-child(10){animation-delay:.2s}
+
+/* Back to top */
+.back-top{position:fixed;bottom:30px;right:30px;width:44px;height:44px;background:var(--primary);color:#fff;border-radius:50%;display:flex;align-items:center;justify-content:center;cursor:pointer;box-shadow:var(--shadow);transition:all .3s;opacity:0;pointer-events:none;z-index:100}
+.back-top.show{opacity:1;pointer-events:auto}
+.back-top:hover{background:var(--primary-dark);transform:translateY(-2px)}
+</style>
+</head>
+<body>
+
+<div class="header">
+  <h1>🏭 中国礼品行业制造城市搜索</h1>
+  <p>快速查找礼品品类对应的制造产业集群城市</p>
+  <div class="stats-bar">
+    <div class="stat"><div class="stat-num" id="statProducts">0</div><div class="stat-label">产品品类</div></div>
+    <div class="stat"><div class="stat-num" id="statCities">0</div><div class="stat-label">制造城市</div></div>
+    <div class="stat"><div class="stat-num" id="statCategories">0</div><div class="stat-label">大类分组</div></div>
+    <div class="stat"><div class="stat-num" id="statProvinces">0</div><div class="stat-label">覆盖省份</div></div>
+  </div>
+</div>
+
+<div class="container">
+  <div class="search-section">
+    <div class="search-box">
+      <input type="text" id="searchInput" placeholder="输入产品名称搜索，如：背包、保温杯、T恤、蓝牙音箱..." autocomplete="off">
+      <button class="search-btn" onclick="doSearch()">🔍 搜索</button>
+    </div>
+    <div class="filter-bar" id="filterBar"></div>
+
+    <!-- 城市筛选 -->
+    <div class="city-section">
+      <div class="city-section-title">📍 按制造城市筛选 <span id="cityFilterLabel">（点击城市查看品类分布）</span></div>
+      <div id="cityFilterBar"></div>
+    </div>
+  </div>
+
+  <div class="city-stats-panel" id="cityStatsPanel">
+    <div class="city-stats-title">📊 <span id="cityStatsTitle">城市品类分布对比</span></div>
+    <div class="city-stats-grid" id="cityStatsGrid"></div>
+  </div>
+
+  <div class="results-info">
+    <div class="results-count" id="resultsCount"></div>
+    <div class="view-toggle">
+      <button class="view-btn active" onclick="setView('card',this)">卡片</button>
+      <button class="view-btn" onclick="setView('list',this)">列表</button>
+    </div>
+  </div>
+
+  <div class="results-grid" id="resultsGrid"></div>
+  <div class="results-list" id="resultsList">
+    <div class="list-header"><span>大类</span><span>产品</span><span>制造城市</span><span>省份</span></div>
+    <div id="listBody"></div>
+  </div>
+
+  <div class="no-results" id="noResults" style="display:none">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M21 21l-5.2-5.2M17 10a7 7 0 11-14 0 7 7 0 0114 0z"/></svg>
+    <h3>未找到匹配结果</h3>
+    <p>尝试更换关键词或选择左侧品类筛选</p>
+  </div>
+</div>
+
+<div class="back-top" id="backTop" onclick="window.scrollTo({top:0,behavior:'smooth'})">↑</div>
+
+<div class="footer">
+  <p>中国礼品行业制造城市数据库 | 数据来源：APPA品类标准 + 中国产业集群研究 | 持续更新中</p>
+</div>
+
+<script>
+// ========== DATA ==========
+const DATA = [
+  // === APPA 15 品类（来自Excel原始数据） ===
+  // Bags
+  {cat:"Bags",catCn:"箱包",product:"Backpacks",city:"Quanzhou",province:"Fujian",cityCn:"泉州",provCn:"福建"},
+  {cat:"Bags",catCn:"箱包",product:"Bum Bags",city:"Quanzhou",province:"Fujian",cityCn:"泉州",provCn:"福建"},
+  {cat:"Bags",catCn:"箱包",product:"Cooler Bags",city:"Quanzhou",province:"Fujian",cityCn:"泉州",provCn:"福建"},
+  {cat:"Bags",catCn:"箱包",product:"Drawstring Bags",city:"Hangzhou",province:"Zhejiang",cityCn:"杭州",provCn:"浙江"},
+  {cat:"Bags",catCn:"箱包",product:"Duffle/Sports Bags",city:"Quanzhou",province:"Fujian",cityCn:"泉州",provCn:"福建"},
+  {cat:"Bags",catCn:"箱包",product:"Laptops",city:"Guangzhou",province:"Guangdong",cityCn:"广州",provCn:"广东"},
+  {cat:"Bags",catCn:"箱包",product:"Luggage Tags",city:"Hangzhou",province:"Zhejiang",cityCn:"杭州",provCn:"浙江"},
+  {cat:"Bags",catCn:"箱包",product:"Lunch Bags",city:"Quanzhou",province:"Fujian",cityCn:"泉州",provCn:"福建"},
+  {cat:"Bags",catCn:"箱包",product:"Paper Bags",city:"Quanzhou",province:"Fujian",cityCn:"泉州",provCn:"福建"},
+  {cat:"Bags",catCn:"箱包",product:"Satchels",city:"Guangzhou",province:"Guangdong",cityCn:"广州",provCn:"广东"},
+  {cat:"Bags",catCn:"箱包",product:"Shoppers / Tote Bags",city:"Hangzhou",province:"Zhejiang",cityCn:"杭州",provCn:"浙江"},
+  {cat:"Bags",catCn:"箱包",product:"Toiletry Bags",city:"Hangzhou",province:"Zhejiang",cityCn:"杭州",provCn:"浙江"},
+  {cat:"Bags",catCn:"箱包",product:"Travel Bags",city:"Hangzhou",province:"Zhejiang",cityCn:"杭州",provCn:"浙江"},
+  {cat:"Bags",catCn:"箱包",product:"Wallets & Purses",city:"Guangzhou",province:"Guangdong",cityCn:"广州",provCn:"广东"},
+  {cat:"Bags",catCn:"箱包",product:"Wine Carriers",city:"Hangzhou",province:"Zhejiang",cityCn:"杭州",provCn:"浙江"},
+  // Clothing
+  {cat:"Clothing",catCn:"服装",product:"T-Shirts / Singlets",city:"Zhongshan",province:"Guangdong",cityCn:"中山",provCn:"广东"},
+  {cat:"Clothing",catCn:"服装",product:"Hoodies / Pullovers",city:"Ningbo",province:"Zhejiang",cityCn:"宁波",provCn:"浙江"},
+  {cat:"Clothing",catCn:"服装",product:"Polo Shirts",city:"Foshan",province:"Guangdong",cityCn:"佛山",provCn:"广东"},
+  {cat:"Clothing",catCn:"服装",product:"Shirts",city:"Yiwu",province:"Zhejiang",cityCn:"义乌",provCn:"浙江"},
+  {cat:"Clothing",catCn:"服装",product:"Jackets",city:"Quanzhou",province:"Fujian",cityCn:"泉州",provCn:"福建"},
+  {cat:"Clothing",catCn:"服装",product:"Vests",city:"Changshu",province:"Jiangsu",cityCn:"常熟",provCn:"江苏"},
+  {cat:"Clothing",catCn:"服装",product:"Pants",city:"Guangzhou",province:"Guangdong",cityCn:"广州",provCn:"广东"},
+  {cat:"Clothing",catCn:"服装",product:"Shorts",city:"Quanzhou",province:"Fujian",cityCn:"泉州",provCn:"福建"},
+  {cat:"Clothing",catCn:"服装",product:"Skirts / Dresses",city:"Guangzhou",province:"Guangdong",cityCn:"广州",provCn:"广东"},
+  {cat:"Clothing",catCn:"服装",product:"Overalls / Coveralls",city:"Qianjiang",province:"Hubei",cityCn:"潜江",provCn:"湖北"},
+  {cat:"Clothing",catCn:"服装",product:"Socks",city:"Zhuji",province:"Zhejiang",cityCn:"诸暨",provCn:"浙江"},
+  {cat:"Clothing",catCn:"服装",product:"Footwear",city:"Jinjiang",province:"Fujian",cityCn:"晋江",provCn:"福建"},
+  {cat:"Clothing",catCn:"服装",product:"Gloves",city:"Jining",province:"Shandong",cityCn:"济宁",provCn:"山东"},
+  {cat:"Clothing",catCn:"服装",product:"Scarves",city:"Tongxiang",province:"Zhejiang",cityCn:"桐乡",provCn:"浙江"},
+  {cat:"Clothing",catCn:"服装",product:"Aprons",city:"Yiwu",province:"Zhejiang",cityCn:"义乌",provCn:"浙江"},
+  {cat:"Clothing",catCn:"服装",product:"Accessories",city:"Yiwu",province:"Zhejiang",cityCn:"义乌",provCn:"浙江"},
+  // Drinkware
+  {cat:"Drinkware",catCn:"杯壶饮具",product:"Flasks, Travel Mugs, Steel Bottles",city:"Yongkang",province:"Zhejiang",cityCn:"永康",provCn:"浙江"},
+  {cat:"Drinkware",catCn:"杯壶饮具",product:"Plastic Shakers, Sports Bottles",city:"Taizhou",province:"Zhejiang",cityCn:"台州",provCn:"浙江"},
+  {cat:"Drinkware",catCn:"杯壶饮具",product:"High-end Wine Glasses",city:"Qi County",province:"Shanxi",cityCn:"祁县",provCn:"山西"},
+  {cat:"Drinkware",catCn:"杯壶饮具",product:"Ceramic Mugs",city:"Chaozhou",province:"Guangdong",cityCn:"潮州",provCn:"广东"},
+  {cat:"Drinkware",catCn:"杯壶饮具",product:"Borosilicate Glassware",city:"Hejian",province:"Hebei",cityCn:"河间",provCn:"河北"},
+  {cat:"Drinkware",catCn:"杯壶饮具",product:"Stubby Holders / Can Coolers",city:"Dongguan",province:"Guangdong",cityCn:"东莞",provCn:"广东"},
+  // Exhibition & Events
+  {cat:"Exhibition&Events",catCn:"展览活动",product:"Banners, Flags, Marquees",city:"Changzhou",province:"Jiangsu",cityCn:"常州",provCn:"江苏"},
+  {cat:"Exhibition&Events",catCn:"展览活动",product:"Lanyards, Wrist Bands, Medals",city:"Dongguan",province:"Guangdong",cityCn:"东莞",provCn:"广东"},
+  {cat:"Exhibition&Events",catCn:"展览活动",product:"Badge Holders, Name Badges",city:"Cangnan",province:"Zhejiang",cityCn:"苍南",provCn:"浙江"},
+  {cat:"Exhibition&Events",catCn:"展览活动",product:"Fridge Magnets, Bunting, Gifts",city:"Yiwu",province:"Zhejiang",cityCn:"义乌",provCn:"浙江"},
+  {cat:"Exhibition&Events",catCn:"展览活动",product:"Large Marquees",city:"Zhuhai",province:"Guangdong",cityCn:"珠海",provCn:"广东"},
+  // Fun & Games
+  {cat:"Fun&Games",catCn:"玩具礼品",product:"Plush & Textiles",city:"Yangzhou",province:"Jiangsu",cityCn:"扬州",provCn:"江苏"},
+  {cat:"Fun&Games",catCn:"玩具礼品",product:"Plastic & Electronic Toys",city:"Chenghai",province:"Guangdong",cityCn:"澄海",provCn:"广东"},
+  {cat:"Fun&Games",catCn:"玩具礼品",product:"Paper & Cardboard",city:"Dongguan",province:"Guangdong",cityCn:"东莞",provCn:"广东"},
+  {cat:"Fun&Games",catCn:"玩具礼品",product:"PU Foam (Polyurethane)",city:"Ningbo",province:"Zhejiang",cityCn:"宁波",provCn:"浙江"},
+  {cat:"Fun&Games",catCn:"玩具礼品",product:"High-End Collectible / Vinyl",city:"Dongguan",province:"Guangdong",cityCn:"东莞",provCn:"广东"},
+  {cat:"Fun&Games",catCn:"玩具礼品",product:"Wooden Toys",city:"Yunhe",province:"Zhejiang",cityCn:"云和",provCn:"浙江"},
+  // Headwear
+  {cat:"Headwear",catCn:"帽饰",product:"Baseball Caps, Flat Peaks, Trucker Caps",city:"Qingdao",province:"Shandong",cityCn:"青岛",provCn:"山东"},
+  {cat:"Headwear",catCn:"帽饰",product:"High-end Sports Caps, Visors",city:"Dongguan",province:"Guangdong",cityCn:"东莞",provCn:"广东"},
+  {cat:"Headwear",catCn:"帽饰",product:"Beanies, Knitted Headbands",city:"Tongxiang",province:"Zhejiang",cityCn:"桐乡",provCn:"浙江"},
+  {cat:"Headwear",catCn:"帽饰",product:"Bucket Hats, Sun Hats",city:"Hangzhou",province:"Zhejiang",cityCn:"杭州",provCn:"浙江"},
+  {cat:"Headwear",catCn:"帽饰",product:"Kid's Caps, Generic Beanies",city:"Yiwu",province:"Zhejiang",cityCn:"义乌",provCn:"浙江"},
+  {cat:"Headwear",catCn:"帽饰",product:"Straw Hats",city:"Ningbo",province:"Zhejiang",cityCn:"宁波",provCn:"浙江"},
+  // Health & Personal
+  {cat:"Health&Personal",catCn:"健康个护",product:"Blankets, Pillows, Eye Masks",city:"Nantong",province:"Jiangsu",cityCn:"南通",provCn:"江苏"},
+  {cat:"Health&Personal",catCn:"健康个护",product:"Lip Balms, Sunscreens, Sanitisers",city:"Guangzhou",province:"Guangdong",cityCn:"广州",provCn:"广东"},
+  {cat:"Health&Personal",catCn:"健康个护",product:"Manicure Sets",city:"Yangjiang",province:"Guangdong",cityCn:"阳江",provCn:"广东"},
+  {cat:"Health&Personal",catCn:"健康个护",product:"Face Masks, First Aid Kits",city:"Xiantao",province:"Hubei",cityCn:"仙桃",provCn:"湖北"},
+  {cat:"Health&Personal",catCn:"健康个护",product:"Brushes, Personal Care Misc",city:"Yangzhou",province:"Jiangsu",cityCn:"扬州",provCn:"江苏"},
+  {cat:"Health&Personal",catCn:"健康个护",product:"Head Massagers",city:"Fu'an",province:"Fujian",cityCn:"福安",provCn:"福建"},
+  // Home & Living
+  {cat:"Home&Living",catCn:"家居生活",product:"Admats / Door Mats",city:"Qingdao",province:"Shandong",cityCn:"青岛",provCn:"山东"},
+  {cat:"Home&Living",catCn:"家居生活",product:"Bottle Coolers",city:"Dongguan",province:"Guangdong",cityCn:"东莞",provCn:"广东"},
+  {cat:"Home&Living",catCn:"家居生活",product:"Cheese Boards",city:"Nanping",province:"Fujian",cityCn:"南平",provCn:"福建"},
+  {cat:"Home&Living",catCn:"家居生活",product:"Clocks & Timers",city:"Zhangzhou",province:"Fujian",cityCn:"漳州",provCn:"福建"},
+  {cat:"Home&Living",catCn:"家居生活",product:"Coasters",city:"Dongguan",province:"Guangdong",cityCn:"东莞",provCn:"广东"},
+  {cat:"Home&Living",catCn:"家居生活",product:"Coin Banks",city:"Quanzhou",province:"Fujian",cityCn:"泉州",provCn:"福建"},
+  {cat:"Home&Living",catCn:"家居生活",product:"Corkscrews",city:"Yangjiang",province:"Guangdong",cityCn:"阳江",provCn:"广东"},
+  {cat:"Home&Living",catCn:"家居生活",product:"Kitchenware",city:"Yangjiang",province:"Guangdong",cityCn:"阳江",provCn:"广东"},
+  {cat:"Home&Living",catCn:"家居生活",product:"Miscellaneous Homeware",city:"Ningbo",province:"Zhejiang",cityCn:"宁波",provCn:"浙江"},
+  {cat:"Home&Living",catCn:"家居生活",product:"Pet Accessories",city:"Wenzhou",province:"Zhejiang",cityCn:"温州",provCn:"浙江"},
+  {cat:"Home&Living",catCn:"家居生活",product:"Picture Frames",city:"Yiwu",province:"Zhejiang",cityCn:"义乌",provCn:"浙江"},
+  {cat:"Home&Living",catCn:"家居生活",product:"Watches",city:"Shenzhen",province:"Guangdong",cityCn:"深圳",provCn:"广东"},
+  {cat:"Home&Living",catCn:"家居生活",product:"Wine Accessories",city:"Cangnan",province:"Zhejiang",cityCn:"苍南",provCn:"浙江"},
+  // Keyrings & Tools
+  {cat:"Keyrings&Tools",catCn:"钥匙扣工具",product:"Auto Accessories",city:"Guangzhou",province:"Guangdong",cityCn:"广州",provCn:"广东"},
+  {cat:"Keyrings&Tools",catCn:"钥匙扣工具",product:"Binoculars",city:"Kunming",province:"Yunnan",cityCn:"昆明",provCn:"云南"},
+  {cat:"Keyrings&Tools",catCn:"钥匙扣工具",product:"Bottle Openeners",city:"Yangjiang",province:"Guangdong",cityCn:"阳江",provCn:"广东"},
+  {cat:"Keyrings&Tools",catCn:"钥匙扣工具",product:"General Tools",city:"Yangjiang",province:"Guangdong",cityCn:"阳江",provCn:"广东"},
+  {cat:"Keyrings&Tools",catCn:"钥匙扣工具",product:"Keyrings",city:"Zhongshan",province:"Guangdong",cityCn:"中山",provCn:"广东"},
+  {cat:"Keyrings&Tools",catCn:"钥匙扣工具",product:"Multi Tools",city:"Yangjiang",province:"Guangdong",cityCn:"阳江",provCn:"广东"},
+  {cat:"Keyrings&Tools",catCn:"钥匙扣工具",product:"Tape Measures",city:"Shangqiu",province:"Henan",cityCn:"商丘",provCn:"河南"},
+  {cat:"Keyrings&Tools",catCn:"钥匙扣工具",product:"Tool Sets",city:"Jinhua",province:"Zhejiang",cityCn:"金华",provCn:"浙江"},
+  {cat:"Keyrings&Tools",catCn:"钥匙扣工具",product:"Torches / Flashlights",city:"Ningbo",province:"Zhejiang",cityCn:"宁波",provCn:"浙江"},
+  // Leisure & Outdoors
+  {cat:"Leisure&Outdoors",catCn:"休闲户外",product:"BBQ Sets",city:"Yangjiang",province:"Guangdong",cityCn:"阳江",provCn:"广东"},
+  {cat:"Leisure&Outdoors",catCn:"休闲户外",product:"Chairs / Camping Chairs",city:"Yongkang",province:"Zhejiang",cityCn:"永康",provCn:"浙江"},
+  {cat:"Leisure&Outdoors",catCn:"休闲户外",product:"Fitness Bands",city:"Nantong",province:"Jiangsu",cityCn:"南通",provCn:"江苏"},
+  {cat:"Leisure&Outdoors",catCn:"休闲户外",product:"Golf Accessories",city:"Guangzhou",province:"Guangdong",cityCn:"广州",provCn:"广东"},
+  {cat:"Leisure&Outdoors",catCn:"休闲户外",product:"Golf Balls",city:"Ningbo",province:"Zhejiang",cityCn:"宁波",provCn:"浙江"},
+  {cat:"Leisure&Outdoors",catCn:"休闲户外",product:"Jump Ropes",city:"Nantong",province:"Jiangsu",cityCn:"南通",provCn:"江苏"},
+  {cat:"Leisure&Outdoors",catCn:"休闲户外",product:"Pedometers",city:"Shenzhen",province:"Guangdong",cityCn:"深圳",provCn:"广东"},
+  {cat:"Leisure&Outdoors",catCn:"休闲户外",product:"Picnic Rugs",city:"Shenzhen",province:"Guangdong",cityCn:"深圳",provCn:"广东"},
+  {cat:"Leisure&Outdoors",catCn:"休闲户外",product:"Picnic Sets",city:"Shenzhen",province:"Guangdong",cityCn:"深圳",provCn:"广东"},
+  {cat:"Leisure&Outdoors",catCn:"休闲户外",product:"Seedsticks",city:"Zhengzhou",province:"Henan",cityCn:"郑州",provCn:"河南"},
+  {cat:"Leisure&Outdoors",catCn:"休闲户外",product:"Sports Balls",city:"Ningbo",province:"Zhejiang",cityCn:"宁波",provCn:"浙江"},
+  {cat:"Leisure&Outdoors",catCn:"休闲户外",product:"Sports Gear",city:"Jinjiang",province:"Fujian",cityCn:"晋江",provCn:"福建"},
+  {cat:"Leisure&Outdoors",catCn:"休闲户外",product:"Sunglasses",city:"Xiamen",province:"Fujian",cityCn:"厦门",provCn:"福建"},
+  {cat:"Leisure&Outdoors",catCn:"休闲户外",product:"Sweat Bands",city:"Yangzhou",province:"Jiangsu",cityCn:"扬州",provCn:"江苏"},
+  {cat:"Leisure&Outdoors",catCn:"休闲户外",product:"Umbrellas",city:"Shaoxing",province:"Zhejiang",cityCn:"绍兴",provCn:"浙江"},
+  // Office Stationery
+  {cat:"Office",catCn:"办公文具",product:"Calculators",city:"Shenzhen",province:"Guangdong",cityCn:"深圳",provCn:"广东"},
+  {cat:"Office",catCn:"办公文具",product:"Clips",city:"Ningbo",province:"Zhejiang",cityCn:"宁波",provCn:"浙江"},
+  {cat:"Office",catCn:"办公文具",product:"Compendiums",city:"Ningbo",province:"Zhejiang",cityCn:"宁波",provCn:"浙江"},
+  {cat:"Office",catCn:"办公文具",product:"Desk Accessories",city:"Ningbo",province:"Zhejiang",cityCn:"宁波",provCn:"浙江"},
+  {cat:"Office",catCn:"办公文具",product:"Desk Caddies",city:"Ningbo",province:"Zhejiang",cityCn:"宁波",provCn:"浙江"},
+  {cat:"Office",catCn:"办公文具",product:"Diaries",city:"Ningbo",province:"Zhejiang",cityCn:"宁波",provCn:"浙江"},
+  {cat:"Office",catCn:"办公文具",product:"Erasers",city:"Ningbo",province:"Zhejiang",cityCn:"宁波",provCn:"浙江"},
+  {cat:"Office",catCn:"办公文具",product:"Notebooks",city:"Ningbo",province:"Zhejiang",cityCn:"宁波",provCn:"浙江"},
+  {cat:"Office",catCn:"办公文具",product:"Notepads",city:"Ningbo",province:"Zhejiang",cityCn:"宁波",provCn:"浙江"},
+  {cat:"Office",catCn:"办公文具",product:"Pencil Cases",city:"Ningbo",province:"Zhejiang",cityCn:"宁波",provCn:"浙江"},
+  {cat:"Office",catCn:"办公文具",product:"Pencil Sharpeners",city:"Ningbo",province:"Zhejiang",cityCn:"宁波",provCn:"浙江"},
+  {cat:"Office",catCn:"办公文具",product:"Portfolios",city:"Ningbo",province:"Zhejiang",cityCn:"宁波",provCn:"浙江"},
+  {cat:"Office",catCn:"办公文具",product:"Rulers",city:"Ningbo",province:"Zhejiang",cityCn:"宁波",provCn:"浙江"},
+  {cat:"Office",catCn:"办公文具",product:"Stickers",city:"Ningbo",province:"Zhejiang",cityCn:"宁波",provCn:"浙江"},
+  {cat:"Office",catCn:"办公文具",product:"Sticky Notes",city:"Ningbo",province:"Zhejiang",cityCn:"宁波",provCn:"浙江"},
+  // Pens & Pencils
+  {cat:"Pens&Pencils",catCn:"笔类",product:"Coloured Pencils",city:"Lishui",province:"Zhejiang",cityCn:"丽水",provCn:"浙江"},
+  {cat:"Pens&Pencils",catCn:"笔类",product:"Eco Pens",city:"Tonglu",province:"Zhejiang",cityCn:"桐庐",provCn:"浙江"},
+  {cat:"Pens&Pencils",catCn:"笔类",product:"Fountain Pens",city:"Shanghai",province:"Shanghai",cityCn:"上海",provCn:"上海"},
+  {cat:"Pens&Pencils",catCn:"笔类",product:"Highlighters",city:"Ningbo",province:"Zhejiang",cityCn:"宁波",provCn:"浙江"},
+  {cat:"Pens&Pencils",catCn:"笔类",product:"Lead Pencils",city:"Lishui",province:"Zhejiang",cityCn:"丽水",provCn:"浙江"},
+  {cat:"Pens&Pencils",catCn:"笔类",product:"Metal Pens",city:"Nanchang",province:"Jiangxi",cityCn:"南昌",provCn:"江西"},
+  {cat:"Pens&Pencils",catCn:"笔类",product:"Novelty Pens",city:"Tonglu",province:"Zhejiang",cityCn:"桐庐",provCn:"浙江"},
+  {cat:"Pens&Pencils",catCn:"笔类",product:"Pen Packaging",city:"Dongguan",province:"Guangdong",cityCn:"东莞",provCn:"广东"},
+  {cat:"Pens&Pencils",catCn:"笔类",product:"Plastic Pens",city:"Tonglu",province:"Zhejiang",cityCn:"桐庐",provCn:"浙江"},
+  {cat:"Pens&Pencils",catCn:"笔类",product:"Stylus Pens",city:"Tonglu",province:"Zhejiang",cityCn:"桐庐",provCn:"浙江"},
+  // Print
+  {cat:"Print",catCn:"印刷",product:"Ad Labels",city:"Wenzhou",province:"Zhejiang",cityCn:"温州",provCn:"浙江"},
+  {cat:"Print",catCn:"印刷",product:"Business Cards",city:"Shenzhen",province:"Guangdong",cityCn:"深圳",provCn:"广东"},
+  {cat:"Print",catCn:"印刷",product:"Calendars",city:"Shenzhen",province:"Guangdong",cityCn:"深圳",provCn:"广东"},
+  {cat:"Print",catCn:"印刷",product:"Combo Pads",city:"Wenzhou",province:"Zhejiang",cityCn:"温州",provCn:"浙江"},
+  {cat:"Print",catCn:"印刷",product:"Pads & Planners",city:"Ningbo",province:"Zhejiang",cityCn:"宁波",provCn:"浙江"},
+  {cat:"Print",catCn:"印刷",product:"Ribbons",city:"Xiamen",province:"Fujian",cityCn:"厦门",provCn:"福建"},
+  {cat:"Print",catCn:"印刷",product:"Sticky Notes (Print)",city:"Wenzhou",province:"Zhejiang",cityCn:"温州",provCn:"浙江"},
+  // USB & Tech
+  {cat:"USB&Tech",catCn:"电子科技",product:"Bluetooth Speakers",city:"Shenzhen",province:"Guangdong",cityCn:"深圳",provCn:"广东"},
+  {cat:"USB&Tech",catCn:"电子科技",product:"Cable Tidies",city:"Shenzhen",province:"Guangdong",cityCn:"深圳",provCn:"广东"},
+  {cat:"USB&Tech",catCn:"电子科技",product:"Car Chargers",city:"Shenzhen",province:"Guangdong",cityCn:"深圳",provCn:"广东"},
+  {cat:"USB&Tech",catCn:"电子科技",product:"Car Phone Mounts",city:"Shenzhen",province:"Guangdong",cityCn:"深圳",provCn:"广东"},
+  {cat:"USB&Tech",catCn:"电子科技",product:"Charging Cables",city:"Shenzhen",province:"Guangdong",cityCn:"深圳",provCn:"广东"},
+  {cat:"USB&Tech",catCn:"电子科技",product:"Cleaning Cloths",city:"Dongguan",province:"Guangdong",cityCn:"东莞",provCn:"广东"},
+  {cat:"USB&Tech",catCn:"电子科技",product:"Earbuds",city:"Shenzhen",province:"Guangdong",cityCn:"深圳",provCn:"广东"},
+  {cat:"USB&Tech",catCn:"电子科技",product:"Headphones",city:"Shenzhen",province:"Guangdong",cityCn:"深圳",provCn:"广东"},
+  {cat:"USB&Tech",catCn:"电子科技",product:"Mouse Mats",city:"Dongguan",province:"Guangdong",cityCn:"东莞",provCn:"广东"},
+  {cat:"USB&Tech",catCn:"电子科技",product:"Phone Accessories",city:"Shenzhen",province:"Guangdong",cityCn:"深圳",provCn:"广东"},
+  {cat:"USB&Tech",catCn:"电子科技",product:"Phone Stands",city:"Shenzhen",province:"Guangdong",cityCn:"深圳",provCn:"广东"},
+  {cat:"USB&Tech",catCn:"电子科技",product:"Phone Wallets",city:"Shenzhen",province:"Guangdong",cityCn:"深圳",provCn:"广东"},
+  {cat:"USB&Tech",catCn:"电子科技",product:"Pouches",city:"Dongguan",province:"Guangdong",cityCn:"东莞",provCn:"广东"},
+  {cat:"USB&Tech",catCn:"电子科技",product:"Powerbanks",city:"Shenzhen",province:"Guangdong",cityCn:"深圳",provCn:"广东"},
+  {cat:"USB&Tech",catCn:"电子科技",product:"Tablet Covers",city:"Shenzhen",province:"Guangdong",cityCn:"深圳",provCn:"广东"},
+  {cat:"USB&Tech",catCn:"电子科技",product:"Tech Accessories",city:"Shenzhen",province:"Guangdong",cityCn:"深圳",provCn:"广东"},
+  {cat:"USB&Tech",catCn:"电子科技",product:"Travel Adapters",city:"Shenzhen",province:"Guangdong",cityCn:"深圳",provCn:"广东"},
+  {cat:"USB&Tech",catCn:"电子科技",product:"USB Drives",city:"Shenzhen",province:"Guangdong",cityCn:"深圳",provCn:"广东"},
+  {cat:"USB&Tech",catCn:"电子科技",product:"USB Hubs",city:"Shenzhen",province:"Guangdong",cityCn:"深圳",provCn:"广东"},
+  {cat:"USB&Tech",catCn:"电子科技",product:"Wireless Chargers",city:"Shenzhen",province:"Guangdong",cityCn:"深圳",provCn:"广东"},
+
+  // === 扩展品类（基于中国产业集群研究） ===
+  // Writing (APPA)
+  {cat:"Writing",catCn:"书写文具",product:"Gel Pens",city:"Tonglu",province:"Zhejiang",cityCn:"桐庐",provCn:"浙江"},
+  {cat:"Writing",catCn:"书写文具",product:"Ballpoint Pens",city:"Tonglu",province:"Zhejiang",cityCn:"桐庐",provCn:"浙江"},
+  {cat:"Writing",catCn:"书写文具",product:"Marker Pens",city:"Ningbo",province:"Zhejiang",cityCn:"宁波",provCn:"浙江"},
+  {cat:"Writing",catCn:"书写文具",product:"Calligraphy Sets",city:"Nanchang",province:"Jiangxi",cityCn:"南昌",provCn:"江西"},
+
+  // Food & Beverage (扩展)
+  {cat:"Food&Beverage",catCn:"食品饮料",product:"Tea Sets",city:"Chaozhou",province:"Guangdong",cityCn:"潮州",provCn:"广东"},
+  {cat:"Food&Beverage",catCn:"食品饮料",product:"Tea Tins / Caddies",city:"Dongguan",province:"Guangdong",cityCn:"东莞",provCn:"广东"},
+  {cat:"Food&Beverage",catCn:"食品饮料",product:"Coffee Mugs",city:"Chaozhou",province:"Guangdong",cityCn:"潮州",provCn:"广东"},
+  {cat:"Food&Beverage",catCn:"食品饮料",product:"Chocolates & Confectionery",city:"Shanghai",province:"Shanghai",cityCn:"上海",provCn:"上海"},
+  {cat:"Food&Beverage",catCn:"食品饮料",product:"Honey Jars",city:"Ningbo",province:"Zhejiang",cityCn:"宁波",provCn:"浙江"},
+  {cat:"Food&Beverage",catCn:"食品饮料",product:"Wine Boxes",city:"Shenzhen",province:"Guangdong",cityCn:"深圳",provCn:"广东"},
+
+  // Pet Products (扩展)
+  {cat:"Pet",catCn:"宠物用品",product:"Pet Toys",city:"Wenzhou",province:"Zhejiang",cityCn:"温州",provCn:"浙江"},
+  {cat:"Pet",catCn:"宠物用品",product:"Pet Collars & Leashes",city:"Yiwu",province:"Zhejiang",cityCn:"义乌",provCn:"浙江"},
+  {cat:"Pet",catCn:"宠物用品",product:"Pet Beds",city:"Cangnan",province:"Zhejiang",cityCn:"苍南",provCn:"浙江"},
+  {cat:"Pet",catCn:"宠物用品",product:"Pet Bowls",city:"Dongguan",province:"Guangdong",cityCn:"东莞",provCn:"广东"},
+  {cat:"Pet",catCn:"宠物用品",product:"Pet Clothing",city:"Yiwu",province:"Zhejiang",cityCn:"义乌",provCn:"浙江"},
+  {cat:"Pet",catCn:"宠物用品",product:"Pet Grooming Tools",city:"Yangzhou",province:"Jiangsu",cityCn:"扬州",provCn:"江苏"},
+
+  // Eco & Sustainable (扩展)
+  {cat:"Eco&Sustainable",catCn:"环保可持续",product:"Bamboo Products",city:"Anji",province:"Zhejiang",cityCn:"安吉",provCn:"浙江"},
+  {cat:"Eco&Sustainable",catCn:"环保可持续",product:"Cotton Bags / Totes",city:"Hangzhou",province:"Zhejiang",cityCn:"杭州",provCn:"浙江"},
+  {cat:"Eco&Sustainable",catCn:"环保可持续",product:"Recycled Notebooks",city:"Ningbo",province:"Zhejiang",cityCn:"宁波",provCn:"浙江"},
+  {cat:"Eco&Sustainable",catCn:"环保可持续",product:"Wheat Straw Products",city:"Jinhua",province:"Zhejiang",cityCn:"金华",provCn:"浙江"},
+  {cat:"Eco&Sustainable",catCn:"环保可持续",product:"Cork Products",city:"Xianyou",province:"Fujian",cityCn:"仙游",provCn:"福建"},
+  {cat:"Eco&Sustainable",catCn:"环保可持续",product:"RPET Bags",city:"Suzhou",province:"Jiangsu",cityCn:"苏州",provCn:"江苏"},
+  {cat:"Eco&Sustainable",catCn:"环保可持续",product:"Seed Paper Products",city:"Dongguan",province:"Guangdong",cityCn:"东莞",provCn:"广东"},
+  {cat:"Eco&Sustainable",catCn:"环保可持续",product:"Jute Bags",city:"Hangzhou",province:"Zhejiang",cityCn:"杭州",provCn:"浙江"},
+
+  // Jewelry & Accessories (扩展)
+  {cat:"Jewelry",catCn:"珠宝饰品",product:"Fashion Jewelry",city:"Yiwu",province:"Zhejiang",cityCn:"义乌",provCn:"浙江"},
+  {cat:"Jewelry",catCn:"珠宝饰品",product:"Gold Jewelry",city:"Shenzhen",province:"Guangdong",cityCn:"深圳",provCn:"广东"},
+  {cat:"Jewelry",catCn:"珠宝饰品",product:"Pearl Jewelry",city:"Zhuji",province:"Zhejiang",cityCn:"诸暨",provCn:"浙江"},
+  {cat:"Jewelry",catCn:"珠宝饰品",product:"Artificial Gems",city:"Wuzhou",province:"Guangxi",cityCn:"梧州",provCn:"广西"},
+  {cat:"Jewelry",catCn:"珠宝饰品",product:"Silver Jewelry",city:"Shenzhen",province:"Guangdong",cityCn:"深圳",provCn:"广东"},
+  {cat:"Jewelry",catCn:"珠宝饰品",product:"Crystal Ornaments",city:"Pujiang",province:"Zhejiang",cityCn:"浦江",provCn:"浙江"},
+  {cat:"Jewelry",catCn:"珠宝饰品",product:"Jade Carvings",city:"Nanyang",province:"Henan",cityCn:"南阳",provCn:"河南"},
+
+  // Sports & Fitness (扩展)
+  {cat:"Sports&Fitness",catCn:"运动健身",product:"Yoga Mats",city:"Lishui",province:"Zhejiang",cityCn:"丽水",provCn:"浙江"},
+  {cat:"Sports&Fitness",catCn:"运动健身",product:"Resistance Bands",city:"Nantong",province:"Jiangsu",cityCn:"南通",provCn:"江苏"},
+  {cat:"Sports&Fitness",catCn:"运动健身",product:"Dumbbells / Weights",city:"Yongkang",province:"Zhejiang",cityCn:"永康",provCn:"浙江"},
+  {cat:"Sports&Fitness",catCn:"运动健身",product:"Sports Bottles",city:"Taizhou",province:"Zhejiang",cityCn:"台州",provCn:"浙江"},
+  {cat:"Sports&Fitness",catCn:"运动健身",product:"Swimwear",city:"Xingcheng",province:"Liaoning",cityCn:"兴城",provCn:"辽宁"},
+  {cat:"Sports&Fitness",catCn:"运动健身",product:"Camping Tents",city:"Shaoxing",province:"Zhejiang",cityCn:"绍兴",provCn:"浙江"},
+  {cat:"Sports&Fitness",catCn:"运动健身",product:"Fishing Gear",city:"Weihai",province:"Shandong",cityCn:"威海",provCn:"山东"},
+  {cat:"Sports&Fitness",catCn:"运动健身",product:"Sneakers / Sports Shoes",city:"Jinjiang",province:"Fujian",cityCn:"晋江",provCn:"福建"},
+  {cat:"Sports&Fitness",catCn:"运动健身",product:"Badminton Rackets",city:"Jieshou",province:"Anhui",cityCn:"界首",provCn:"安徽"},
+
+  // Craft & Art (扩展)
+  {cat:"Craft&Art",catCn:"工艺礼品",product:"Resin Crafts",city:"Quanzhou",province:"Fujian",cityCn:"泉州",provCn:"福建"},
+  {cat:"Craft&Art",catCn:"工艺礼品",product:"Crystal Crafts",city:"Pujiang",province:"Zhejiang",cityCn:"浦江",provCn:"浙江"},
+  {cat:"Craft&Art",catCn:"工艺礼品",product:"Ceramic Crafts",city:"Jingdezhen",province:"Jiangxi",cityCn:"景德镇",provCn:"江西"},
+  {cat:"Craft&Art",catCn:"工艺礼品",product:"Bamboo Weaving",city:"Dongyang",province:"Zhejiang",cityCn:"东阳",provCn:"浙江"},
+  {cat:"Craft&Art",catCn:"工艺礼品",product:"Cloisonné",city:"Beijing",province:"Beijing",cityCn:"北京",provCn:"北京"},
+  {cat:"Craft&Art",catCn:"工艺礼品",product:"Wood Carvings",city:"Dongyang",province:"Zhejiang",cityCn:"东阳",provCn:"浙江"},
+  {cat:"Craft&Art",catCn:"工艺礼品",product:"Embroidery",city:"Suzhou",province:"Jiangsu",cityCn:"苏州",provCn:"江苏"},
+  {cat:"Craft&Art",catCn:"工艺礼品",product:"Calligraphy Supplies",city:"Anhui",province:"Anhui",cityCn:"安徽",provCn:"安徽"},
+
+  // Textile & Fabric (扩展)
+  {cat:"Textile",catCn:"纺织面料",product:"Silk Products",city:"Hangzhou",province:"Zhejiang",cityCn:"杭州",provCn:"浙江"},
+  {cat:"Textile",catCn:"纺织面料",product:"Cotton Fabric",city:"Shaoxing",province:"Zhejiang",cityCn:"绍兴",provCn:"浙江"},
+  {cat:"Textile",catCn:"纺织面料",product:"Neckties",city:"Shengzhou",province:"Zhejiang",cityCn:"嵊州",provCn:"浙江"},
+  {cat:"Textile",catCn:"纺织面料",product:"Towels",city:"Gaoyang",province:"Hebei",cityCn:"高阳",provCn:"河北"},
+  {cat:"Textile",catCn:"纺织面料",product:"Bedding Sets",city:"Nantong",province:"Jiangsu",cityCn:"南通",provCn:"江苏"},
+  {cat:"Textile",catCn:"纺织面料",product:"Curtains",city:"Shaoxing",province:"Zhejiang",cityCn:"绍兴",provCn:"浙江"},
+  {cat:"Textile",catCn:"纺织面料",product:"Down Jackets",city:"Hangzhou",province:"Zhejiang",cityCn:"杭州",provCn:"浙江"},
+  {cat:"Textile",catCn:"纺织面料",product:"Swimwear",city:"Jinjiang",province:"Fujian",cityCn:"晋江",provCn:"福建"},
+
+  // Cosmetic & Beauty (扩展)
+  {cat:"Cosmetic&Beauty",catCn:"美妆个护",product:"Makeup Brushes",city:"Cangnan",province:"Zhejiang",cityCn:"苍南",provCn:"浙江"},
+  {cat:"Cosmetic&Beauty",catCn:"美妆个护",product:"Cosmetic Bags",city:"Yiwu",province:"Zhejiang",cityCn:"义乌",provCn:"浙江"},
+  {cat:"Cosmetic&Beauty",catCn:"美妆个护",product:"Nail Art Supplies",city:"Yiwu",province:"Zhejiang",cityCn:"义乌",provCn:"浙江"},
+  {cat:"Cosmetic&Beauty",catCn:"美妆个护",product:"Perfume Bottles",city:"Yiwu",province:"Zhejiang",cityCn:"义乌",provCn:"浙江"},
+  {cat:"Cosmetic&Beauty",catCn:"美妆个护",product:"Hair Accessories",city:"Yiwu",province:"Zhejiang",cityCn:"义乌",provCn:"浙江"},
+  {cat:"Cosmetic&Beauty",catCn:"美妆个护",product:"Skincare Packaging",city:"Guangzhou",province:"Guangdong",cityCn:"广州",provCn:"广东"},
+
+  // Ceramic & Tableware (扩展)
+  {cat:"Ceramic&Tableware",catCn:"陶瓷餐具",product:"Porcelain Tableware",city:"Chaozhou",province:"Guangdong",cityCn:"潮州",provCn:"广东"},
+  {cat:"Ceramic&Tableware",catCn:"陶瓷餐具",product:"Stoneware",city:"Liling",province:"Hunan",cityCn:"醴陵",provCn:"湖南"},
+  {cat:"Ceramic&Tableware",catCn:"陶瓷餐具",product:"Bone China",city:"Tangshan",province:"Hebei",cityCn:"唐山",provCn:"河北"},
+  {cat:"Ceramic&Tableware",catCn:"陶瓷餐具",product:"Ceramic Vases",city:"Jingdezhen",province:"Jiangxi",cityCn:"景德镇",provCn:"江西"},
+  {cat:"Ceramic&Tableware",catCn:"陶瓷餐具",product:"Dinner Sets",city:"Chaozhou",province:"Guangdong",cityCn:"潮州",provCn:"广东"},
+  {cat:"Ceramic&Tableware",catCn:"陶瓷餐具",product:"Chopsticks",city:"Ningbo",province:"Zhejiang",cityCn:"宁波",provCn:"浙江"},
+
+  // Festival & Decoration (扩展)
+  {cat:"Festival&Decor",catCn:"节庆装饰",product:"Christmas Decorations",city:"Yiwu",province:"Zhejiang",cityCn:"义乌",provCn:"浙江"},
+  {cat:"Festival&Decor",catCn:"节庆装饰",product:"Party Supplies",city:"Yiwu",province:"Zhejiang",cityCn:"义乌",provCn:"浙江"},
+  {cat:"Festival&Decor",catCn:"节庆装饰",product:"Lanterns",city:"Zhongshan",province:"Guangdong",cityCn:"中山",provCn:"广东"},
+  {cat:"Festival&Decor",catCn:"节庆装饰",product:"Gift Wrapping",city:"Dongguan",province:"Guangdong",cityCn:"东莞",provCn:"广东"},
+  {cat:"Festival&Decor",catCn:"节庆装饰",product:"Ribbons & Bows",city:"Xiamen",province:"Fujian",cityCn:"厦门",provCn:"福建"},
+  {cat:"Festival&Decor",catCn:"节庆装饰",product:"Artificial Flowers",city:"Yiwu",province:"Zhejiang",cityCn:"义乌",provCn:"浙江"},
+  {cat:"Festival&Decor",catCn:"节庆装饰",product:"Greeting Cards",city:"Shenzhen",province:"Guangdong",cityCn:"深圳",provCn:"广东"},
+  {cat:"Festival&Decor",catCn:"节庆装饰",product:"Fireworks",city:"Liuyang",province:"Hunan",cityCn:"浏阳",provCn:"湖南"},
+
+  // Outdoor & Travel (扩展)
+  {cat:"Outdoor&Travel",catCn:"户外旅行",product:"Camping Gear",city:"Yongkang",province:"Zhejiang",cityCn:"永康",provCn:"浙江"},
+  {cat:"Outdoor&Travel",catCn:"户外旅行",product:"Hiking Backpacks",city:"Quanzhou",province:"Fujian",cityCn:"泉州",provCn:"福建"},
+  {cat:"Outdoor&Travel",catCn:"户外旅行",product:"Waterproof Bags",city:"Quanzhou",province:"Fujian",cityCn:"泉州",provCn:"福建"},
+  {cat:"Outdoor&Travel",catCn:"户外旅行",product:"Travel Pillows",city:"Nantong",province:"Jiangsu",cityCn:"南通",provCn:"江苏"},
+  {cat:"Outdoor&Travel",catCn:"户外旅行",product:"Suitcases / Luggage",city:"Pinghu",province:"Zhejiang",cityCn:"平湖",provCn:"浙江"},
+  {cat:"Outdoor&Travel",catCn:"户外旅行",product:"Sleeping Bags",city:"Nantong",province:"Jiangsu",cityCn:"南通",provCn:"江苏"},
+
+  // Auto Accessories (扩展)
+  {cat:"Auto",catCn:"汽车用品",product:"Car Organizers",city:"Guangzhou",province:"Guangdong",cityCn:"广州",provCn:"广东"},
+  {cat:"Auto",catCn:"汽车用品",product:"Car Air Fresheners",city:"Yiwu",province:"Zhejiang",cityCn:"义乌",provCn:"浙江"},
+  {cat:"Auto",catCn:"汽车用品",product:"Seat Covers",city:"Guangzhou",province:"Guangdong",cityCn:"广州",provCn:"广东"},
+  {cat:"Auto",catCn:"汽车用品",product:"Steering Wheel Covers",city:"Yiwu",province:"Zhejiang",cityCn:"义乌",provCn:"浙江"},
+  {cat:"Auto",catCn:"汽车用品",product:"Car Wash Supplies",city:"Yongkang",province:"Zhejiang",cityCn:"永康",provCn:"浙江"},
+
+  // Smart Wearable (扩展)
+  {cat:"SmartWearable",catCn:"智能穿戴",product:"Smart Watches",city:"Shenzhen",province:"Guangdong",cityCn:"深圳",provCn:"广东"},
+  {cat:"SmartWearable",catCn:"智能穿戴",product:"Smart Bands",city:"Shenzhen",province:"Guangdong",cityCn:"深圳",provCn:"广东"},
+  {cat:"SmartWearable",catCn:"智能穿戴",product:"VR Glasses",city:"Shenzhen",province:"Guangdong",cityCn:"深圳",provCn:"广东"},
+  {cat:"SmartWearable",catCn:"智能穿戴",product:"Smart Rings",city:"Shenzhen",province:"Guangdong",cityCn:"深圳",provCn:"广东"},
+
+  // Stationery (扩展)
+  {cat:"Stationery",catCn:"学生文具",product:"School Bags",city:"Quanzhou",province:"Fujian",cityCn:"泉州",provCn:"福建"},
+  {cat:"Stationery",catCn:"学生文具",product:"Art Supplies",city:"Ningbo",province:"Zhejiang",cityCn:"宁波",provCn:"浙江"},
+  {cat:"Stationery",catCn:"学生文具",product:"Calculators",city:"Shenzhen",province:"Guangdong",cityCn:"深圳",provCn:"广东"},
+  {cat:"Stationery",catCn:"学生文具",product:"Geometry Sets",city:"Ningbo",province:"Zhejiang",cityCn:"宁波",provCn:"浙江"},
+  {cat:"Stationery",catCn:"学生文具",product:"Whiteboards",city:"Shaoxing",province:"Zhejiang",cityCn:"绍兴",provCn:"浙江"},
+
+  // Candle & Aroma (扩展)
+  {cat:"Candle&Aroma",catCn:"香薰蜡烛",product:"Scented Candles",city:"Dongguan",province:"Guangdong",cityCn:"东莞",provCn:"广东"},
+  {cat:"Candle&Aroma",catCn:"香薰蜡烛",product:"Essential Oils",city:"Guangzhou",province:"Guangdong",cityCn:"广州",provCn:"广东"},
+  {cat:"Candle&Aroma",catCn:"香薰蜡烛",product:"Candle Holders",city:"Yiwu",province:"Zhejiang",cityCn:"义乌",provCn:"浙江"},
+  {cat:"Candle&Aroma",catCn:"香薰蜡烛",product:"Reed Diffusers",city:"Dongguan",province:"Guangdong",cityCn:"东莞",provCn:"广东"},
+  {cat:"Candle&Aroma",catCn:"香薰蜡烛",product:"Incense",city:"Xiamen",province:"Fujian",cityCn:"厦门",provCn:"福建"},
+
+  // Clock & Watch (扩展)
+  {cat:"Clock&Watch",catCn:"钟表",product:"Wall Clocks",city:"Zhangzhou",province:"Fujian",cityCn:"漳州",provCn:"福建"},
+  {cat:"Clock&Watch",catCn:"钟表",product:"Desk Clocks",city:"Zhangzhou",province:"Fujian",cityCn:"漳州",provCn:"福建"},
+  {cat:"Clock&Watch",catCn:"钟表",product:"Fashion Watches",city:"Shenzhen",province:"Guangdong",cityCn:"深圳",provCn:"广东"},
+  {cat:"Clock&Watch",catCn:"钟表",product:"Smart Watches",city:"Shenzhen",province:"Guangdong",cityCn:"深圳",provCn:"广东"},
+  {cat:"Clock&Watch",catCn:"钟表",product:"Alarm Clocks",city:"Zhangzhou",province:"Fujian",cityCn:"漳州",provCn:"福建"},
+
+  // Trophy & Medal (扩展)
+  {cat:"Trophy&Medal",catCn:"奖杯奖牌",product:"Trophies",city:"Wenzhou",province:"Zhejiang",cityCn:"温州",provCn:"浙江"},
+  {cat:"Trophy&Medal",catCn:"奖杯奖牌",product:"Medals",city:"Dongguan",province:"Guangdong",cityCn:"东莞",provCn:"广东"},
+  {cat:"Trophy&Medal",catCn:"奖杯奖牌",product:"Crystal Awards",city:"Pujiang",province:"Zhejiang",cityCn:"浦江",provCn:"浙江"},
+  {cat:"Trophy&Medal",catCn:"奖杯奖牌",product:"Acrylic Awards",city:"Shenzhen",province:"Guangdong",cityCn:"深圳",provCn:"广东"},
+  {cat:"Trophy&Medal",catCn:"奖杯奖牌",product:"Plaques",city:"Dongguan",province:"Guangdong",cityCn:"东莞",provCn:"广东"},
+
+  // Leather Goods (扩展)
+  {cat:"Leather",catCn:"皮具",product:"Leather Wallets",city:"Guangzhou",province:"Guangdong",cityCn:"广州",provCn:"广东"},
+  {cat:"Leather",catCn:"皮具",product:"Leather Belts",city:"Guangzhou",province:"Guangdong",cityCn:"广州",provCn:"广东"},
+  {cat:"Leather",catCn:"皮具",product:"Leather Bags",city:"Shiling",province:"Guangdong",cityCn:"狮岭",provCn:"广东"},
+  {cat:"Leather",catCn:"皮具",product:"Leather Portfolios",city:"Dongguan",province:"Guangdong",cityCn:"东莞",provCn:"广东"},
+  {cat:"Leather",catCn:"皮具",product:"PU Leather Products",city:"Baigou",province:"Hebei",cityCn:"白沟",provCn:"河北"},
+
+  // Eyewear (扩展)
+  {cat:"Eyewear",catCn:"眼镜",product:"Prescription Glasses",city:"Danyang",province:"Jiangsu",cityCn:"丹阳",provCn:"江苏"},
+  {cat:"Eyewear",catCn:"眼镜",product:"Sunglasses",city:"Xiamen",province:"Fujian",cityCn:"厦门",provCn:"福建"},
+  {cat:"Eyewear",catCn:"眼镜",product:"Reading Glasses",city:"Danyang",province:"Jiangsu",cityCn:"丹阳",provCn:"江苏"},
+  {cat:"Eyewear",catCn:"眼镜",product:"Safety Glasses",city:"Danyang",province:"Jiangsu",cityCn:"丹阳",provCn:"江苏"},
+  {cat:"Eyewear",catCn:"眼镜",product:"Optical Frames",city:"Danyang",province:"Jiangsu",cityCn:"丹阳",provCn:"江苏"},
+
+  // Musical Instruments (扩展)
+  {cat:"Musical",catCn:"乐器",product:"Guitars",city:"Huizhou",province:"Guangdong",cityCn:"惠州",provCn:"广东"},
+  {cat:"Musical",catCn:"乐器",product:"Violins",city:"Zhengzhou",province:"Henan",cityCn:"郑州",provCn:"河南"},
+  {cat:"Musical",catCn:"乐器",product:"Pianos",city:"Guangzhou",province:"Guangdong",cityCn:"广州",provCn:"广东"},
+  {cat:"Musical",catCn:"乐器",product:"Wind Instruments",city:"Zhengzhou",province:"Henan",cityCn:"郑州",provCn:"河南"},
+
+  // Home Appliances (扩展)
+  {cat:"Appliances",catCn:"小家电",product:"Humidifiers",city:"Foshan",province:"Guangdong",cityCn:"佛山",provCn:"广东"},
+  {cat:"Appliances",catCn:"小家电",product:"Mini Fans",city:"Foshan",province:"Guangdong",cityCn:"佛山",provCn:"广东"},
+  {cat:"Appliances",catCn:"小家电",product:"Air Purifiers",city:"Shenzhen",province:"Guangdong",cityCn:"深圳",provCn:"广东"},
+  {cat:"Appliances",catCn:"小家电",product:"Coffee Makers",city:"Foshan",province:"Guangdong",cityCn:"佛山",provCn:"广东"},
+  {cat:"Appliances",catCn:"小家电",product:"Electric Kettles",city:"Foshan",province:"Guangdong",cityCn:"佛山",provCn:"广东"},
+
+  // Umbrella & Rain Gear (扩展)
+  {cat:"Umbrella",catCn:"伞具",product:"Folding Umbrellas",city:"Shaoxing",province:"Zhejiang",cityCn:"绍兴",provCn:"浙江"},
+  {cat:"Umbrella",catCn:"伞具",product:"Golf Umbrellas",city:"Shaoxing",province:"Zhejiang",cityCn:"绍兴",provCn:"浙江"},
+  {cat:"Umbrella",catCn:"伞具",product:"Beach Umbrellas",city:"Shaoxing",province:"Zhejiang",cityCn:"绍兴",provCn:"浙江"},
+  {cat:"Umbrella",catCn:"伞具",product:"Raincoats",city:"Jinjiang",province:"Fujian",cityCn:"晋江",provCn:"福建"},
+
+  // Luggage (扩展 - 旅行箱)
+  {cat:"Luggage",catCn:"旅行箱",product:"Hard Shell Suitcases",city:"Pinghu",province:"Zhejiang",cityCn:"平湖",provCn:"浙江"},
+  {cat:"Luggage",catCn:"旅行箱",product:"Soft Shell Suitcases",city:"Baigou",province:"Hebei",cityCn:"白沟",provCn:"河北"},
+  {cat:"Luggage",catCn:"旅行箱",product:"Briefcases",city:"Guangzhou",province:"Guangdong",cityCn:"广州",provCn:"广东"},
+  {cat:"Luggage",catCn:"旅行箱",product:"Kids Luggage",city:"Pinghu",province:"Zhejiang",cityCn:"平湖",provCn:"浙江"},
+
+  // Flags & Banners (扩展)
+  {cat:"Flags",catCn:"旗帜横幅",product:"National Flags",city:"Cangnan",province:"Zhejiang",cityCn:"苍南",provCn:"浙江"},
+  {cat:"Flags",catCn:"旗帜横幅",product:"Custom Banners",city:"Changzhou",province:"Jiangsu",cityCn:"常州",provCn:"江苏"},
+  {cat:"Flags",catCn:"旗帜横幅",product:"Beach Flags",city:"Cangnan",province:"Zhejiang",cityCn:"苍南",provCn:"浙江"},
+  {cat:"Flags",catCn:"旗帜横幅",product:"Table Flags",city:"Cangnan",province:"Zhejiang",cityCn:"苍南",provCn:"浙江"},
+
+  // Badges & Pins (扩展)
+  {cat:"Badges&Pins",catCn:"徽章别针",product:"Enamel Pins",city:"Dongguan",province:"Guangdong",cityCn:"东莞",provCn:"广东"},
+  {cat:"Badges&Pins",catCn:"徽章别针",product:"Button Badges",city:"Yiwu",province:"Zhejiang",cityCn:"义乌",provCn:"浙江"},
+  {cat:"Badges&Pins",catCn:"徽章别针",product:"Lapel Pins",city:"Dongguan",province:"Guangdong",cityCn:"东莞",provCn:"广东"},
+  {cat:"Badges&Pins",catCn:"徽章别针",product:"Name Badges",city:"Cangnan",province:"Zhejiang",cityCn:"苍南",provCn:"浙江"},
+
+  // Packaging (扩展)
+  {cat:"Packaging",catCn:"包装",product:"Gift Boxes",city:"Dongguan",province:"Guangdong",cityCn:"东莞",provCn:"广东"},
+  {cat:"Packaging",catCn:"包装",product:"Paper Bags (Gift)",city:"Quanzhou",province:"Fujian",cityCn:"泉州",provCn:"福建"},
+  {cat:"Packaging",catCn:"包装",product:"Ribbons & Wrapping",city:"Xiamen",province:"Fujian",cityCn:"厦门",provCn:"福建"},
+  {cat:"Packaging",catCn:"包装",product:"Display Stands",city:"Shenzhen",province:"Guangdong",cityCn:"深圳",provCn:"广东"},
+  {cat:"Packaging",catCn:"包装",product:"Jewelry Boxes",city:"Yiwu",province:"Zhejiang",cityCn:"义乌",provCn:"浙江"},
+
+  // Mirror & Comb (扩展)
+  {cat:"Mirror&Comb",catCn:"镜梳",product:"Compact Mirrors",city:"Yiwu",province:"Zhejiang",cityCn:"义乌",provCn:"浙江"},
+  {cat:"Mirror&Comb",catCn:"镜梳",product:"Combs & Hair Brushes",city:"Cangnan",province:"Zhejiang",cityCn:"苍南",provCn:"浙江"},
+  {cat:"Mirror&Comb",catCn:"镜梳",product:"Vanity Mirrors",city:"Yiwu",province:"Zhejiang",cityCn:"义乌",provCn:"浙江"},
+
+  // Sewing & Knitting (扩展)
+  {cat:"Sewing",catCn:"缝纫编织",product:"Sewing Kits",city:"Yiwu",province:"Zhejiang",cityCn:"义乌",provCn:"浙江"},
+  {cat:"Sewing",catCn:"缝纫编织",product:"Knitting Yarn",city:"Tongxiang",province:"Zhejiang",cityCn:"桐乡",provCn:"浙江"},
+  {cat:"Sewing",catCn:"缝纫编织",product:"Embroidery Threads",city:"Yiwu",province:"Zhejiang",cityCn:"义乌",provCn:"浙江"},
+
+  // Power & Lighting (扩展)
+  {cat:"Power&Lighting",catCn:"电源照明",product:"LED Torches",city:"Ningbo",province:"Zhejiang",cityCn:"宁波",provCn:"浙江"},
+  {cat:"Power&Lighting",catCn:"电源照明",product:"Solar Power Banks",city:"Shenzhen",province:"Guangdong",cityCn:"深圳",provCn:"广东"},
+  {cat:"Power&Lighting",catCn:"电源照明",product:"Desk Lamps",city:"Zhongshan",province:"Guangdong",cityCn:"中山",provCn:"广东"},
+  {cat:"Power&Lighting",catCn:"电源照明",product:"Night Lights",city:"Zhongshan",province:"Guangdong",cityCn:"中山",provCn:"广东"},
+  {cat:"Power&Lighting",catCn:"电源照明",product:"Emergency Lights",city:"Ningbo",province:"Zhejiang",cityCn:"宁波",provCn:"浙江"},
+
+  // ============================================================
+  // === 第二轮大幅扩展：覆盖整个礼品行业 ===
+  // ============================================================
+
+  // --- 深度扩展已有品类 ---
+  // Bags 深度扩展
+  {cat:"Bags",catCn:"箱包",product:"Cosmetic Bags",city:"Yiwu",province:"Zhejiang",cityCn:"义乌",provCn:"浙江"},
+  {cat:"Bags",catCn:"箱包",product:"Diaper Bags",city:"Quanzhou",province:"Fujian",cityCn:"泉州",provCn:"福建"},
+  {cat:"Bags",catCn:"箱包",product:"Fanny Packs",city:"Guangzhou",province:"Guangdong",cityCn:"广州",provCn:"广东"},
+  {cat:"Bags",catCn:"箱包",product:"Garment Bags",city:"Hangzhou",province:"Zhejiang",cityCn:"杭州",provCn:"浙江"},
+  {cat:"Bags",catCn:"箱包",product:"Gym Bags",city:"Quanzhou",province:"Fujian",cityCn:"泉州",provCn:"福建"},
+  {cat:"Bags",catCn:"箱包",product:"Insulated Bags",city:"Quanzhou",province:"Fujian",cityCn:"泉州",provCn:"福建"},
+  {cat:"Bags",catCn:"箱包",product:"Messenger Bags",city:"Guangzhou",province:"Guangdong",cityCn:"广州",provCn:"广东"},
+  {cat:"Bags",catCn:"箱包",product:"Shopping Bags",city:"Wenzhou",province:"Zhejiang",cityCn:"温州",provCn:"浙江"},
+  {cat:"Bags",catCn:"箱包",product:"Sports Backpacks",city:"Quanzhou",province:"Fujian",cityCn:"泉州",provCn:"福建"},
+
+  // Clothing 深度扩展
+  {cat:"Clothing",catCn:"服装",product:"Bathrobes",city:"Nantong",province:"Jiangsu",cityCn:"南通",provCn:"江苏"},
+  {cat:"Clothing",catCn:"服装",product:"Corporate Wear",city:"Zhongshan",province:"Guangdong",cityCn:"中山",provCn:"广东"},
+  {cat:"Clothing",catCn:"服装",product:"Custom Jerseys",city:"Jinjiang",province:"Fujian",cityCn:"晋江",provCn:"福建"},
+  {cat:"Clothing",catCn:"服装",product:"Hi-Vis Vests",city:"Qianjiang",province:"Hubei",cityCn:"潜江",provCn:"湖北"},
+  {cat:"Clothing",catCn:"服装",product:"Pajamas",city:"Yiwu",province:"Zhejiang",cityCn:"义乌",provCn:"浙江"},
+  {cat:"Clothing",catCn:"服装",product:"Rain Coats / Ponchos",city:"Jinjiang",province:"Fujian",cityCn:"晋江",provCn:"福建"},
+  {cat:"Clothing",catCn:"服装",product:"Swimwear",city:"Xingcheng",province:"Liaoning",cityCn:"兴城",provCn:"辽宁"},
+  {cat:"Clothing",catCn:"服装",product:"Ties",city:"Shengzhou",province:"Zhejiang",cityCn:"嵊州",provCn:"浙江"},
+  {cat:"Clothing",catCn:"服装",product:"Underwear",city:"Guangzhou",province:"Guangdong",cityCn:"广州",provCn:"广东"},
+  {cat:"Clothing",catCn:"服装",product:"Workwear / Uniforms",city:"Qianjiang",province:"Hubei",cityCn:"潜江",provCn:"湖北"},
+
+  // Drinkware 深度扩展
+  {cat:"Drinkware",catCn:"杯壶饮具",product:"Coffee Thermos",city:"Yongkang",province:"Zhejiang",cityCn:"永康",provCn:"浙江"},
+  {cat:"Drinkware",catCn:"杯壶饮具",product:"Goblets",city:"Qi County",province:"Shanxi",cityCn:"祁县",provCn:"山西"},
+  {cat:"Drinkware",catCn:"杯壶饮具",product:"Mason Jars",city:"Xuzhou",province:"Jiangsu",cityCn:"徐州",provCn:"江苏"},
+  {cat:"Drinkware",catCn:"杯壶饮具",product:"Silicone Collapsible Cups",city:"Dongguan",province:"Guangdong",cityCn:"东莞",provCn:"广东"},
+  {cat:"Drinkware",catCn:"杯壶饮具",product:"Stainless Steel Straws",city:"Yongkang",province:"Zhejiang",cityCn:"永康",provCn:"浙江"},
+  {cat:"Drinkware",catCn:"杯壶饮具",product:"Sublimation Mugs",city:"Chaozhou",province:"Guangdong",cityCn:"潮州",provCn:"广东"},
+  {cat:"Drinkware",catCn:"杯壶饮具",product:"Tumblers",city:"Yongkang",province:"Zhejiang",cityCn:"永康",provCn:"浙江"},
+
+  // Fun & Games 深度扩展
+  {cat:"Fun&Games",catCn:"玩具礼品",product:"Board Games",city:"Yiwu",province:"Zhejiang",cityCn:"义乌",provCn:"浙江"},
+  {cat:"Fun&Games",catCn:"玩具礼品",product:"Fidget Spinners / Toys",city:"Yiwu",province:"Zhejiang",cityCn:"义乌",provCn:"浙江"},
+  {cat:"Fun&Games",catCn:"玩具礼品",product:"Frisbees",city:"Yiwu",province:"Zhejiang",cityCn:"义乌",provCn:"浙江"},
+  {cat:"Fun&Games",catCn:"玩具礼品",product:"Puzzles",city:"Dongguan",province:"Guangdong",cityCn:"东莞",provCn:"广东"},
+  {cat:"Fun&Games",catCn:"玩具礼品",product:"RC Toys",city:"Chenghai",province:"Guangdong",cityCn:"澄海",provCn:"广东"},
+  {cat:"Fun&Games",catCn:"玩具礼品",product:"Stress Balls",city:"Ningbo",province:"Zhejiang",cityCn:"宁波",provCn:"浙江"},
+  {cat:"Fun&Games",catCn:"玩具礼品",product:"Yo-Yos",city:"Chenghai",province:"Guangdong",cityCn:"澄海",provCn:"广东"},
+
+  // Home & Living 深度扩展
+  {cat:"Home&Living",catCn:"家居生活",product:"Air Purifier Bags (Bamboo Charcoal)",city:"Quanzhou",province:"Fujian",cityCn:"泉州",provCn:"福建"},
+  {cat:"Home&Living",catCn:"家居生活",product:"Cushions / Throw Pillows",city:"Nantong",province:"Jiangsu",cityCn:"南通",provCn:"江苏"},
+  {cat:"Home&Living",catCn:"家居生活",product:"Door Stoppers",city:"Dongguan",province:"Guangdong",cityCn:"东莞",provCn:"广东"},
+  {cat:"Home&Living",catCn:"家居生活",product:"Flower Vases",city:"Yiwu",province:"Zhejiang",cityCn:"义乌",provCn:"浙江"},
+  {cat:"Home&Living",catCn:"家居生活",product:"Fridge Organizers",city:"Yiwu",province:"Zhejiang",cityCn:"义乌",provCn:"浙江"},
+  {cat:"Home&Living",catCn:"家居生活",product:"Key Holders / Hooks",city:"Yiwu",province:"Zhejiang",cityCn:"义乌",provCn:"浙江"},
+  {cat:"Home&Living",catCn:"家居生活",product:"Laundry Baskets",city:"Yiwu",province:"Zhejiang",cityCn:"义乌",provCn:"浙江"},
+  {cat:"Home&Living",catCn:"家居生活",product:"Storage Boxes",city:"Yiwu",province:"Zhejiang",cityCn:"义乌",provCn:"浙江"},
+  {cat:"Home&Living",catCn:"家居生活",product:"Tissue Box Covers",city:"Yiwu",province:"Zhejiang",cityCn:"义乌",provCn:"浙江"},
+  {cat:"Home&Living",catCn:"家居生活",product:"Wall Organizers",city:"Yiwu",province:"Zhejiang",cityCn:"义乌",provCn:"浙江"},
+
+  // USB & Tech 深度扩展
+  {cat:"USB&Tech",catCn:"电子科技",product:"Bluetooth Earbuds",city:"Shenzhen",province:"Guangdong",cityCn:"深圳",provCn:"广东"},
+  {cat:"USB&Tech",catCn:"电子科技",product:"Bluetooth Key Finders",city:"Shenzhen",province:"Guangdong",cityCn:"深圳",provCn:"广东"},
+  {cat:"USB&Tech",catCn:"电子科技",product:"Car Video Recorders",city:"Shenzhen",province:"Guangdong",cityCn:"深圳",provCn:"广东"},
+  {cat:"USB&Tech",catCn:"电子科技",product:"Digital Calendars",city:"Shenzhen",province:"Guangdong",cityCn:"深圳",provCn:"广东"},
+  {cat:"USB&Tech",catCn:"电子科技",product:"Digital Photo Frames",city:"Shenzhen",province:"Guangdong",cityCn:"深圳",provCn:"广东"},
+  {cat:"USB&Tech",catCn:"电子科技",product:"Laptop Stands",city:"Shenzhen",province:"Guangdong",cityCn:"深圳",provCn:"广东"},
+  {cat:"USB&Tech",catCn:"电子科技",product:"Mini Printers",city:"Shenzhen",province:"Guangdong",cityCn:"深圳",provCn:"广东"},
+  {cat:"USB&Tech",catCn:"电子科技",product:"Portable Projectors",city:"Shenzhen",province:"Guangdong",cityCn:"深圳",provCn:"广东"},
+  {cat:"USB&Tech",catCn:"电子科技",product:"Ring Lights",city:"Shenzhen",province:"Guangdong",cityCn:"深圳",provCn:"广东"},
+  {cat:"USB&Tech",catCn:"电子科技",product:"Smart Plugs",city:"Shenzhen",province:"Guangdong",cityCn:"深圳",provCn:"广东"},
+  {cat:"USB&Tech",catCn:"电子科技",product:"VR Headsets",city:"Shenzhen",province:"Guangdong",cityCn:"深圳",provCn:"广东"},
+  {cat:"USB&Tech",catCn:"电子科技",product:"Webcams",city:"Shenzhen",province:"Guangdong",cityCn:"深圳",provCn:"广东"},
+
+  // --- 全新品类 ---
+  // 母婴用品
+  {cat:"Baby&Maternity",catCn:"母婴用品",product:"Baby Bibs",city:"Yiwu",province:"Zhejiang",cityCn:"义乌",provCn:"浙江"},
+  {cat:"Baby&Maternity",catCn:"母婴用品",product:"Baby Blankets",city:"Nantong",province:"Jiangsu",cityCn:"南通",provCn:"江苏"},
+  {cat:"Baby&Maternity",catCn:"母婴用品",product:"Baby Bottles",city:"Guangzhou",province:"Guangdong",cityCn:"广州",provCn:"广东"},
+  {cat:"Baby&Maternity",catCn:"母婴用品",product:"Baby Clothing",city:"Yiwu",province:"Zhejiang",cityCn:"义乌",provCn:"浙江"},
+  {cat:"Baby&Maternity",catCn:"母婴用品",product:"Baby Diaper Bags",city:"Quanzhou",province:"Fujian",cityCn:"泉州",provCn:"福建"},
+  {cat:"Baby&Maternity",catCn:"母婴用品",product:"Baby Rattles / Teethers",city:"Yiwu",province:"Zhejiang",cityCn:"义乌",provCn:"浙江"},
+  {cat:"Baby&Maternity",catCn:"母婴用品",product:"Baby Towels",city:"Nantong",province:"Jiangsu",cityCn:"南通",provCn:"江苏"},
+  {cat:"Baby&Maternity",catCn:"母婴用品",product:"Nursing Covers",city:"Yiwu",province:"Zhejiang",cityCn:"义乌",provCn:"浙江"},
+  {cat:"Baby&Maternity",catCn:"母婴用品",product:"Pacifier Clips",city:"Yiwu",province:"Zhejiang",cityCn:"义乌",provCn:"浙江"},
+
+  // 假发发制品
+  {cat:"HairProducts",catCn:"假发发制品",product:"Human Hair Wigs",city:"Xuchang",province:"Henan",cityCn:"许昌",provCn:"河南"},
+  {cat:"HairProducts",catCn:"假发发制品",product:"Synthetic Wigs",city:"Xuchang",province:"Henan",cityCn:"许昌",provCn:"河南"},
+  {cat:"HairProducts",catCn:"假发发制品",product:"Hair Extensions",city:"Xuchang",province:"Henan",cityCn:"许昌",provCn:"河南"},
+  {cat:"HairProducts",catCn:"假发发制品",product:"Hair Clips / Toppers",city:"Qingdao",province:"Shandong",cityCn:"青岛",provCn:"山东"},
+  {cat:"HairProducts",catCn:"假发发制品",product:"Lace Front Wigs",city:"Xuchang",province:"Henan",cityCn:"许昌",provCn:"河南"},
+  {cat:"HairProducts",catCn:"假发发制品",product:"False Eyelashes",city:"Qingdao",province:"Shandong",cityCn:"青岛",provCn:"山东"},
+
+  // 文创IP潮玩
+  {cat:"CulturalCreative",catCn:"文创IP潮玩",product:"Blind Boxes",city:"Dongguan",province:"Guangdong",cityCn:"东莞",provCn:"广东"},
+  {cat:"CulturalCreative",catCn:"文创IP潮玩",product:"Cartoon Figurines",city:"Dongguan",province:"Guangdong",cityCn:"东莞",provCn:"广东"},
+  {cat:"CulturalCreative",catCn:"文创IP潮玩",product:"Cultural Creative Gifts",city:"Shenzhen",province:"Guangdong",cityCn:"深圳",provCn:"广东"},
+  {cat:"CulturalCreative",catCn:"文创IP潮玩",product:"Designer Toys",city:"Dongguan",province:"Guangdong",cityCn:"东莞",provCn:"广东"},
+  {cat:"CulturalCreative",catCn:"文创IP潮玩",product:"IP Keychains",city:"Yiwu",province:"Zhejiang",cityCn:"义乌",provCn:"浙江"},
+  {cat:"CulturalCreative",catCn:"文创IP潮玩",product:"Museum Merchandise",city:"Beijing",province:"Beijing",cityCn:"北京",provCn:"北京"},
+  {cat:"CulturalCreative",catCn:"文创IP潮玩",product:"Polaroid-style Cameras",city:"Shenzhen",province:"Guangdong",cityCn:"深圳",provCn:"广东"},
+  {cat:"CulturalCreative",catCn:"文创IP潮玩",product:"Pop Art Figurines",city:"Chenghai",province:"Guangdong",cityCn:"澄海",provCn:"广东"},
+
+  // 日化洗护
+  {cat:"HouseholdChemical",catCn:"日化洗护",product:"Hand Sanitisers",city:"Guangzhou",province:"Guangdong",cityCn:"广州",provCn:"广东"},
+  {cat:"HouseholdChemical",catCn:"日化洗护",product:"Hand Soaps",city:"Guangzhou",province:"Guangdong",cityCn:"广州",provCn:"广东"},
+  {cat:"HouseholdChemical",catCn:"日化洗护",product:"Shampoo / Body Wash",city:"Guangzhou",province:"Guangdong",cityCn:"广州",provCn:"广东"},
+  {cat:"HouseholdChemical",catCn:"日化洗护",product:"Laundry Detergent",city:"Guangzhou",province:"Guangdong",cityCn:"广州",provCn:"广东"},
+  {cat:"HouseholdChemical",catCn:"日化洗护",product:"Mosquito Repellent",city:"Zhongshan",province:"Guangdong",cityCn:"中山",provCn:"广东"},
+  {cat:"HouseholdChemical",catCn:"日化洗护",product:"Wet Wipes",city:"Xiantao",province:"Hubei",cityCn:"仙桃",provCn:"湖北"},
+
+  // 水具/咖啡器具
+  {cat:"Coffee&Tea",catCn:"茶具咖啡",product:"Coffee Drippers",city:"Chaozhou",province:"Guangdong",cityCn:"潮州",provCn:"广东"},
+  {cat:"Coffee&Tea",catCn:"茶具咖啡",product:"Coffee Filters",city:"Dongguan",province:"Guangdong",cityCn:"东莞",provCn:"广东"},
+  {cat:"Coffee&Tea",catCn:"茶具咖啡",product:"French Presses",city:"Yongkang",province:"Zhejiang",cityCn:"永康",provCn:"浙江"},
+  {cat:"Coffee&Tea",catCn:"茶具咖啡",product:"Gongfu Tea Sets",city:"Chaozhou",province:"Guangdong",cityCn:"潮州",provCn:"广东"},
+  {cat:"Coffee&Tea",catCn:"茶具咖啡",product:"Tea Caddies",city:"Dongguan",province:"Guangdong",cityCn:"东莞",provCn:"广东"},
+  {cat:"Coffee&Tea",catCn:"茶具咖啡",product:"Tea Infusers",city:"Yongkang",province:"Zhejiang",cityCn:"永康",provCn:"浙江"},
+
+  // 五金工具
+  {cat:"Hardware",catCn:"五金工具",product:"Axes",city:"Lishui",province:"Zhejiang",cityCn:"丽水",provCn:"浙江"},
+  {cat:"Hardware",catCn:"五金工具",product:"Carabiners",city:"Yongkang",province:"Zhejiang",cityCn:"永康",provCn:"浙江"},
+  {cat:"Hardware",catCn:"五金工具",product:"Hammers",city:"Yongkang",province:"Zhejiang",cityCn:"永康",provCn:"浙江"},
+  {cat:"Hardware",catCn:"五金工具",product:"Knives / Pocket Knives",city:"Yangjiang",province:"Guangdong",cityCn:"阳江",provCn:"广东"},
+  {cat:"Hardware",catCn:"五金工具",product:"Padlocks",city:"Yongkang",province:"Zhejiang",cityCn:"永康",provCn:"浙江"},
+  {cat:"Hardware",catCn:"五金工具",product:"Scissors",city:"Yangjiang",province:"Guangdong",cityCn:"阳江",provCn:"广东"},
+  {cat:"Hardware",catCn:"五金工具",product:"Screwdriver Sets",city:"Yongkang",province:"Zhejiang",cityCn:"永康",provCn:"浙江"},
+  {cat:"Hardware",catCn:"五金工具",product:"Wrench Sets",city:"Yongkang",province:"Zhejiang",cityCn:"永康",provCn:"浙江"},
+
+  // 灯饰照明
+  {cat:"Lighting",catCn:"灯饰照明",product:"Chandeliers",city:"Guzhen",province:"Guangdong",cityCn:"古镇",provCn:"广东"},
+  {cat:"Lighting",catCn:"灯饰照明",product:"Christmas Lights",city:"Guzhen",province:"Guangdong",cityCn:"古镇",provCn:"广东"},
+  {cat:"Lighting",catCn:"灯饰照明",product:"Festival Lights",city:"Guzhen",province:"Guangdong",cityCn:"古镇",provCn:"广东"},
+  {cat:"Lighting",catCn:"灯饰照明",product:"LED Strip Lights",city:"Shenzhen",province:"Guangdong",cityCn:"深圳",provCn:"广东"},
+  {cat:"Lighting",catCn:"灯饰照明",product:"Novelty Lamps",city:"Guzhen",province:"Guangdong",cityCn:"古镇",provCn:"广东"},
+  {cat:"Lighting",catCn:"灯饰照明",product:"Solar Garden Lights",city:"Zhongshan",province:"Guangdong",cityCn:"中山",provCn:"广东"},
+  {cat:"Lighting",catCn:"灯饰照明",product:"Table Lamps",city:"Guzhen",province:"Guangdong",cityCn:"古镇",provCn:"广东"},
+
+  // 假花/仿真植物
+  {cat:"ArtificialPlants",catCn:"仿真植物",product:"Artificial Flowers",city:"Yiwu",province:"Zhejiang",cityCn:"义乌",provCn:"浙江"},
+  {cat:"ArtificialPlants",catCn:"仿真植物",product:"Artificial Grass",city:"Yiwu",province:"Zhejiang",cityCn:"义乌",provCn:"浙江"},
+  {cat:"ArtificialPlants",catCn:"仿真植物",product:"Artificial Trees",city:"Dongguan",province:"Guangdong",cityCn:"东莞",provCn:"广东"},
+  {cat:"ArtificialPlants",catCn:"仿真植物",product:"Dried Flowers",city:"Yiwu",province:"Zhejiang",cityCn:"义乌",provCn:"浙江"},
+  {cat:"ArtificialPlants",catCn:"仿真植物",product:"Preserved Flowers",city:"Kunming",province:"Yunnan",cityCn:"昆明",provCn:"云南"},
+  {cat:"ArtificialPlants",catCn:"仿真植物",product:"Wreaths",city:"Yiwu",province:"Zhejiang",cityCn:"义乌",provCn:"浙江"},
+
+  // 烟具酒具
+  {cat:"Smoking&Wine",catCn:"烟具酒具",product:"Ashtrays",city:"Yiwu",province:"Zhejiang",cityCn:"义乌",provCn:"浙江"},
+  {cat:"Smoking&Wine",catCn:"烟具酒具",product:"Cigar Cutters",city:"Yangjiang",province:"Guangdong",cityCn:"阳江",provCn:"广东"},
+  {cat:"Smoking&Wine",catCn:"烟具酒具",product:"Cigar Humidors",city:"Dongguan",province:"Guangdong",cityCn:"东莞",provCn:"广东"},
+  {cat:"Smoking&Wine",catCn:"烟具酒具",product:"Cigarette Cases",city:"Yiwu",province:"Zhejiang",cityCn:"义乌",provCn:"浙江"},
+  {cat:"Smoking&Wine",catCn:"烟具酒具",product:"Decanters",city:"Qi County",province:"Shanxi",cityCn:"祁县",provCn:"山西"},
+  {cat:"Smoking&Wine",catCn:"烟具酒具",product:"Flasks (Liquor)",city:"Yongkang",province:"Zhejiang",cityCn:"永康",provCn:"浙江"},
+  {cat:"Smoking&Wine",catCn:"烟具酒具",product:"Lighters",city:"Wenzhou",province:"Zhejiang",cityCn:"温州",provCn:"浙江"},
+  {cat:"Smoking&Wine",catCn:"烟具酒具",product:"Wine Decanters",city:"Qi County",province:"Shanxi",cityCn:"祁县",provCn:"山西"},
+  {cat:"Smoking&Wine",catCn:"烟具酒具",product:"Wine Openers",city:"Yangjiang",province:"Guangdong",cityCn:"阳江",provCn:"广东"},
+
+  // 按摩/健康器械
+  {cat:"Massage&Health",catCn:"按摩健康",product:"Eye Massagers",city:"Foshan",province:"Guangdong",cityCn:"佛山",provCn:"广东"},
+  {cat:"Massage&Health",catCn:"按摩健康",product:"Foot Massagers",city:"Foshan",province:"Guangdong",cityCn:"佛山",provCn:"广东"},
+  {cat:"Massage&Health",catCn:"按摩健康",product:"Hand Massagers",city:"Fu'an",province:"Fujian",cityCn:"福安",provCn:"福建"},
+  {cat:"Massage&Health",catCn:"按摩健康",product:"Massage Guns",city:"Shenzhen",province:"Guangdong",cityCn:"深圳",provCn:"广东"},
+  {cat:"Massage&Health",catCn:"按摩健康",product:"Massage Rollers",city:"Yongkang",province:"Zhejiang",cityCn:"永康",provCn:"浙江"},
+  {cat:"Massage&Health",catCn:"按摩健康",product:"Neck Massagers",city:"Foshan",province:"Guangdong",cityCn:"佛山",provCn:"广东"},
+  {cat:"Massage&Health",catCn:"按摩健康",product:"Posture Correctors",city:"Yiwu",province:"Zhejiang",cityCn:"义乌",provCn:"浙江"},
+  {cat:"Massage&Health",catCn:"按摩健康",product:"TENS Units",city:"Shenzhen",province:"Guangdong",cityCn:"深圳",provCn:"广东"},
+
+  // 银发/老年用品
+  {cat:"SeniorCare",catCn:"银发用品",product:"Canes / Walking Sticks",city:"Jinhua",province:"Zhejiang",cityCn:"金华",provCn:"浙江"},
+  {cat:"SeniorCare",catCn:"银发用品",product:"Hearing Amplifiers",city:"Xiamen",province:"Fujian",cityCn:"厦门",provCn:"福建"},
+  {cat:"SeniorCare",catCn:"银发用品",product:"Hot Water Bottles",city:"Ningbo",province:"Zhejiang",cityCn:"宁波",provCn:"浙江"},
+  {cat:"SeniorCare",catCn:"银发用品",product:"Knee Braces",city:"Nantong",province:"Jiangsu",cityCn:"南通",provCn:"江苏"},
+  {cat:"SeniorCare",catCn:"银发用品",product:"Magnifying Glasses",city:"Yiwu",province:"Zhejiang",cityCn:"义乌",provCn:"浙江"},
+  {cat:"SeniorCare",catCn:"银发用品",product:"Reading Lights",city:"Zhongshan",province:"Guangdong",cityCn:"中山",provCn:"广东"},
+
+  // 园艺用品
+  {cat:"Gardening",catCn:"园艺用品",product:"Flower Pots",city:"Yixing",province:"Jiangsu",cityCn:"宜兴",provCn:"江苏"},
+  {cat:"Gardening",catCn:"园艺用品",product:"Garden Gloves",city:"Nantong",province:"Jiangsu",cityCn:"南通",provCn:"江苏"},
+  {cat:"Gardening",catCn:"园艺用品",product:"Garden Tools",city:"Yongkang",province:"Zhejiang",cityCn:"永康",provCn:"浙江"},
+  {cat:"Gardening",catCn:"园艺用品",product:"Planters",city:"Chaozhou",province:"Guangdong",cityCn:"潮州",provCn:"广东"},
+  {cat:"Gardening",catCn:"园艺用品",product:"Seed Packets (Promotional)",city:"Zhengzhou",province:"Henan",cityCn:"郑州",provCn:"河南"},
+  {cat:"Gardening",catCn:"园艺用品",product:"Watering Cans",city:"Taizhou",province:"Zhejiang",cityCn:"台州",provCn:"浙江"},
+
+  // 珠宝盒/展示
+  {cat:"Display&Storage",catCn:"展示收纳",product:"Acrylic Display Stands",city:"Shenzhen",province:"Guangdong",cityCn:"深圳",provCn:"广东"},
+  {cat:"Display&Storage",catCn:"展示收纳",product:"Business Card Holders",city:"Yiwu",province:"Zhejiang",cityCn:"义乌",provCn:"浙江"},
+  {cat:"Display&Storage",catCn:"展示收纳",product:"Countertop Displays",city:"Shenzhen",province:"Guangdong",cityCn:"深圳",provCn:"广东"},
+  {cat:"Display&Storage",catCn:"展示收纳",product:"Earring Displays",city:"Yiwu",province:"Zhejiang",cityCn:"义乌",provCn:"浙江"},
+  {cat:"Display&Storage",catCn:"展示收纳",product:"Ring Trays",city:"Yiwu",province:"Zhejiang",cityCn:"义乌",provCn:"浙江"},
+  {cat:"Display&Storage",catCn:"展示收纳",product:"Watch Boxes",city:"Guangzhou",province:"Guangdong",cityCn:"广州",provCn:"广东"},
+
+  // 办公桌面摆件
+  {cat:"DeskDecor",catCn:"桌面摆件",product:"Crystal Desk Ornaments",city:"Pujiang",province:"Zhejiang",cityCn:"浦江",provCn:"浙江"},
+  {cat:"DeskDecor",catCn:"桌面摆件",product:"Desk Globes",city:"Yiwu",province:"Zhejiang",cityCn:"义乌",provCn:"浙江"},
+  {cat:"DeskDecor",catCn:"桌面摆件",product:"Fidget Cubes",city:"Yiwu",province:"Zhejiang",cityCn:"义乌",provCn:"浙江"},
+  {cat:"DeskDecor",catCn:"桌面摆件",product:"Hourglasses",city:"Yiwu",province:"Zhejiang",cityCn:"义乌",provCn:"浙江"},
+  {cat:"DeskDecor",catCn:"桌面摆件",product:"Magnetic Sculptures",city:"Ningbo",province:"Zhejiang",cityCn:"宁波",provCn:"浙江"},
+  {cat:"DeskDecor",catCn:"桌面摆件",product:"Newton's Cradles",city:"Yiwu",province:"Zhejiang",cityCn:"义乌",provCn:"浙江"},
+  {cat:"DeskDecor",catCn:"桌面摆件",product:"Pen Holders",city:"Yiwu",province:"Zhejiang",cityCn:"义乌",provCn:"浙江"},
+
+  // 礼品卡/卡册
+  {cat:"GiftCards",catCn:"礼品卡册",product:"Gift Card Holders",city:"Dongguan",province:"Guangdong",cityCn:"东莞",provCn:"广东"},
+  {cat:"GiftCards",catCn:"礼品卡册",product:"Gift Vouchers",city:"Shenzhen",province:"Guangdong",cityCn:"深圳",provCn:"广东"},
+  {cat:"GiftCards",catCn:"礼品卡册",product:"Greeting Card Sets",city:"Shenzhen",province:"Guangdong",cityCn:"深圳",provCn:"广东"},
+  {cat:"GiftCards",catCn:"礼品卡册",product:"Membership Cards",city:"Shenzhen",province:"Guangdong",cityCn:"深圳",provCn:"广东"},
+  {cat:"GiftCards",catCn:"礼品卡册",product:"Scratch Cards",city:"Shenzhen",province:"Guangdong",cityCn:"深圳",provCn:"广东"},
+
+  // 竹木制品
+  {cat:"Bamboo&Wood",catCn:"竹木制品",product:"Bamboo Cheese Boards",city:"Anji",province:"Zhejiang",cityCn:"安吉",provCn:"浙江"},
+  {cat:"Bamboo&Wood",catCn:"竹木制品",product:"Bamboo Cutting Boards",city:"Anji",province:"Zhejiang",cityCn:"安吉",provCn:"浙江"},
+  {cat:"Bamboo&Wood",catCn:"竹木制品",product:"Bamboo Desk Organizers",city:"Anji",province:"Zhejiang",cityCn:"安吉",provCn:"浙江"},
+  {cat:"Bamboo&Wood",catCn:"竹木制品",product:"Bamboo Pens",city:"Anji",province:"Zhejiang",cityCn:"安吉",provCn:"浙江"},
+  {cat:"Bamboo&Wood",catCn:"竹木制品",product:"Bamboo Phone Stands",city:"Anji",province:"Zhejiang",cityCn:"安吉",provCn:"浙江"},
+  {cat:"Bamboo&Wood",catCn:"竹木制品",product:"Chopsticks (Bamboo)",city:"Anji",province:"Zhejiang",cityCn:"安吉",provCn:"浙江"},
+  {cat:"Bamboo&Wood",catCn:"竹木制品",product:"Wooden Coasters",city:"Yunhe",province:"Zhejiang",cityCn:"云和",provCn:"浙江"},
+  {cat:"Bamboo&Wood",catCn:"竹木制品",product:"Wooden Desk Accessories",city:"Yunhe",province:"Zhejiang",cityCn:"云和",provCn:"浙江"},
+
+  // 帆布/纺织袋
+  {cat:"Canvas&Textile",catCn:"帆布纺织袋",product:"Canvas Pouches",city:"Hangzhou",province:"Zhejiang",cityCn:"杭州",provCn:"浙江"},
+  {cat:"Canvas&Textile",catCn:"帆布纺织袋",product:"Canvas Tote Bags",city:"Hangzhou",province:"Zhejiang",cityCn:"杭州",provCn:"浙江"},
+  {cat:"Canvas&Textile",catCn:"帆布纺织袋",product:"Drawstring Bags",city:"Hangzhou",province:"Zhejiang",cityCn:"杭州",provCn:"浙江"},
+  {cat:"Canvas&Textile",catCn:"帆布纺织袋",product:"Shoe Bags",city:"Quanzhou",province:"Fujian",cityCn:"泉州",provCn:"福建"},
+  {cat:"Canvas&Textile",catCn:"帆布纺织袋",product:"Wine Bags (Fabric)",city:"Hangzhou",province:"Zhejiang",cityCn:"杭州",provCn:"浙江"},
+
+  // 乐器礼品
+  {cat:"MusicalGift",catCn:"乐器礼品",product:"Bluetooth Karaoke Mics",city:"Shenzhen",province:"Guangdong",cityCn:"深圳",provCn:"广东"},
+  {cat:"MusicalGift",catCn:"乐器礼品",product:"Harmonicas",city:"Dongguan",province:"Guangdong",cityCn:"东莞",provCn:"广东"},
+  {cat:"MusicalGift",catCn:"乐器礼品",product:"Kalimbas / Thumb Pianos",city:"Jinhua",province:"Zhejiang",cityCn:"金华",provCn:"浙江"},
+  {cat:"MusicalGift",catCn:"乐器礼品",product:"Mini Keyboards",city:"Huizhou",province:"Guangdong",cityCn:"惠州",provCn:"广东"},
+  {cat:"MusicalGift",catCn:"乐器礼品",product:"Ukuleles",city:"Huizhou",province:"Guangdong",cityCn:"惠州",provCn:"广东"},
+
+  // 花洒卫浴
+  {cat:"Bath&Shower",catCn:"卫浴花洒",product:"Bath Bombs",city:"Guangzhou",province:"Guangdong",cityCn:"广州",provCn:"广东"},
+  {cat:"Bath&Shower",catCn:"卫浴花洒",product:"Bath Salts",city:"Guangzhou",province:"Guangdong",cityCn:"广州",provCn:"广东"},
+  {cat:"Bath&Shower",catCn:"卫浴花洒",product:"Loofahs / Bath Sponges",city:"Yiwu",province:"Zhejiang",cityCn:"义乌",provCn:"浙江"},
+  {cat:"Bath&Shower",catCn:"卫浴花洒",product:"Shower Caps",city:"Yiwu",province:"Zhejiang",cityCn:"义乌",provCn:"浙江"},
+  {cat:"Bath&Shower",catCn:"卫浴花洒",product:"Shower Curtains",city:"Yiwu",province:"Zhejiang",cityCn:"义乌",provCn:"浙江"},
+  {cat:"Bath&Shower",catCn:"卫浴花洒",product:"Soap Dishes",city:"Chaozhou",province:"Guangdong",cityCn:"潮州",provCn:"广东"},
+  {cat:"Bath&Shower",catCn:"卫浴花洒",product:"Towel Sets",city:"Nantong",province:"Jiangsu",cityCn:"南通",provCn:"江苏"},
+
+  // 创意新奇
+  {cat:"Novelty",catCn:"创意新奇",product:"Bottle Openener Rings",city:"Yiwu",province:"Zhejiang",cityCn:"义乌",provCn:"浙江"},
+  {cat:"Novelty",catCn:"创意新奇",product:"Bubble Blowwers",city:"Yiwu",province:"Zhejiang",cityCn:"义乌",provCn:"浙江"},
+  {cat:"Novelty",catCn:"创意新奇",product:"Color-Changing Mugs",city:"Chaozhou",province:"Guangdong",cityCn:"潮州",provCn:"广东"},
+  {cat:"Novelty",catCn:"创意新奇",product:"Cube Timers",city:"Shenzhen",province:"Guangdong",cityCn:"深圳",provCn:"广东"},
+  {cat:"Novelty",catCn:"创意新奇",product:"Floating Pens",city:"Yiwu",province:"Zhejiang",cityCn:"义乌",provCn:"浙江"},
+  {cat:"Novelty",catCn:"创意新奇",product:"Gravity Blankets",city:"Nantong",province:"Jiangsu",cityCn:"南通",provCn:"江苏"},
+  {cat:"Novelty",catCn:"创意新奇",product:"Infinity Mirrors",city:"Yiwu",province:"Zhejiang",cityCn:"义乌",provCn:"浙江"},
+  {cat:"Novelty",catCn:"创意新奇",product:"Mood Rings",city:"Yiwu",province:"Zhejiang",cityCn:"义乌",provCn:"浙江"},
+  {cat:"Novelty",catCn:"创意新奇",product:"Phone Screen Magnifiers",city:"Shenzhen",province:"Guangdong",cityCn:"深圳",provCn:"广东"},
+
+  // 野餐/食品容器
+  {cat:"FoodContainer",catCn:"食品容器",product:"Bento Boxes",city:"Dongguan",province:"Guangdong",cityCn:"东莞",provCn:"广东"},
+  {cat:"FoodContainer",catCn:"食品容器",product:"Insulated Food Jars",city:"Yongkang",province:"Zhejiang",cityCn:"永康",provCn:"浙江"},
+  {cat:"FoodContainer",catCn:"食品容器",product:"Lunch Boxes",city:"Dongguan",province:"Guangdong",cityCn:"东莞",provCn:"广东"},
+  {cat:"FoodContainer",catCn:"食品容器",product:"Salad Containers",city:"Dongguan",province:"Guangdong",cityCn:"东莞",provCn:"广东"},
+  {cat:"FoodContainer",catCn:"食品容器",product:"Silicone Food Lids",city:"Dongguan",province:"Guangdong",cityCn:"东莞",provCn:"广东"},
+  {cat:"FoodContainer",catCn:"食品容器",product:"Vacuum Flasks (Food)",city:"Yongkang",province:"Zhejiang",cityCn:"永康",provCn:"浙江"},
+
+  // 钥匙/卡套
+  {cat:"KeyCardHolder",catCn:"钥匙卡套",product:"Card Holders (RFID)",city:"Dongguan",province:"Guangdong",cityCn:"东莞",provCn:"广东"},
+  {cat:"KeyCardHolder",catCn:"钥匙卡套",product:"ID Badge Reels",city:"Dongguan",province:"Guangdong",cityCn:"东莞",provCn:"广东"},
+  {cat:"KeyCardHolder",catCn:"钥匙卡套",product:"Key Organizers",city:"Yiwu",province:"Zhejiang",cityCn:"义乌",provCn:"浙江"},
+  {cat:"KeyCardHolder",catCn:"钥匙卡套",product:"Lanyard Reels",city:"Dongguan",province:"Guangdong",cityCn:"东莞",provCn:"广东"},
+  {cat:"KeyCardHolder",catCn:"钥匙卡套",product:"Passport Covers",city:"Yiwu",province:"Zhejiang",cityCn:"义乌",provCn:"浙江"},
+  {cat:"KeyCardHolder",catCn:"钥匙卡套",product:"Retractable Badge Holders",city:"Dongguan",province:"Guangdong",cityCn:"东莞",provCn:"广东"},
+
+  // 冰箱贴/磁吸
+  {cat:"Magnetic",catCn:"磁吸冰箱贴",product:"Flexible Magnets",city:"Yiwu",province:"Zhejiang",cityCn:"义乌",provCn:"浙江"},
+  {cat:"Magnetic",catCn:"磁吸冰箱贴",product:"Magnetic Bottle Openers",city:"Yiwu",province:"Zhejiang",cityCn:"义乌",provCn:"浙江"},
+  {cat:"Magnetic",catCn:"磁吸冰箱贴",product:"Magnetic Calendars",city:"Yiwu",province:"Zhejiang",cityCn:"义乌",provCn:"浙江"},
+  {cat:"Magnetic",catCn:"磁吸冰箱贴",product:"Magnetic Frames",city:"Yiwu",province:"Zhejiang",cityCn:"义乌",provCn:"浙江"},
+  {cat:"Magnetic",catCn:"磁吸冰箱贴",product:"Magnetic Notepads",city:"Yiwu",province:"Zhejiang",cityCn:"义乌",provCn:"浙江"},
+  {cat:"Magnetic",catCn:"磁吸冰箱贴",product:"PVC Fridge Magnets",city:"Yiwu",province:"Zhejiang",cityCn:"义乌",provCn:"浙江"},
+  {cat:"Magnetic",catCn:"磁吸冰箱贴",product:"Resin Fridge Magnets",city:"Yiwu",province:"Zhejiang",cityCn:"义乌",provCn:"浙江"},
+
+  // 帆/旗帜/横幅深度
+  {cat:"Flags",catCn:"旗帜横幅",product:"Feather Flags",city:"Cangnan",province:"Zhejiang",cityCn:"苍南",provCn:"浙江"},
+  {cat:"Flags",catCn:"旗帜横幅",product:"Pull Up Banners",city:"Changzhou",province:"Jiangsu",cityCn:"常州",provCn:"江苏"},
+  {cat:"Flags",catCn:"旗帜横幅",product:"Retractable Banners",city:"Changzhou",province:"Jiangsu",cityCn:"常州",provCn:"江苏"},
+  {cat:"Flags",catCn:"旗帜横幅",product:"Teardrop Flags",city:"Cangnan",province:"Zhejiang",cityCn:"苍南",provCn:"浙江"},
+  {cat:"Flags",catCn:"旗帜横幅",product:"X-Banners",city:"Changzhou",province:"Jiangsu",cityCn:"常州",provCn:"江苏"},
+];
+
+// Category CSS class mapping
+const CAT_CLASS = {
+  "Bags":"cat-bag","Clothing":"cat-clothing","Drinkware":"cat-drinkware",
+  "Exhibition&Events":"cat-exhibition","Fun&Games":"cat-fun","Headwear":"cat-headwear",
+  "Health&Personal":"cat-health","Home&Living":"cat-home","Keyrings&Tools":"cat-keyring",
+  "Leisure&Outdoors":"cat-leisure","Office":"cat-office","Pens&Pencils":"cat-pen",
+  "Print":"cat-print","USB&Tech":"cat-usb","Writing":"cat-writing",
+  "Food&Beverage":"cat-food","Pet":"cat-pet","Eco&Sustainable":"cat-eco",
+  "Jewelry":"cat-jewelry","Sports&Fitness":"cat-sports","Craft&Art":"cat-craft",
+  "Textile":"cat-textile","Cosmetic&Beauty":"cat-cosmetic","Ceramic&Tableware":"cat-ceramic",
+  "Festival&Decor":"cat-festival","Outdoor&Travel":"cat-outdoor","Auto":"cat-auto",
+  "SmartWearable":"cat-smart","Stationery":"cat-stationery","Candle&Aroma":"cat-candle",
+  "Clock&Watch":"cat-clock","Trophy&Medal":"cat-trophy","Leather":"cat-bag",
+  "Eyewear":"cat-smart","Musical":"cat-craft","Appliances":"cat-home",
+  "Umbrella":"cat-outdoor","Luggage":"cat-bag","Flags":"cat-exhibition",
+  "Badges&Pins":"cat-exhibition","Packaging":"cat-print","Mirror&Comb":"cat-health",
+  "Sewing":"cat-clothing","Power&Lighting":"cat-usb",
+  "Baby&Maternity":"cat-pet","HairProducts":"cat-cosmetic","CulturalCreative":"cat-fun",
+  "HouseholdChemical":"cat-health","Coffee&Tea":"cat-drinkware","Hardware":"cat-keyring",
+  "Lighting":"cat-office","ArtificialPlants":"cat-home","Smoking&Wine":"cat-leisure",
+  "Massage&Health":"cat-health","SeniorCare":"cat-health","Gardening":"cat-eco",
+  "Display&Storage":"cat-home","DeskDecor":"cat-office","GiftCards":"cat-print",
+  "Bamboo&Wood":"cat-eco","Canvas&Textile":"cat-bag","MusicalGift":"cat-fun",
+  "Bath&Shower":"cat-health","Novelty":"cat-fun","FoodContainer":"cat-drinkware",
+  "KeyCardHolder":"cat-keyring","Magnetic":"cat-stationery"
+};
+
+// Search aliases (Chinese keywords → English product names)
+const ALIASES = {
+  "背包":["Backpacks"],"书包":["Backpacks"],"手提包":["Shoppers / Tote Bags"],"托特包":["Shoppers / Tote Bags"],
+  "保温杯":["Flasks, Travel Mugs, Steel Bottles"],"不锈钢杯":["Flasks, Travel Mugs, Steel Bottles"],
+  "T恤":["T-Shirts / Singlets"],"体恤":["T-Shirts / Singlets"],"卫衣":["Hoodies / Pullovers"],
+  "polo衫":["Polo Shirts"],"外套":["Jackets"],"裤子":["Pants"],"短裤":["Shorts"],
+  "裙子":["Skirts / Dresses"],"袜子":["Socks"],"鞋":["Footwear"],"手套":["Gloves"],
+  "围巾":["Scarves"],"围裙":["Aprons"],"丝巾":["Scarves"],
+  "保温壶":["Flasks, Travel Mugs, Steel Bottles"],"塑料杯":["Plastic Shakers, Sports Bottles"],
+  "水杯":["Flasks, Travel Mugs, Steel Bottles"],"运动水壶":["Plastic Shakers, Sports Bottles"],
+  "红酒杯":["High-end Wine Glasses"],"陶瓷杯":["Ceramic Mugs"],"玻璃杯":["Borosilicate Glassware"],
+  "帐篷":["Large Marquees","Camping Tents","Camping Gear"],"挂绳":["Lanyards, Wrist Bands, Medals"],
+  "徽章":["Badge Holders, Name Badges","Enamel Pins","Button Badges","Lapel Pins"],
+  "毛绒玩具":["Plush & Textiles"],"塑料玩具":["Plastic & Electronic Toys"],
+  "帽子":["Baseball Caps, Flat Peaks, Trucker Caps","Beanies, Knitted Headbands","Bucket Hats, Sun Hats"],
+  "棒球帽":["Baseball Caps, Flat Peaks, Trucker Caps"],"遮阳帽":["Bucket Hats, Sun Hats"],
+  "毛毯":["Blankets, Pillows, Eye Masks"],"枕头":["Blankets, Pillows, Eye Masks"],
+  "眼罩":["Blankets, Pillows, Eye Masks"],"指甲刀":["Manicure Sets"],"口罩":["Face Masks, First Aid Kits"],
+  "急救包":["Face Masks, First Aid Kits"],"按摩器":["Head Massagers"],
+  "地垫":["Admats / Door Mats"],"酒具":["Bottle Coolers","Wine Accessories"],
+  "厨房":["Kitchenware"],"开瓶器":["Bottle Openeners","Corkscrews"],"存钱罐":["Coin Banks"],
+  "宠物":["Pet Accessories","Pet Toys","Pet Collars & Leashes","Pet Beds","Pet Bowls","Pet Clothing","Pet Grooming Tools"],
+  "手表":["Watches","Wall Clocks","Fashion Watches","Smart Watches"],
+  "钥匙扣":["Keyrings"],"望远镜":["Binoculars"],"工具":["General Tools","Tool Sets","Multi Tools"],
+  "卷尺":["Tape Measures"],"手电筒":["Torches / Flashlights"],
+  "烧烤":["BBQ Sets"],"折叠椅":["Chairs / Camping Chairs"],"健身带":["Fitness Bands"],
+  "高尔夫":["Golf Accessories","Golf Balls"],"跳绳":["Jump Ropes"],
+  "计步器":["Pedometers"],"野餐":["Picnic Rugs","Picnic Sets"],"球":["Sports Balls"],
+  "太阳镜":["Sunglasses"],"吸汗带":["Sweat Bands"],"雨伞":["Umbrellas"],
+  "笔记本":["Notebooks","Notepads"],"计算器":["Calculators"],"文件夹":["Portfolios"],
+  "便利贴":["Sticky Notes"],"回形针":["Clips"],"橡皮":["Erasers"],
+  "铅笔":["Lead Pencils","Coloured Pencils"],"笔":["Fountain Pens","Gel Pens","Ballpoint Pens","Highlighters","Stylus Pens","Plastic Pens","Novelty Pens","Eco Pens"],
+  "钢笔":["Fountain Pens"],"圆珠笔":["Ballpoint Pens"],"中性笔":["Gel Pens"],
+  "荧光笔":["Highlighters"],"马克笔":["Marker Pens"],
+  "蓝牙音箱":["Bluetooth Speakers"],"充电宝":["Powerbanks"],"充电线":["Charging Cables"],
+  "充电器":["Car Chargers","Wireless Chargers"],"耳机":["Earbuds","Headphones"],
+  "U盘":["USB Drives"],"鼠标垫":["Mouse Mats"],"手机支架":["Phone Stands"],
+  "无线充":["Wireless Chargers"],"旅行适配器":["Travel Adapters"],
+  "印刷":["Ad Labels","Business Cards","Calendars","Combo Pads","Pads & Planners"],
+  "名片":["Business Cards"],"日历":["Calendars"],"丝带":["Ribbons"],
+  "瑜伽垫":["Yoga Mats"],"哑铃":["Dumbbells / Weights"],"泳装":["Swimwear"],
+  "渔具":["Fishing Gear"],"运动鞋":["Sneakers / Sports Shoes"],"羽毛球拍":["Badminton Rackets"],
+  "环保":["Bamboo Products","Cotton Bags / Totes","Recycled Notebooks","Wheat Straw Products","Cork Products","RPET Bags","Jute Bags"],
+  "竹制品":["Bamboo Products"],"棉布袋":["Cotton Bags / Totes"],"软木":["Cork Products"],
+  "首饰":["Fashion Jewelry","Gold Jewelry","Pearl Jewelry","Silver Jewelry"],
+  "珍珠":["Pearl Jewelry"],"水晶":["Crystal Crafts","Crystal Ornaments","Crystal Awards"],
+  "人造宝石":["Artificial Gems"],"翡翠":["Jade Carvings"],
+  "工艺品":["Resin Crafts","Crystal Crafts","Bamboo Weaving","Wood Carvings","Embroidery"],
+  "树脂":["Resin Crafts"],"陶瓷工艺":["Ceramic Crafts"],"木雕":["Wood Carvings"],"刺绣":["Embroidery"],
+  "丝绸":["Silk Products"],"领带":["Neckties"],"毛巾":["Towels"],"床上用品":["Bedding Sets"],
+  "窗帘":["Curtains"],"羽绒服":["Down Jackets"],
+  "化妆":["Makeup Brushes","Cosmetic Bags","Nail Art Supplies"],"化妆包":["Cosmetic Bags"],
+  "化妆刷":["Makeup Brushes"],"美甲":["Nail Art Supplies"],
+  "餐具":["Porcelain Tableware","Stoneware","Bone China","Dinner Sets","Chopsticks"],
+  "瓷器":["Porcelain Tableware","Stoneware","Bone China"],"筷子":["Chopsticks"],
+  "圣诞":["Christmas Decorations"],"派对":["Party Supplies"],"灯笼":["Lanterns"],
+  "烟花":["Fireworks"],"假花":["Artificial Flowers"],"贺卡":["Greeting Cards"],
+  "奖杯":["Trophies"],"奖牌":["Medals"],"奖座":["Acrylic Awards","Plaques"],
+  "箱包":["Hard Shell Suitcases","Soft Shell Suitcases","Briefcases","Kids Luggage"],
+  "行李箱":["Hard Shell Suitcases","Soft Shell Suitcases"],
+  "皮具":["Leather Wallets","Leather Belts","Leather Bags","Leather Portfolios","PU Leather Products"],
+  "皮带":["Leather Belts"],"皮包":["Leather Bags"],
+  "眼镜":["Prescription Glasses","Sunglasses","Reading Glasses","Safety Glasses","Optical Frames"],
+  "乐器":["Guitars","Violins","Pianos","Wind Instruments"],
+  "吉他":["Guitars"],"小提琴":["Violins"],"钢琴":["Pianos"],
+  "加湿器":["Humidifiers"],"风扇":["Mini Fans"],"净化器":["Air Purifiers"],
+  "咖啡机":["Coffee Makers"],"电热水壶":["Electric Kettles"],
+  "雨衣":["Raincoats"],"折叠伞":["Folding Umbrellas"],"高尔夫伞":["Golf Umbrellas"],
+  "旗帜":["National Flags","Custom Banners","Beach Flags","Table Flags"],
+  "横幅":["Custom Banners"],
+  "别针":["Enamel Pins","Button Badges","Lapel Pins"],
+  "礼品盒":["Gift Boxes"],"包装":["Gift Boxes","Paper Bags (Gift)","Ribbons & Wrapping"],
+  "镜子":["Compact Mirrors","Vanity Mirrors"],"梳子":["Combs & Hair Brushes"],
+  "缝纫":["Sewing Kits","Embroidery Threads"],"毛线":["Knitting Yarn"],
+  "手电":["LED Torches"],"台灯":["Desk Lamps"],"小夜灯":["Night Lights"],
+  "香薰":["Scented Candles","Essential Oils","Reed Diffusers"],"蜡烛":["Scented Candles","Candle Holders"],
+  "精油":["Essential Oils"],"线香":["Incense"],
+  "闹钟":["Alarm Clocks"],"挂钟":["Wall Clocks"],
+  "智能手表":["Smart Watches"],"智能手环":["Smart Bands"],"智能戒指":["Smart Rings"],
+  "VR":["VR Glasses"],
+  "汽车":["Car Organizers","Car Air Fresheners","Seat Covers","Steering Wheel Covers","Car Wash Supplies"],
+  "汽车香水":["Car Air Fresheners"],"座套":["Seat Covers"],"方向盘套":["Steering Wheel Covers"],
+  "户外":["Camping Gear","Hiking Backpacks","Waterproof Bags","Travel Pillows","Sleeping Bags"],
+  "露营":["Camping Gear","Camping Tents","Camping Chairs"],
+  "展示架":["Display Stands"],"首饰盒":["Jewelry Boxes"],
+  "宠物玩具":["Pet Toys"],"宠物衣服":["Pet Clothing"],"宠物碗":["Pet Bowls"],
+  "商务卡包":["Business Card Holders"],"公文包":["Briefcases"],
+  "旅行枕":["Travel Pillows"],"睡袋":["Sleeping Bags"],
+  "沙滩伞":["Beach Umbrellas"],"沙滩旗":["Beach Flags"],
+  "白板":["Whiteboards"],"美术用品":["Art Supplies"],"几何套装":["Geometry Sets"],
+
+  // 第二轮扩展别名
+  "化妆包":["Cosmetic Bags","Cosmetic Bags"],"妈咪包":["Baby Diaper Bags","Diaper Bags"],
+  "尿布包":["Diaper Bags"],"婴儿":["Baby Bibs","Baby Blankets","Baby Clothing","Baby Rattles / Teethers"],
+  "奶瓶":["Baby Bottles"],"口水巾":["Baby Bibs"],"磨牙棒":["Baby Rattles / Teethers"],
+  "假发":["Human Hair Wigs","Synthetic Wigs","Hair Extensions","Lace Front Wigs"],
+  "假睫毛":["False Eyelashes"],"接发":["Hair Extensions"],
+  "盲盒":["Blind Boxes"],"潮玩":["Designer Toys","Blind Boxes","Cartoon Figurines"],
+  "IP周边":["IP Keychains","Cultural Creative Gifts","Museum Merchandise"],
+  "博物馆":["Museum Merchandise"],"文创":["Cultural Creative Gifts","Museum Merchandise"],
+  "洗手液":["Hand Soaps","Hand Sanitisers"],"消毒":["Hand Sanitisers","Wet Wipes"],
+  "湿巾":["Wet Wipes"],"驱蚊":["Mosquito Repellent"],
+  "茶具":["Gongfu Tea Sets","Tea Caddies","Tea Infusers"],"咖啡":["Coffee Drippers","Coffee Filters","French Presses"],
+  "功夫茶":["Gongfu Tea Sets"],"茶罐":["Tea Caddies"],
+  "五金":["Hammers","Padlocks","Screwdriver Sets","Wrench Sets","Knives / Pocket Knives","Scissors"],
+  "锤子":["Hammers"],"锁":["Padlocks"],"螺丝刀":["Screwdriver Sets"],"扳手":["Wrench Sets"],
+  "刀":["Knives / Pocket Knives"],"剪刀":["Scissors"],"登山扣":["Carabiners"],
+  "灯":["Chandeliers","Table Lamps","Christmas Lights","LED Strip Lights","Solar Garden Lights"],
+  "灯饰":["Chandeliers","Novelty Lamps","Festival Lights"],"圣诞灯":["Christmas Lights"],
+  "仿真花":["Artificial Flowers","Dried Flowers","Preserved Flowers","Wreaths"],
+  "干花":["Dried Flowers"],"永生花":["Preserved Flowers"],"花环":["Wreaths"],
+  "烟灰缸":["Ashtrays"],"打火机":["Lighters"],"雪茄":["Cigar Cutters","Cigar Humidors"],
+  "醒酒器":["Decanters","Wine Decanters"],"酒壶":["Flasks (Liquor)"],
+  "按摩枪":["Massage Guns"],"筋膜枪":["Massage Guns"],"颈椎按摩":["Neck Massagers"],
+  "眼部按摩":["Eye Massagers"],"足浴":["Foot Massagers"],
+  "拐杖":["Canes / Walking Sticks"],"助听器":["Hearing Amplifiers"],
+  "热水袋":["Hot Water Bottles"],"护膝":["Knee Braces"],"放大镜":["Magnifying Glasses"],
+  "花盆":["Flower Pots","Planters"],"园艺":["Garden Tools","Garden Gloves","Watering Cans"],
+  "园艺手套":["Garden Gloves"],"浇水壶":["Watering Cans"],
+  "展示架":["Acrylic Display Stands","Countertop Displays","Display Stands"],
+  "名片盒":["Business Card Holders"],"手表盒":["Watch Boxes"],
+  "水晶摆件":["Crystal Desk Ornaments"],"沙漏":["Hourglasses"],
+  "笔筒":["Pen Holders"],"牛顿摆":["Newton's Cradles"],"磁力雕塑":["Magnetic Sculptures"],
+  "礼品卡":["Gift Card Holders","Gift Vouchers","Membership Cards"],"代金券":["Gift Vouchers"],
+  "会员卡":["Membership Cards"],"刮刮卡":["Scratch Cards"],
+  "竹制品":["Bamboo Cheese Boards","Bamboo Cutting Boards","Bamboo Desk Organizers","Bamboo Pens","Bamboo Phone Stands","Chopsticks (Bamboo)"],
+  "竹砧板":["Bamboo Cutting Boards"],"竹手机支架":["Bamboo Phone Stands"],
+  "帆布袋":["Canvas Tote Bags","Canvas Pouches"],"棉布袋":["Canvas Tote Bags","Cotton Bags / Totes"],
+  "鞋袋":["Shoe Bags"],"酒袋":["Wine Bags (Fabric)"],
+  "尤克里里":["Ukuleles"],"拇指琴":["Kalimbas / Thumb Pianos"],
+  "麦克风":["Bluetooth Karaoke Mics"],"口琴":["Harmonicas"],
+  "浴球":["Bath Bombs"],"浴盐":["Bath Salts"],"沐浴球":["Loofahs / Bath Sponges"],
+  "浴帽":["Shower Caps"],"浴帘":["Shower Curtains"],"毛巾套装":["Towel Sets"],
+  "肥皂盒":["Soap Dishes"],
+  "变色杯":["Color-Changing Mugs"],"泡泡":["Bubble Blowwers"],
+  "便当盒":["Bento Boxes"],"保温饭盒":["Insulated Food Jars","Vacuum Flasks (Food)"],
+  "午餐盒":["Lunch Boxes"],"硅胶盖":["Silicone Food Lids"],
+  "卡套":["Card Holders (RFID)","Retractable Badge Holders"],
+  "护照套":["Passport Covers"],"伸缩扣":["Retractable Badge Holders","Lanyard Reels"],
+  "冰箱贴":["PVC Fridge Magnets","Resin Fridge Magnets","Flexible Magnets"],
+  "磁性开瓶器":["Magnetic Bottle Openers"],"磁贴日历":["Magnetic Calendars"],
+  "旗帜":["Feather Flags","Teardrop Flags","National Flags","Custom Banners"],
+  "刀旗":["Feather Flags"],"水滴旗":["Teardrop Flags"],"易拉宝":["Pull Up Banners","Retractable Banners"],
+  "X展架":["X-Banners"],
+  "抱枕":["Cushions / Throw Pillows"],"收纳盒":["Storage Boxes"],
+  "抽纸盒":["Tissue Box Covers"],"花瓶":["Flower Vases"],
+  "钥匙钩":["Key Holders / Hooks"],"门吸":["Door Stoppers"],
+  "空气净化袋":["Air Purifier Bags (Bamboo Charcoal)"],
+  "桌游":["Board Games"],"减压球":["Stress Balls"],"飞盘":["Frisbees"],
+  "拼图":["Puzzles"],"遥控玩具":["RC Toys"],"指尖陀螺":["Fidget Spinners / Toys"],
+  "浴袍":["Bathrobes"],"工装":["Workwear / Uniforms","Corporate Wear"],
+  "球衣":["Custom Jerseys"],"睡衣":["Pajamas"],"内衣":["Underwear"],
+  "领带":["Ties","Neckties"],"雨衣":["Rain Coats / Ponchos"],
+  "保温杯套":["Stubby Holders / Can Coolers","Bottle Coolers"],
+  "吸管":["Stainless Steel Straws"],"硅胶杯":["Silicone Collapsible Cups"],
+  "梅森杯":["Mason Jars"],"转印杯":["Sublimation Mugs"],
+  "卡比纳":["Carabiners"],
+  "扑克":["Board Games"],"悠悠球":["Yo-Yos"],
+  "公文包":["Briefcases","Leather Portfolios"],
+  "户外椅":["Chairs / Camping Chairs"],
+};
+
+// ========== APP ==========
+let activeFilter = "all";
+let activeCity = "all";
+let currentView = "card";
+
+function init() {
+  // Stats
+  const products = new Set(DATA.map(d => d.product));
+  const cities = new Set(DATA.map(d => d.city));
+  const cats = new Set(DATA.map(d => d.cat));
+  const provs = new Set(DATA.map(d => d.province));
+  document.getElementById('statProducts').textContent = products.size;
+  document.getElementById('statCities').textContent = cities.size;
+  document.getElementById('statCategories').textContent = cats.size;
+  document.getElementById('statProvinces').textContent = provs.size;
+
+  // Build filter tags
+  buildFilters();
+  buildCityFilters();
+  render(DATA);
+}
+
+function buildFilters() {
+  const bar = document.getElementById('filterBar');
+  const cats = [...new Set(DATA.map(d => d.cat))];
+  // Sort by count
+  const catCounts = {};
+  cats.forEach(c => { catCounts[c] = DATA.filter(d => d.cat === c).length; });
+  cats.sort((a, b) => catCounts[b] - catCounts[a]);
+
+  let html = `<span class="filter-tag active" onclick="filterCat('all',this)">全部</span>`;
+  cats.forEach(c => {
+    const cn = DATA.find(d => d.cat === c)?.catCn || c;
+    html += `<span class="filter-tag" onclick="filterCat('${c}',this)">${cn}</span>`;
+  });
+  bar.innerHTML = html;
+}
+
+function filterCat(cat, el) {
+  activeFilter = cat;
+  // Clear city filter when switching category
+  if (cat !== 'all') {
+    activeCity = 'all';
+    document.querySelectorAll('.city-tag').forEach(t => t.classList.remove('active'));
+    document.getElementById('cityStatsPanel').classList.remove('show');
+  }
+  document.querySelectorAll('.filter-tag').forEach(t => t.classList.remove('active'));
+  el.classList.add('active');
+  doSearch();
+}
+
+// ========== City Filter ==========
+function buildCityFilters() {
+  const bar = document.getElementById('cityFilterBar');
+  
+  // Group cities by province
+  const provMap = {};
+  DATA.forEach(d => {
+    if (!provMap[d.provCn]) provMap[d.provCn] = new Set();
+    provMap[d.provCn].add(d.cityCn);
+  });
+
+  // Sort provinces by city count
+  const provOrder = Object.keys(provMap).sort((a, b) => provMap[b].size - provMap[a].size);
+  // Default expanded provinces
+  const expanded = new Set(['广东', '浙江']);
+
+  let html = '';
+  provOrder.forEach(prov => {
+    const cities = [...provMap[prov]].sort((a, b) => {
+      const ca = DATA.filter(d => d.cityCn === a).length;
+      const cb = DATA.filter(d => d.cityCn === b).length;
+      return cb - ca;
+    });
+    const collapsed = expanded.has(prov) ? '' : ' collapsed';
+    html += `<div class="city-province-group${collapsed}">`;
+    html += `<div class="city-province-label" onclick="this.parentElement.classList.toggle('collapsed')">${prov}（${cities.length}城）</div>`;
+    html += `<div class="city-province-tags">`;
+    cities.forEach(city => {
+      const count = DATA.filter(d => d.cityCn === city).length;
+      const catCount = new Set(DATA.filter(d => d.cityCn === city).map(d => d.catCn)).size;
+      html += `<span class="city-tag" onclick="filterCity('${city}',this)" title="${catCount}个品类 · ${count}个产品">${city}<span class="city-count">${count}</span></span>`;
+    });
+    html += `</div></div>`;
+  });
+  bar.innerHTML = html;
+}
+
+function filterCity(city, el) {
+  if (activeCity === city) {
+    // Toggle off
+    activeCity = 'all';
+    document.querySelectorAll('.city-tag').forEach(t => t.classList.remove('active'));
+    document.getElementById('cityStatsPanel').classList.remove('show');
+  } else {
+    activeCity = city;
+    document.querySelectorAll('.city-tag').forEach(t => t.classList.remove('active'));
+    el.classList.add('active');
+    // Show city stats panel
+    showCityStats(city);
+  }
+  doSearch();
+}
+
+function showCityStats(city) {
+  const panel = document.getElementById('cityStatsPanel');
+  const grid = document.getElementById('cityStatsGrid');
+  const cityData = DATA.filter(d => d.cityCn === city);
+  
+  // Group by category
+  const catMap = {};
+  cityData.forEach(d => {
+    if (!catMap[d.catCn]) catMap[d.catCn] = { cat: d.cat, products: [] };
+    catMap[d.catCn].products.push(d.product);
+  });
+
+  const maxCount = Math.max(...Object.values(catMap).map(v => v.products.length));
+  const title = document.getElementById('cityStatsTitle');
+  title.textContent = `📊 ${city} — 品类分布（${Object.keys(catMap).length}个品类 · ${cityData.length}个产品）`;
+
+  let html = '';
+  Object.entries(catMap).sort((a, b) => b[1].products.length - a[1].products.length).forEach(([catCn, info]) => {
+    const count = info.products.length;
+    const pct = Math.round(count / maxCount * 100);
+    const cls = CAT_CLASS[info.cat] || 'cat-bag';
+    html += `<div class="city-stat-item" onclick="filterCat('${info.cat}',document.querySelector('.filter-tag[onclick*=\"${info.cat}\"]'))">
+      <div style="flex:1">
+        <div class="city-stat-name">${catCn}</div>
+        <div class="city-stat-detail">${info.products.slice(0, 3).join('、')}${info.products.length > 3 ? '...' : ''}</div>
+        <div class="city-stat-bar"><div class="city-stat-bar-fill" style="width:${pct}%"></div></div>
+      </div>
+      <div class="city-stat-count">${count}</div>
+    </div>`;
+  });
+  grid.innerHTML = html;
+  panel.classList.add('show');
+}
+
+function buildCityComparison() {
+  // Build a city → category count map for comparison
+  const cityCats = {};
+  DATA.forEach(d => {
+    if (!cityCats[d.cityCn]) cityCats[d.cityCn] = new Set();
+    cityCats[d.cityCn].add(d.catCn);
+  });
+  return cityCats;
+}
+
+function doSearch() {
+  const q = document.getElementById('searchInput').value.trim().toLowerCase();
+  let results = DATA;
+
+  // Category filter
+  if (activeFilter !== 'all') {
+    results = results.filter(d => d.cat === activeFilter);
+  }
+
+  // City filter
+  if (activeCity !== 'all') {
+    results = results.filter(d => d.cityCn === activeCity);
+  }
+
+  // Search
+  if (q) {
+    // Check aliases first
+    let aliasProducts = new Set();
+    Object.keys(ALIASES).forEach(key => {
+      if (key.toLowerCase().includes(q) || q.includes(key.toLowerCase())) {
+        ALIASES[key].forEach(p => aliasProducts.add(p));
+      }
+    });
+
+    results = results.filter(d => {
+      const text = `${d.product} ${d.cat} ${d.catCn} ${d.city} ${d.cityCn} ${d.province} ${d.provCn}`.toLowerCase();
+      return text.includes(q) || aliasProducts.has(d.product);
+    });
+  }
+
+  render(results);
+}
+
+function render(data) {
+  document.getElementById('resultsCount').textContent = `共找到 ${data.length} 条结果`;
+  document.getElementById('noResults').style.display = data.length ? 'none' : 'block';
+
+  renderCards(data);
+  renderList(data);
+}
+
+function highlightText(text, query) {
+  if (!query) return text;
+  const re = new RegExp(`(${query.replace(/[.*+?^${}()|[\]\\]/g,'\\$&')})`, 'gi');
+  return text.replace(re, '<span class="highlight">$1</span>');
+}
+
+function renderCards(data) {
+  const grid = document.getElementById('resultsGrid');
+  const q = document.getElementById('searchInput').value.trim().toLowerCase();
+
+  grid.innerHTML = data.map((d, i) => {
+    const cls = CAT_CLASS[d.cat] || 'cat-bag';
+    const prod = highlightText(d.product, q);
+    return `<div class="card" style="animation-delay:${Math.min(i * 0.03, 0.5)}s">
+      <span class="card-category ${cls}">${d.catCn}</span>
+      <div class="card-products">${prod}</div>
+      <div class="card-city">
+        <span class="city-icon">📍</span>
+        <span class="city-name">${d.cityCn}</span>
+        <span class="city-province">${d.provCn}省</span>
+      </div>
+    </div>`;
+  }).join('');
+}
+
+function renderList(data) {
+  const body = document.getElementById('listBody');
+  const q = document.getElementById('searchInput').value.trim().toLowerCase();
+
+  body.innerHTML = data.map(d => {
+    const prod = highlightText(d.product, q);
+    return `<div class="list-row">
+      <span class="list-cat">${d.catCn}</span>
+      <span>${prod}</span>
+      <span class="list-city">${d.cityCn}</span>
+      <span>${d.provCn}</span>
+    </div>`;
+  }).join('');
+}
+
+function setView(view, btn) {
+  currentView = view;
+  document.querySelectorAll('.view-btn').forEach(b => b.classList.remove('active'));
+  btn.classList.add('active');
+  document.getElementById('resultsGrid').style.display = view === 'card' ? 'grid' : 'none';
+  document.getElementById('resultsList').style.display = view === 'list' ? 'flex' : 'none';
+}
+
+// Search on type
+document.getElementById('searchInput').addEventListener('input', () => doSearch());
+document.getElementById('searchInput').addEventListener('keydown', e => { if(e.key==='Enter') doSearch(); });
+
+// Back to top
+window.addEventListener('scroll', () => {
+  document.getElementById('backTop').classList.toggle('show', window.scrollY > 400);
+});
+
+init();
+</script>
+</body>
+</html>
