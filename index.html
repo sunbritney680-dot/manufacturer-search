@@ -1410,22 +1410,22 @@ function parseAddressToCity(addr) {
       // Found province, now try to match specific city
       for (const c of cities) {
         const ci = CITY_COORDS[c];
-        if (ci && a.includes(ci.cn)) return { city: c, method: 'address', confidence: 'high', ...ci };
+        if (ci && a.includes(ci.cn)) return { city: c, method: 'address', confidence: 'high', lat: ci.lat, lng: ci.lng, cn: ci.cn, provCn: ci.provCn };
       }
       // Province matched but no specific city → return first city in that province as low confidence
       const firstCity = cities[0];
       const fc = CITY_COORDS[firstCity];
-      return { city: firstCity, method: 'address', confidence: 'mid', ...fc };
+      return { city: firstCity, method: 'address', confidence: 'mid', lat: fc.lat, lng: fc.lng, cn: fc.cn, provCn: fc.provCn };
     }
   }
   // Try English city names in address
   for (const [cityName, info] of Object.entries(CITY_COORDS)) {
     const re = new RegExp('\\b' + cityName.replace(/[.*+?^${}()|[\]\\]/g, '\\$&') + '\\b', 'i');
-    if (re.test(a)) return { city: cityName, method: 'address', confidence: 'high', ...info };
+    if (re.test(a)) return { city: cityName, method: 'address', confidence: 'high', lat: info.lat, lng: info.lng, cn: info.cn, provCn: info.provCn };
   }
   // Try Chinese city names directly
   for (const [cityName, info] of Object.entries(CITY_COORDS)) {
-    if (a.includes(info.cn)) return { city: cityName, method: 'address', confidence: 'high', ...info };
+    if (a.includes(info.cn)) return { city: cityName, method: 'address', confidence: 'high', lat: info.lat, lng: info.lng, cn: info.cn, provCn: info.provCn };
   }
   return null;
 }
@@ -1525,7 +1525,7 @@ async function aiMatch() {
       const key = addrResult.city;
       if (!seen.has(key)) {
         seen.add(key);
-        results.push({ ...addrResult, cityCn: addrResult.cn, provCn: addrResult.provCn });
+        results.push({ city: addrResult.city, method: addrResult.method, confidence: addrResult.confidence, lat: addrResult.lat, lng: addrResult.lng, cityCn: addrResult.cn, provCn: addrResult.provCn });
       }
     }
   }
@@ -1670,7 +1670,7 @@ async function processAIBatch(rows) {
       if (aiResult) {
         const cn = aiResult.trim().replace(/[。.！!，,]/g, '');
         for (const [eng, info] of Object.entries(CITY_COORDS)) {
-          if (cn.includes(info.cn) || cn === eng) { match = { city: eng, ...info }; break; }
+          if (cn.includes(info.cn) || cn === eng) { match = { city: eng, lat: info.lat, lng: info.lng, cn: info.cn, prov: info.prov, provCn: info.provCn }; break; }
         }
       }
     }
@@ -1936,12 +1936,12 @@ async function distSearch() {
   // Try to match city
   let match = null;
   // Try English name
-  if (CITY_COORDS[input]) match = { city: input, ...CITY_COORDS[input] };
+  if (CITY_COORDS[input]) { const info = CITY_COORDS[input]; match = { city: input, lat: info.lat, lng: info.lng, cn: info.cn, prov: info.prov, provCn: info.provCn }; }
   else {
     // Try Chinese name
     for (const [name, info] of Object.entries(CITY_COORDS)) {
       if (input === info.cn || input.includes(info.cn) || info.cn.includes(input)) {
-        match = { city: name, ...info };
+        match = { city: name, lat: info.lat, lng: info.lng, cn: info.cn, prov: info.prov, provCn: info.provCn };
         break;
       }
     }
@@ -1949,7 +1949,7 @@ async function distSearch() {
     if (!match) {
       for (const [name, info] of Object.entries(CITY_COORDS)) {
         if (name.toLowerCase().startsWith(input.toLowerCase()) || input.toLowerCase().startsWith(name.toLowerCase())) {
-          match = { city: name, ...info };
+          match = { city: name, lat: info.lat, lng: info.lng, cn: info.cn, prov: info.prov, provCn: info.provCn };
           break;
         }
       }
