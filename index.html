@@ -3,104 +3,152 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>中国礼品行业制造城市搜索</title>
+<title>中国礼品行业供应链智能平台</title>
 <style>
 *{margin:0;padding:0;box-sizing:border-box}
 :root{
   --primary:#0d9488;--primary-dark:#0f766e;--primary-light:#ccfbf1;
-  --accent:#f59e0b;--bg:#f0fdfa;--card:#fff;--text:#1e293b;--text-muted:#64748b;
+  --accent:#f59e0b;--accent-light:#fffbeb;
+  --bg:#f0fdfa;--card:#fff;--text:#1e293b;--text-muted:#64748b;
   --border:#e2e8f0;--shadow:0 4px 24px rgba(0,0,0,.08);
+  --blue:#1a56db;--blue-light:#e8f0fe;
+  --red:#ef4444;--green:#059669;
 }
 body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Hiragino Sans GB","Microsoft YaHei",sans-serif;background:var(--bg);color:var(--text);line-height:1.6}
-.header{background:linear-gradient(135deg,#0d9488 0%,#0f766e 50%,#115e59 100%);color:#fff;padding:40px 20px 50px;text-align:center;position:relative;overflow:hidden}
+
+/* Header */
+.header{background:linear-gradient(135deg,#0d9488 0%,#0f766e 50%,#115e59 100%);color:#fff;padding:30px 20px 36px;text-align:center;position:relative;overflow:hidden}
 .header::before{content:"";position:absolute;top:-50%;left:-50%;width:200%;height:200%;background:radial-gradient(circle,rgba(255,255,255,.06) 0%,transparent 70%);animation:pulse 8s ease-in-out infinite}
 @keyframes pulse{0%,100%{transform:scale(1)}50%{transform:scale(1.05)}}
-.header h1{font-size:2rem;font-weight:700;margin-bottom:8px;position:relative;z-index:1}
-.header p{font-size:1rem;opacity:.9;position:relative;z-index:1}
-.stats-bar{display:flex;justify-content:center;gap:32px;margin-top:20px;position:relative;z-index:1;flex-wrap:wrap}
+.header h1{font-size:1.8rem;font-weight:700;margin-bottom:6px;position:relative;z-index:1}
+.header p{font-size:.9rem;opacity:.9;position:relative;z-index:1}
+.stats-bar{display:flex;justify-content:center;gap:28px;margin-top:16px;position:relative;z-index:1;flex-wrap:wrap}
 .stat{text-align:center}
-.stat-num{font-size:1.6rem;font-weight:700;color:#fbbf24}
-.stat-label{font-size:.8rem;opacity:.8}
+.stat-num{font-size:1.4rem;font-weight:700;color:#fbbf24}
+.stat-label{font-size:.75rem;opacity:.8}
 
+/* Settings button */
+.settings-btn{position:absolute;top:16px;right:20px;z-index:10;background:rgba(255,255,255,.15);border:none;color:#fff;width:36px;height:36px;border-radius:50%;cursor:pointer;font-size:18px;display:flex;align-items:center;justify-content:center;transition:background .3s}
+.settings-btn:hover{background:rgba(255,255,255,.3)}
+
+/* Tab navigation */
+.tab-nav{display:flex;justify-content:center;gap:4px;margin-top:-22px;position:relative;z-index:10;margin-bottom:24px}
+.tab-btn{padding:12px 28px;border:none;background:#fff;border-radius:12px 12px 0 0;font-size:.95rem;font-weight:600;cursor:pointer;transition:all .25s;color:var(--text-muted);box-shadow:0 -2px 8px rgba(0,0,0,.06)}
+.tab-btn:hover{color:var(--primary)}
+.tab-btn.active{background:var(--primary);color:#fff;box-shadow:0 -2px 12px rgba(13,148,136,.3)}
+
+/* Container */
 .container{max-width:1200px;margin:0 auto;padding:0 20px}
+.module{display:none}
+.module.active{display:block}
 
-.search-section{margin-top:-30px;position:relative;z-index:10;margin-bottom:30px}
+/* ── Module 1: AI Match ── */
+.ai-section{background:var(--card);border-radius:16px;padding:28px;box-shadow:var(--shadow);margin-bottom:24px}
+.ai-section h2{font-size:1.1rem;font-weight:700;margin-bottom:4px;display:flex;align-items:center;gap:8px}
+.ai-section .desc{font-size:.85rem;color:var(--text-muted);margin-bottom:16px}
+.ai-form{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-bottom:16px}
+@media(max-width:768px){.ai-form{grid-template-columns:1fr}}
+.ai-input-group{display:flex;flex-direction:column;gap:4px}
+.ai-input-group label{font-size:.82rem;font-weight:600;color:var(--text-muted)}
+.ai-input-group input,.ai-input-group textarea{padding:10px 14px;border:1.5px solid var(--border);border-radius:10px;font-size:.9rem;outline:none;transition:border .2s;font-family:inherit}
+.ai-input-group input:focus,.ai-input-group textarea:focus{border-color:var(--primary);box-shadow:0 0 0 3px rgba(13,148,136,.1)}
+.ai-btn-row{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:16px}
+.ai-btn{padding:10px 24px;border:none;border-radius:10px;font-size:.9rem;font-weight:600;cursor:pointer;transition:all .2s;display:flex;align-items:center;gap:6px}
+.ai-btn-primary{background:var(--primary);color:#fff}
+.ai-btn-primary:hover{background:var(--primary-dark)}
+.ai-btn-outline{background:#fff;color:var(--primary);border:1.5px solid var(--primary)}
+.ai-btn-outline:hover{background:var(--primary-light)}
+.ai-btn-accent{background:var(--accent);color:#fff}
+.ai-btn-accent:hover{background:#d97706}
+.ai-result-card{background:#f8fafc;border:1px solid var(--border);border-radius:12px;padding:16px;margin-bottom:10px;transition:all .2s}
+.ai-result-card:hover{border-color:var(--primary);background:var(--primary-light)}
+.ai-match-type{display:inline-block;padding:2px 10px;border-radius:10px;font-size:.72rem;font-weight:600;margin-bottom:6px}
+.match-addr{background:#dbeafe;color:#1d4ed8}
+.match-cat{background:#fef3c7;color:#92400e}
+.match-ai{background:#ede9fe;color:#6d28d9}
+.match-none{background:#fee2e2;color:#991b1b}
+.ai-city-name{font-size:1rem;font-weight:700;color:var(--primary-dark)}
+.ai-coords{font-size:.78rem;color:var(--text-muted);margin-top:2px}
+.ai-confidence{display:inline-block;padding:2px 8px;border-radius:8px;font-size:.72rem;font-weight:600;margin-left:8px}
+.conf-high{background:#d1fae5;color:#065f46}
+.conf-mid{background:#fef3c7;color:#92400e}
+.conf-low{background:#fee2e2;color:#991b1b}
+.ai-to-dist{display:inline-flex;align-items:center;gap:4px;margin-top:8px;padding:6px 14px;background:var(--primary);color:#fff;border-radius:8px;font-size:.82rem;cursor:pointer;border:none;font-weight:600;transition:background .2s}
+.ai-to-dist:hover{background:var(--primary-dark)}
+
+/* AI batch section */
+.ai-batch{margin-top:20px;padding-top:20px;border-top:1px dashed var(--border)}
+.ai-batch h3{font-size:.95rem;font-weight:700;margin-bottom:8px;display:flex;align-items:center;gap:6px}
+.ai-batch-upload{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-bottom:12px}
+.ai-batch-upload label{padding:10px 20px;background:var(--primary);color:#fff;border-radius:10px;cursor:pointer;font-size:.88rem;font-weight:500;transition:background .2s}
+.ai-batch-upload label:hover{background:var(--primary-dark)}
+.ai-batch-upload input[type=file]{display:none}
+.ai-batch-upload .file-name{font-size:.85rem;color:var(--text-muted)}
+.ai-batch-upload .template-link{font-size:.8rem;color:var(--primary);cursor:pointer;text-decoration:underline}
+.ai-batch-table{width:100%;border-collapse:collapse;font-size:.82rem;margin-top:8px}
+.ai-batch-table th{background:var(--primary-light);padding:8px 10px;text-align:left;font-weight:600;color:var(--primary-dark);border-bottom:2px solid var(--border);white-space:nowrap;position:sticky;top:0}
+.ai-batch-table td{padding:7px 10px;border-bottom:1px solid #f3f4f6;white-space:nowrap}
+.ai-batch-table tr:hover td{background:#f0fdfa}
+.ai-batch-actions{display:flex;gap:8px;margin-top:12px;flex-wrap:wrap}
+
+/* ── Module 2: City Search (from manufacturer-search) ── */
+.search-section{margin-bottom:24px}
 .search-box{display:flex;max-width:700px;margin:0 auto;background:#fff;border-radius:16px;box-shadow:var(--shadow);overflow:hidden;transition:box-shadow .3s}
 .search-box:focus-within{box-shadow:0 4px 32px rgba(13,148,136,.25)}
-.search-box input{flex:1;border:none;outline:none;padding:16px 24px;font-size:1rem;background:transparent}
+.search-box input{flex:1;border:none;outline:none;padding:14px 20px;font-size:.95rem;background:transparent}
 .search-box input::placeholder{color:#94a3b8}
-.search-btn{background:var(--primary);color:#fff;border:none;padding:16px 28px;font-size:1rem;cursor:pointer;transition:background .3s;display:flex;align-items:center;gap:6px}
+.search-btn{background:var(--primary);color:#fff;border:none;padding:14px 24px;font-size:.95rem;cursor:pointer;transition:background .3s;display:flex;align-items:center;gap:6px}
 .search-btn:hover{background:var(--primary-dark)}
-
-.filter-bar{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin-top:16px;max-width:900px;margin-left:auto;margin-right:auto}
-.filter-tag{padding:6px 16px;border-radius:20px;font-size:.85rem;cursor:pointer;transition:all .25s;border:1.5px solid var(--border);background:#fff;color:var(--text-muted);user-select:none}
+.filter-bar{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin-top:14px;max-width:900px;margin-left:auto;margin-right:auto}
+.filter-tag{padding:5px 14px;border-radius:20px;font-size:.82rem;cursor:pointer;transition:all .25s;border:1.5px solid var(--border);background:#fff;color:var(--text-muted);user-select:none}
 .filter-tag:hover{border-color:var(--primary);color:var(--primary)}
 .filter-tag.active{background:var(--primary);color:#fff;border-color:var(--primary)}
-
-/* City filter section */
-.city-section{margin-top:24px;margin-bottom:10px}
-.city-section-title{font-size:.9rem;font-weight:600;color:var(--text-muted);margin-bottom:10px;display:flex;align-items:center;gap:6px}
+.city-section{margin-top:20px;margin-bottom:8px}
+.city-section-title{font-size:.85rem;font-weight:600;color:var(--text-muted);margin-bottom:8px;display:flex;align-items:center;gap:6px}
 .city-section-title span{color:var(--primary)}
-.city-filter-bar{display:flex;gap:6px;flex-wrap:wrap;max-width:100%}
-.city-tag{padding:5px 14px;border-radius:16px;font-size:.8rem;cursor:pointer;transition:all .25s;border:1.5px solid #e2e8f0;background:#fff;color:var(--text-muted);user-select:none;display:flex;align-items:center;gap:4px}
-.city-tag:hover{border-color:var(--accent);color:#b45309;background:#fffbeb}
-.city-tag.active{background:#f59e0b;color:#fff;border-color:#f59e0b}
-.city-tag .city-count{background:rgba(0,0,0,.08);padding:1px 6px;border-radius:10px;font-size:.7rem;font-weight:600}
-.city-tag.active .city-count{background:rgba(255,255,255,.3)}
-.city-province-group{margin-bottom:14px}
-.city-province-label{font-size:.78rem;font-weight:700;color:var(--primary-dark);margin-bottom:6px;padding-left:2px;letter-spacing:.5px;text-transform:uppercase;cursor:pointer;display:flex;align-items:center;gap:4px;user-select:none}
-.city-province-label:hover{color:var(--primary)}
-.city-province-label::before{content:'▼';font-size:.65rem;transition:transform .2s}
+.city-province-group{margin-bottom:12px}
+.city-province-label{font-size:.75rem;font-weight:700;color:var(--primary-dark);margin-bottom:4px;padding-left:2px;letter-spacing:.5px;cursor:pointer;display:flex;align-items:center;gap:4px;user-select:none}
+.city-province-label::before{content:'▼';font-size:.6rem;transition:transform .2s}
 .city-province-group.collapsed .city-province-label::before{transform:rotate(-90deg)}
 .city-province-group.collapsed .city-province-tags{display:none}
-.city-province-tags{display:flex;gap:6px;flex-wrap:wrap;transition:all .2s}
-
-/* City stats panel */
-.city-stats-panel{margin-top:20px;background:#fff;border-radius:14px;padding:20px;box-shadow:var(--shadow);display:none}
+.city-province-tags{display:flex;gap:5px;flex-wrap:wrap}
+.city-tag{padding:4px 12px;border-radius:14px;font-size:.78rem;cursor:pointer;transition:all .25s;border:1.5px solid #e2e8f0;background:#fff;color:var(--text-muted);user-select:none;display:flex;align-items:center;gap:3px}
+.city-tag:hover{border-color:var(--accent);color:#b45309;background:var(--accent-light)}
+.city-tag.active{background:var(--accent);color:#fff;border-color:var(--accent)}
+.city-tag .city-count{background:rgba(0,0,0,.08);padding:1px 5px;border-radius:8px;font-size:.68rem;font-weight:600}
+.city-tag.active .city-count{background:rgba(255,255,255,.3)}
+.city-stats-panel{margin-top:16px;background:#fff;border-radius:12px;padding:16px;box-shadow:var(--shadow);display:none}
 .city-stats-panel.show{display:block}
-.city-stats-title{font-size:1rem;font-weight:700;color:var(--text);margin-bottom:16px;display:flex;align-items:center;gap:8px}
-.city-stats-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:10px}
-.city-stat-item{display:flex;align-items:center;justify-content:space-between;padding:10px 14px;background:#f8fafc;border-radius:10px;border:1px solid #e2e8f0;cursor:pointer;transition:all .2s}
+.city-stats-title{font-size:.95rem;font-weight:700;margin-bottom:12px;display:flex;align-items:center;gap:6px}
+.city-stats-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(180px,1fr));gap:8px}
+.city-stat-item{display:flex;align-items:center;justify-content:space-between;padding:8px 12px;background:#f8fafc;border-radius:8px;border:1px solid #e2e8f0;cursor:pointer;transition:all .2s}
 .city-stat-item:hover{background:#ecfdf5;border-color:var(--primary)}
 .city-stat-item.selected{background:var(--primary-light);border-color:var(--primary)}
-.city-stat-name{font-weight:600;font-size:.9rem;color:var(--text)}
-.city-stat-detail{font-size:.78rem;color:var(--text-muted)}
-.city-stat-bar{height:4px;background:#e2e8f0;border-radius:2px;margin-top:6px;overflow:hidden}
-.city-stat-bar-fill{height:100%;background:var(--primary);border-radius:2px;transition:width .3s}
-.city-stat-count{font-weight:700;font-size:1rem;color:var(--primary)}
-
-.results-info{display:flex;justify-content:space-between;align-items:center;margin-bottom:16px;padding:0 4px;flex-wrap:wrap;gap:8px}
-.results-count{font-size:.9rem;color:var(--text-muted)}
+.city-stat-name{font-weight:600;font-size:.85rem}
+.city-stat-count{font-weight:700;color:var(--primary);font-size:.95rem}
+.results-info{display:flex;justify-content:space-between;align-items:center;margin-bottom:14px;padding:0 4px;flex-wrap:wrap;gap:8px}
+.results-count{font-size:.85rem;color:var(--text-muted)}
 .view-toggle{display:flex;gap:4px}
-.view-btn{padding:6px 12px;border:1px solid var(--border);background:#fff;cursor:pointer;font-size:.85rem;transition:all .2s}
-.view-btn:first-child{border-radius:6px 0 0 6px}
-.view-btn:last-child{border-radius:0 6px 6px 0}
+.view-btn{padding:5px 10px;border:1px solid var(--border);background:#fff;cursor:pointer;font-size:.82rem;transition:all .2s}
+.view-btn:first-child{border-radius:5px 0 0 5px}
+.view-btn:last-child{border-radius:0 5px 5px 0}
 .view-btn.active{background:var(--primary);color:#fff;border-color:var(--primary)}
-
-.results-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(340px,1fr));gap:20px;margin-bottom:40px}
-.card{background:var(--card);border-radius:14px;padding:24px;box-shadow:var(--shadow);transition:transform .25s,box-shadow .25s;border:1px solid transparent}
-.card:hover{transform:translateY(-3px);box-shadow:0 8px 32px rgba(0,0,0,.12);border-color:var(--primary-light)}
-.card-category{display:inline-block;padding:3px 12px;border-radius:12px;font-size:.75rem;font-weight:600;margin-bottom:12px;color:#fff}
-.card-products{font-size:.95rem;font-weight:600;margin-bottom:8px;color:var(--text)}
-.card-city{display:flex;align-items:center;gap:8px;margin-top:10px;padding:10px 14px;background:var(--primary-light);border-radius:10px}
-.city-icon{font-size:1.2rem}
-.city-name{font-weight:700;color:var(--primary-dark);font-size:1rem}
-.city-province{color:var(--text-muted);font-size:.85rem;margin-left:auto}
-
-.results-list{display:none;flex-direction:column;gap:2px;margin-bottom:40px}
-.list-header{display:grid;grid-template-columns:180px 1fr 180px 160px;padding:12px 20px;background:#e0f2fe;font-weight:700;font-size:.85rem;border-radius:10px 10px 0 0;color:var(--primary-dark)}
-.list-row{display:grid;grid-template-columns:180px 1fr 180px 160px;padding:12px 20px;background:#fff;font-size:.9rem;border-bottom:1px solid var(--border);transition:background .2s;align-items:center}
+.results-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(320px,1fr));gap:16px;margin-bottom:32px}
+.card{background:var(--card);border-radius:12px;padding:20px;box-shadow:var(--shadow);transition:transform .25s,box-shadow .25s;border:1px solid transparent}
+.card:hover{transform:translateY(-2px);box-shadow:0 6px 28px rgba(0,0,0,.1);border-color:var(--primary-light)}
+.card-category{display:inline-block;padding:2px 10px;border-radius:10px;font-size:.72rem;font-weight:600;margin-bottom:10px;color:#fff}
+.card-products{font-size:.9rem;font-weight:600;margin-bottom:6px}
+.card-city{display:flex;align-items:center;gap:6px;margin-top:8px;padding:8px 12px;background:var(--primary-light);border-radius:8px}
+.city-name{font-weight:700;color:var(--primary-dark);font-size:.9rem}
+.city-province{color:var(--text-muted);font-size:.82rem;margin-left:auto}
+.results-list{display:none;flex-direction:column;gap:2px;margin-bottom:32px}
+.list-header{display:grid;grid-template-columns:160px 1fr 160px 140px;padding:10px 16px;background:#e0f2fe;font-weight:700;font-size:.82rem;border-radius:8px 8px 0 0;color:var(--primary-dark)}
+.list-row{display:grid;grid-template-columns:160px 1fr 160px 140px;padding:10px 16px;background:#fff;font-size:.85rem;border-bottom:1px solid var(--border);transition:background .2s;align-items:center}
 .list-row:hover{background:#f0fdfa}
-.list-row:nth-child(even){background:#fafafa}
-.list-row:nth-child(even):hover{background:#f0fdfa}
 .list-cat{font-weight:600;color:var(--primary-dark)}
 .list-city{font-weight:600}
-
-.no-results{text-align:center;padding:60px 20px;color:var(--text-muted)}
-.no-results svg{width:64px;height:64px;margin-bottom:16px;opacity:.4}
-.no-results h3{font-size:1.2rem;margin-bottom:8px;color:var(--text)}
-
-.footer{text-align:center;padding:30px 20px;color:var(--text-muted);font-size:.85rem;border-top:1px solid var(--border);background:#fff}
+.no-results{text-align:center;padding:48px 20px;color:var(--text-muted)}
+.no-results h3{font-size:1.1rem;margin-bottom:6px;color:var(--text)}
 
 /* Category colors */
 .cat-bag{background:#0d9488}.cat-clothing{background:#8b5cf6}.cat-drinkware{background:#3b82f6}
@@ -114,96 +162,381 @@ body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Hira
 .cat-festival{background:#c2410c}.cat-outdoor{background:#15803d}.cat-auto{background:#475569}
 .cat-smart{background:#1d4ed8}.cat-stationery{background:#7e22ce}.cat-candle{background:#ea580c}
 .cat-clock{background:#4f46e5}.cat-trophy{background:#b91c1c}
-
 .highlight{background:#fef08a;padding:0 2px;border-radius:3px}
 
-@media(max-width:768px){
-  .header h1{font-size:1.5rem}
-  .stats-bar{gap:16px}
-  .stat-num{font-size:1.2rem}
-  .results-grid{grid-template-columns:1fr}
-  .list-header,.list-row{grid-template-columns:100px 1fr 120px;font-size:.8rem}
-  .filter-bar{gap:6px}
-  .filter-tag{padding:5px 10px;font-size:.78rem}
-}
+/* ── Module 3: Distance Matrix ── */
+.dist-search-card{background:var(--card);border:1px solid var(--border);border-radius:14px;padding:20px;box-shadow:var(--shadow);margin-bottom:16px}
+.dist-search-row{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.dist-search-row input{flex:1;min-width:200px;padding:11px 14px;font-size:.92rem;border:1.5px solid var(--border);border-radius:10px;outline:none;transition:border .2s}
+.dist-search-row input:focus{border-color:var(--primary);box-shadow:0 0 0 3px rgba(13,148,136,.1)}
+.dist-search-row input::placeholder{color:#94a3b8}
+.dist-coords-row{display:flex;gap:8px;align-items:center;margin-top:10px;padding-top:10px;border-top:1px dashed var(--border);flex-wrap:wrap}
+.dist-coords-row label{font-size:.78rem;color:var(--text-muted);white-space:nowrap}
+.dist-coord-input{width:130px;padding:8px 10px;font-size:.82rem;border:1.5px solid var(--border);border-radius:8px;outline:none;transition:border .2s}
+.dist-coord-input:focus{border-color:var(--primary)}
+.dist-quick-cities{display:flex;flex-wrap:wrap;gap:5px;margin-top:10px}
+.dist-quick-cities .qlabel{font-size:.72rem;color:var(--text-muted);line-height:2;margin-right:4px}
+.dist-qcity{font-size:.72rem;padding:4px 10px;background:var(--bg);border:1px solid var(--border);border-radius:12px;cursor:pointer;color:var(--text-muted);transition:.2s}
+.dist-qcity:hover{background:var(--primary-light);color:var(--primary);border-color:var(--primary)}
+.dist-tabs{display:flex;gap:5px;margin-bottom:10px}
+.dist-tab{padding:6px 16px;font-size:.82rem;font-weight:500;border:1px solid var(--border);border-radius:18px;cursor:pointer;background:var(--card);color:var(--text-muted);transition:.2s}
+.dist-tab:hover{background:var(--bg)}
+.dist-tab.active{background:var(--primary);color:#fff;border-color:var(--primary)}
+.dist-toolbar{display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;flex-wrap:wrap;gap:8px}
+.dist-toolbar-info{font-size:.82rem;color:var(--text-muted)}
+.dist-toolbar-info strong{color:var(--text)}
+.dist-sort{padding:6px 28px 6px 10px;font-size:.82rem;border:1px solid var(--border);border-radius:18px;background:var(--card);cursor:pointer;outline:none;appearance:none;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 24 24' fill='none' stroke='%236b7280' stroke-width='2'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 10px center;font-family:inherit}
+.dist-card-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:10px;margin-bottom:20px}
+.dist-card{background:var(--card);border:1px solid var(--border);border-radius:12px;padding:14px;box-shadow:var(--shadow);transition:.2s}
+.dist-card:hover{border-color:#d1d5db;box-shadow:0 4px 12px rgba(0,0,0,.08)}
+.dist-card-head{display:flex;align-items:center;gap:8px;margin-bottom:10px}
+.dist-card-icon{width:34px;height:34px;border-radius:8px;display:flex;align-items:center;justify-content:center;flex-shrink:0;font-size:16px}
+.dist-card-icon.airport{background:var(--blue-light)}
+.dist-card-icon.seaport{background:var(--primary-light)}
+.dist-card-name{font-size:.85rem;font-weight:600;line-height:1.2}
+.dist-card-code{font-size:.72rem;color:var(--text-muted)}
+.dist-badge{display:inline-block;font-size:.68rem;padding:1px 7px;border-radius:8px;font-weight:500;margin-left:4px}
+.dist-badge.airport{background:var(--blue-light);color:var(--blue)}
+.dist-badge.seaport{background:var(--primary-light);color:var(--primary)}
+.dist-row{display:flex;justify-content:space-between;align-items:center;padding:5px 0}
+.dist-row+.dist-row{border-top:1px solid #f3f4f6}
+.dist-label{font-size:.78rem;color:var(--text-muted)}
+.dist-value{font-size:.85rem;font-weight:600;text-align:right}
+.dist-value.driving{color:var(--blue)}
+.dist-value.straight{color:var(--text)}
+.dist-value.estimate{color:#d97706}
+.dist-value.no-data{color:var(--text-muted);font-weight:400}
+.dist-card-action{margin-top:8px;padding-top:8px;border-top:1px solid #f3f4f6}
+.dist-maps-link{display:inline-flex;align-items:center;gap:3px;font-size:.72rem;color:var(--blue);text-decoration:none;font-weight:500}
+.dist-maps-link:hover{text-decoration:underline}
 
-/* Scroll animation */
-.card{opacity:0;transform:translateY(20px);animation:fadeInUp .4s forwards}
-@keyframes fadeInUp{to{opacity:1;transform:translateY(0)}}
-.card:nth-child(1){animation-delay:.02s}.card:nth-child(2){animation-delay:.04s}
-.card:nth-child(3){animation-delay:.06s}.card:nth-child(4){animation-delay:.08s}
-.card:nth-child(5){animation-delay:.1s}.card:nth-child(6){animation-delay:.12s}
-.card:nth-child(7){animation-delay:.14s}.card:nth-child(8){animation-delay:.16s}
-.card:nth-child(9){animation-delay:.18s}.card:nth-child(10){animation-delay:.2s}
+/* Dist batch */
+.dist-batch-card{background:var(--card);border:1px solid var(--border);border-radius:14px;padding:20px;box-shadow:var(--shadow);margin-bottom:16px}
+.dist-batch-card h2{font-size:1rem;margin-bottom:4px}
+.dist-batch-card .bdesc{font-size:.8rem;color:var(--text-muted);margin-bottom:12px}
+.dist-batch-upload{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-bottom:8px}
+.dist-batch-upload label{padding:10px 18px;font-size:.85rem;font-weight:500;background:var(--primary);color:#fff;border-radius:10px;cursor:pointer;transition:.2s}
+.dist-batch-upload label:hover{background:var(--primary-dark)}
+.dist-batch-upload input[type=file]{display:none}
+.dist-batch-upload .file-name{font-size:.82rem;color:var(--text-muted)}
+.dist-batch-upload .template-link{font-size:.78rem;color:var(--primary);cursor:pointer;text-decoration:underline;margin-left:8px}
+.dist-batch-progress{margin:8px 0;display:none}
+.dist-batch-progress.show{display:block}
+.dist-batch-progress-bar{height:5px;background:var(--border);border-radius:3px;overflow:hidden;margin-bottom:3px}
+.dist-batch-progress-fill{height:100%;background:var(--primary);border-radius:3px;transition:width .3s;width:0}
+.dist-batch-progress-text{font-size:.75rem;color:var(--text-muted)}
+.dist-batch-table-wrap{overflow-x:auto;margin-top:8px;display:none}
+.dist-batch-table-wrap.show{display:block}
+.dist-batch-table{width:100%;border-collapse:collapse;font-size:.78rem}
+.dist-batch-table th{background:var(--bg);padding:7px 8px;text-align:left;font-weight:600;color:var(--text-muted);border-bottom:2px solid var(--border);white-space:nowrap;position:sticky;top:0}
+.dist-batch-table td{padding:6px 8px;border-bottom:1px solid #f3f4f6;white-space:nowrap}
+.dist-batch-table tr:hover td{background:var(--primary-light)}
+.dist-batch-actions{display:flex;gap:8px;margin-top:10px;flex-wrap:wrap;display:none}
+.dist-batch-actions.show{display:flex}
+.dist-batch-stats{font-size:.82rem;color:var(--text-muted);margin-top:6px;display:none}
+.dist-batch-stats.show{display:block}
+.dist-status-ok{color:#059669;font-size:.72rem}.dist-status-warn{color:#d97706;font-size:.72rem}.dist-status-err{color:#dc2626;font-size:.72rem}
+
+/* Status bar */
+.status-bar{background:var(--card);border:1px solid var(--border);border-radius:8px;padding:10px 14px;margin-bottom:12px;display:flex;align-items:center;gap:8px;font-size:.85rem;color:var(--text-muted);box-shadow:var(--shadow)}
+.status-bar.hidden{display:none}
+.spinner{width:14px;height:14px;border:2px solid var(--border);border-top-color:var(--primary);border-radius:50%;animation:spin .7s linear infinite;flex-shrink:0}
+@keyframes spin{to{transform:rotate(360deg)}}
+
+/* Alert */
+.alert{padding:10px 14px;border-radius:8px;margin-bottom:12px;font-size:.85rem;display:flex;align-items:flex-start;gap:8px}
+.alert-error{background:#fef2f2;border:1px solid #fecaca;color:#991b1b}
+.alert-warning{background:#fffbeb;border:1px solid #fde68a;color:#92400e}
+.alert-info{background:#eff6ff;border:1px solid #bfdbfe;color:#1e40af}
+.alert-success{background:#ecfdf5;border:1px solid #a7f3d0;color:#065f46}
+.alert.hidden{display:none}
+
+/* Settings modal */
+.modal-overlay{position:fixed;top:0;left:0;width:100%;height:100%;background:rgba(0,0,0,.5);z-index:1000;display:none;align-items:center;justify-content:center}
+.modal-overlay.show{display:flex}
+.modal{background:#fff;border-radius:16px;padding:28px;max-width:480px;width:90%;box-shadow:0 20px 60px rgba(0,0,0,.2)}
+.modal h2{font-size:1.1rem;margin-bottom:16px}
+.modal label{display:block;font-size:.82rem;font-weight:600;color:var(--text-muted);margin-bottom:4px;margin-top:12px}
+.modal select,.modal input[type=text],.modal input[type=password]{width:100%;padding:10px 12px;border:1.5px solid var(--border);border-radius:8px;font-size:.9rem;outline:none;transition:border .2s;font-family:inherit}
+.modal select:focus,.modal input:focus{border-color:var(--primary)}
+.modal-btns{display:flex;gap:10px;margin-top:20px;justify-content:flex-end}
+
+/* Footer */
+.footer{text-align:center;padding:24px 20px;color:var(--text-muted);font-size:.8rem;border-top:1px solid var(--border);background:#fff}
+.footer .legend{display:flex;justify-content:center;gap:14px;margin-bottom:6px;flex-wrap:wrap}
+.footer .legend-item{display:flex;align-items:center;gap:3px;font-size:.72rem}
+.legend-dot{width:7px;height:7px;border-radius:50%;display:inline-block}
+.legend-dot.driving{background:var(--blue)}.legend-dot.straight{background:var(--text)}.legend-dot.estimate{background:#d97706}
 
 /* Back to top */
-.back-top{position:fixed;bottom:30px;right:30px;width:44px;height:44px;background:var(--primary);color:#fff;border-radius:50%;display:flex;align-items:center;justify-content:center;cursor:pointer;box-shadow:var(--shadow);transition:all .3s;opacity:0;pointer-events:none;z-index:100}
+.back-top{position:fixed;bottom:24px;right:24px;width:40px;height:40px;background:var(--primary);color:#fff;border-radius:50%;display:flex;align-items:center;justify-content:center;cursor:pointer;box-shadow:var(--shadow);transition:all .3s;opacity:0;pointer-events:none;z-index:100;font-size:1rem}
 .back-top.show{opacity:1;pointer-events:auto}
 .back-top:hover{background:var(--primary-dark);transform:translateY(-2px)}
+
+@media(max-width:768px){
+  .header h1{font-size:1.3rem}
+  .stats-bar{gap:14px}
+  .stat-num{font-size:1.1rem}
+  .tab-btn{padding:10px 16px;font-size:.85rem}
+  .ai-form{grid-template-columns:1fr}
+  .results-grid{grid-template-columns:1fr}
+  .list-header,.list-row{grid-template-columns:90px 1fr 100px;font-size:.78rem}
+  .dist-card-grid{grid-template-columns:1fr}
+  .dist-search-row{flex-direction:column}
+  .dist-coord-input{width:100%}
+}
 </style>
+<script src="https://cdn.sheetjs.com/xlsx-0.20.2/package/dist/xlsx.full.min.js"></script>
 </head>
 <body>
 
+<!-- Header -->
 <div class="header">
-  <h1>🏭 中国礼品行业制造城市搜索</h1>
-  <p>快速查找礼品品类对应的制造产业集群城市</p>
+  <button class="settings-btn" onclick="toggleSettings()" title="AI API 设置">⚙️</button>
+  <h1>🏭 中国礼品行业供应链智能平台</h1>
+  <p>AI 城市匹配 · 制造商搜索 · 陆运距离矩阵</p>
   <div class="stats-bar">
-    <div class="stat"><div class="stat-num" id="statProducts">0</div><div class="stat-label">产品品类</div></div>
-    <div class="stat"><div class="stat-num" id="statCities">0</div><div class="stat-label">制造城市</div></div>
-    <div class="stat"><div class="stat-num" id="statCategories">0</div><div class="stat-label">大类分组</div></div>
-    <div class="stat"><div class="stat-num" id="statProvinces">0</div><div class="stat-label">覆盖省份</div></div>
+    <div class="stat"><div class="stat-num">527</div><div class="stat-label">产品品类</div></div>
+    <div class="stat"><div class="stat-num">71</div><div class="stat-label">制造城市</div></div>
+    <div class="stat"><div class="stat-num">67</div><div class="stat-label">大类分组</div></div>
+    <div class="stat"><div class="stat-num">10</div><div class="stat-label">出口港口</div></div>
   </div>
 </div>
 
+<!-- Tab Navigation -->
+<div class="tab-nav">
+  <button class="tab-btn active" onclick="switchTab('ai')">🤖 AI 城市匹配</button>
+  <button class="tab-btn" onclick="switchTab('search')">🔍 制造城市搜索</button>
+  <button class="tab-btn" onclick="switchTab('dist')">🚚 陆运矩阵</button>
+</div>
+
 <div class="container">
+
+<!-- ═══════════════════════════════════════ -->
+<!-- MODULE 1: AI City Match              -->
+<!-- ═══════════════════════════════════════ -->
+<div class="module active" id="moduleAI">
+  <div class="ai-section">
+    <h2>🤖 AI 智能城市匹配</h2>
+    <p class="desc">输入供应商地址或产品品类关键词，AI 自动识别制造城市。支持本地匹配 + 外部 AI 双引擎。</p>
+
+    <div class="ai-form">
+      <div class="ai-input-group">
+        <label>供应商名称（可选）</label>
+        <input type="text" id="aiSupplier" placeholder="如：深圳市XX科技有限公司">
+      </div>
+      <div class="ai-input-group">
+        <label>品类/产品关键词</label>
+        <input type="text" id="aiCategory" placeholder="如：Backpack / 背包 / 箱包 / Drinkware">
+      </div>
+      <div class="ai-input-group" style="grid-column:1/-1">
+        <label>供应商注册地址</label>
+        <input type="text" id="aiAddress" placeholder="如：浙江省义乌市XX路 / 广东省深圳市南山区XX号">
+      </div>
+    </div>
+
+    <div class="ai-btn-row">
+      <button class="ai-btn ai-btn-primary" onclick="aiMatch()">🔍 开始匹配</button>
+      <button class="ai-btn ai-btn-outline" onclick="aiClear()">清空</button>
+    </div>
+
+    <div id="aiAlert" class="alert hidden"></div>
+    <div id="aiResults"></div>
+  </div>
+
+  <!-- AI Batch Import -->
+  <div class="ai-section">
+    <div class="ai-batch">
+      <h3>📦 批量匹配（Excel导入）</h3>
+      <p style="font-size:.8rem;color:var(--text-muted);margin-bottom:8px">上传 Excel：A=供应商名, B=注册地址, C=品类关键词，自动批量匹配制造城市</p>
+      <div class="ai-batch-upload">
+        <label for="aiBatchFile">📄 选择 Excel 文件</label>
+        <input type="file" id="aiBatchFile" accept=".xlsx,.xls,.csv" onchange="handleAIBatchFile(event)">
+        <span class="file-name" id="aiBatchFileName"></span>
+        <span class="template-link" onclick="downloadAITemplate()">📥 下载模板</span>
+      </div>
+      <div id="aiBatchProgress" class="dist-batch-progress">
+        <div class="dist-batch-progress-bar"><div class="dist-batch-progress-fill" id="aiBatchProgressFill"></div></div>
+        <div class="dist-batch-progress-text" id="aiBatchProgressText"></div>
+      </div>
+      <div id="aiBatchTableWrap" style="overflow-x:auto;display:none">
+        <table class="ai-batch-table"><thead id="aiBatchTHead"></thead><tbody id="aiBatchTBody"></tbody></table>
+      </div>
+      <div id="aiBatchActions" class="ai-batch-actions" style="display:none">
+        <button class="ai-btn ai-btn-primary" onclick="exportAIBatch()">📥 导出结果</button>
+        <button class="ai-btn ai-btn-outline" onclick="aiBatchToDist()">🚚 全部计算距离</button>
+        <button class="ai-btn ai-btn-outline" onclick="clearAIBatch()">清空</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ═══════════════════════════════════════ -->
+<!-- MODULE 2: City Search                 -->
+<!-- ═══════════════════════════════════════ -->
+<div class="module" id="moduleSearch">
   <div class="search-section">
     <div class="search-box">
       <input type="text" id="searchInput" placeholder="输入产品名称搜索，如：背包、保温杯、T恤、蓝牙音箱..." autocomplete="off">
       <button class="search-btn" onclick="doSearch()">🔍 搜索</button>
     </div>
     <div class="filter-bar" id="filterBar"></div>
-
-    <!-- 城市筛选 -->
     <div class="city-section">
       <div class="city-section-title">📍 按制造城市筛选 <span id="cityFilterLabel">（点击城市查看品类分布）</span></div>
       <div id="cityFilterBar"></div>
     </div>
   </div>
-
   <div class="city-stats-panel" id="cityStatsPanel">
     <div class="city-stats-title">📊 <span id="cityStatsTitle">城市品类分布对比</span></div>
     <div class="city-stats-grid" id="cityStatsGrid"></div>
   </div>
-
   <div class="results-info">
     <div class="results-count" id="resultsCount"></div>
-    <div class="view-toggle">
-      <button class="view-btn active" onclick="setView('card',this)">卡片</button>
-      <button class="view-btn" onclick="setView('list',this)">列表</button>
+    <div style="display:flex;gap:8px;align-items:center">
+      <div class="view-toggle">
+        <button class="view-btn active" onclick="setView('card',this)">卡片</button>
+        <button class="view-btn" onclick="setView('list',this)">列表</button>
+      </div>
     </div>
   </div>
-
   <div class="results-grid" id="resultsGrid"></div>
   <div class="results-list" id="resultsList">
     <div class="list-header"><span>大类</span><span>产品</span><span>制造城市</span><span>省份</span></div>
     <div id="listBody"></div>
   </div>
-
   <div class="no-results" id="noResults" style="display:none">
-    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M21 21l-5.2-5.2M17 10a7 7 0 11-14 0 7 7 0 0114 0z"/></svg>
     <h3>未找到匹配结果</h3>
-    <p>尝试更换关键词或选择左侧品类筛选</p>
+    <p>尝试更换关键词或选择品类筛选</p>
+  </div>
+</div>
+
+<!-- ═══════════════════════════════════════ -->
+<!-- MODULE 3: Distance Matrix             -->
+<!-- ═══════════════════════════════════════ -->
+<div class="module" id="moduleDist">
+
+  <div id="distAlert" class="alert hidden"></div>
+
+  <div class="dist-search-card">
+    <div class="dist-search-row">
+      <input type="text" id="distCityInput" placeholder="输入中国制造城市名，如：泉州 / Quanzhou / 广州 / Guangzhou..." autocomplete="off">
+      <button class="ai-btn ai-btn-primary" onclick="distSearch()">计算距离</button>
+      <button class="ai-btn ai-btn-outline" onclick="distReset()" id="distResetBtn" style="display:none">重置</button>
+    </div>
+    <div class="dist-coords-row">
+      <label>经纬度（精确坐标）：</label>
+      <input type="text" id="distLatInput" class="dist-coord-input" placeholder="纬度 lat">
+      <input type="text" id="distLngInput" class="dist-coord-input" placeholder="经度 lng">
+      <button class="ai-btn ai-btn-outline" style="padding:8px 14px;font-size:.8rem" onclick="distCoordCalc()">坐标计算</button>
+    </div>
+    <div class="dist-quick-cities">
+      <span class="qlabel">快捷城市：</span>
+      <span class="dist-qcity" onclick="distQuick('Quanzhou')">泉州</span>
+      <span class="dist-qcity" onclick="distQuick('Guangzhou')">广州</span>
+      <span class="dist-qcity" onclick="distQuick('Shenzhen')">深圳</span>
+      <span class="dist-qcity" onclick="distQuick('Yiwu')">义乌</span>
+      <span class="dist-qcity" onclick="distQuick('Hangzhou')">杭州</span>
+      <span class="dist-qcity" onclick="distQuick('Ningbo')">宁波</span>
+      <span class="dist-qcity" onclick="distQuick('Dongguan')">东莞</span>
+      <span class="dist-qcity" onclick="distQuick('Yongkang')">永康</span>
+      <span class="dist-qcity" onclick="distQuick('Xiamen')">厦门</span>
+      <span class="dist-qcity" onclick="distQuick('Shanghai')">上海</span>
+    </div>
+  </div>
+
+  <div id="distStatusBar" class="status-bar hidden">
+    <div class="spinner"></div>
+    <span id="distStatusText">计算中...</span>
+  </div>
+
+  <div id="distTabRow" class="dist-tabs" style="display:none">
+    <button class="dist-tab active" onclick="distSetTab('all')" data-tab="all">全部 (10)</button>
+    <button class="dist-tab" onclick="distSetTab('airport')" data-tab="airport">空港 (5)</button>
+    <button class="dist-tab" onclick="distSetTab('seaport')" data-tab="seaport">海港 (5)</button>
+  </div>
+
+  <div id="distToolRow" class="dist-toolbar" style="display:none">
+    <div class="dist-toolbar-info">起点：<strong id="distResolvedAddr">—</strong></div>
+    <select class="dist-sort" id="distSortSel" onchange="distRenderCards()">
+      <option value="default">默认排序</option>
+      <option value="drive_asc">驾车距离 由近到远</option>
+      <option value="straight_asc">直线距离 由近到远</option>
+    </select>
+  </div>
+
+  <div id="distCardGrid" class="dist-card-grid"></div>
+
+  <div id="distFooter" style="display:none">
+    <div style="display:flex;justify-content:center;gap:14px;flex-wrap:wrap;margin-bottom:8px">
+      <span style="display:flex;align-items:center;gap:3px;font-size:.72rem"><span class="legend-dot driving"></span> OSRM 驾车距离</span>
+      <span style="display:flex;align-items:center;gap:3px;font-size:.72rem"><span class="legend-dot estimate"></span> 估算驾车距离</span>
+      <span style="display:flex;align-items:center;gap:3px;font-size:.72rem"><span class="legend-dot straight"></span> 直线距离</span>
+    </div>
+    <p style="text-align:center;font-size:.72rem;color:var(--text-muted)">直线距离基于 Haversine 公式精确计算 · 驾车距离优先 OSRM，不可用时按 ×1.35 估算</p>
+  </div>
+
+  <!-- Batch Distance -->
+  <div class="dist-batch-card" style="margin-top:16px">
+    <h2>📦 Excel 批量导入计算</h2>
+    <p class="bdesc">上传供应商 Excel（A=供应商名, B=注册地址, C=品类关键词），自动识别城市经纬度并批量计算到 10 个出口港距离，一键导出。</p>
+    <div class="dist-batch-upload">
+      <label for="distBatchFile">📄 选择 Excel 文件</label>
+      <input type="file" id="distBatchFile" accept=".xlsx,.xls,.csv" onchange="handleDistBatchFile(event)">
+      <span class="file-name" id="distBatchFileName"></span>
+      <span class="template-link" onclick="downloadDistTemplate()">📥 下载模板</span>
+    </div>
+    <div id="distBatchProgress" class="dist-batch-progress">
+      <div class="dist-batch-progress-bar"><div class="dist-batch-progress-fill" id="distBatchProgressFill"></div></div>
+      <div class="dist-batch-progress-text" id="distBatchProgressText"></div>
+    </div>
+    <div id="distBatchStats" class="dist-batch-stats"></div>
+    <div id="distBatchTableWrap" class="dist-batch-table-wrap">
+      <table class="dist-batch-table"><thead id="distBatchTHead"></thead><tbody id="distBatchTBody"></tbody></table>
+    </div>
+    <div id="distBatchActions" class="dist-batch-actions">
+      <button class="ai-btn ai-btn-primary" onclick="exportDistBatch()">📥 导出结果 Excel</button>
+      <button class="ai-btn ai-btn-outline" onclick="clearDistBatch()">清空</button>
+    </div>
+  </div>
+</div>
+
+</div><!-- end container -->
+
+<!-- Settings Modal -->
+<div class="modal-overlay" id="settingsModal">
+  <div class="modal">
+    <h2>⚙️ AI API 设置</h2>
+    <p style="font-size:.82rem;color:var(--text-muted);margin-bottom:12px">配置外部 AI API，用于本地关键词匹配不到时的智能识别。不配置则仅使用本地匹配。</p>
+    <label>AI 服务商</label>
+    <select id="aiProvider" onchange="onProviderChange()">
+      <option value="none">不使用外部 AI（仅本地匹配）</option>
+      <option value="deepseek">DeepSeek</option>
+      <option value="qwen">通义千问 (Qwen)</option>
+      <option value="wenxin">文心一言 (ERNIE)</option>
+    </select>
+    <label>API Key</label>
+    <input type="password" id="aiApiKey" placeholder="输入 API Key...">
+    <label>API Base URL（自动填充，可自定义）</label>
+    <input type="text" id="aiApiBase" placeholder="https://api.deepseek.com">
+    <label>模型名称</label>
+    <input type="text" id="aiModel" placeholder="deepseek-chat">
+    <div class="modal-btns">
+      <button class="ai-btn ai-btn-outline" onclick="toggleSettings()">取消</button>
+      <button class="ai-btn ai-btn-primary" onclick="saveSettings()">保存</button>
+    </div>
   </div>
 </div>
 
 <div class="back-top" id="backTop" onclick="window.scrollTo({top:0,behavior:'smooth'})">↑</div>
 
 <div class="footer">
-  <p>中国礼品行业制造城市数据库 | 数据来源：APPA品类标准 + 中国产业集群研究 | 持续更新中</p>
+  <p>中国礼品行业供应链智能平台 | 67品类 · 527产品 · 71城市 · 10出口港 | 本地匹配 + AI 双引擎</p>
 </div>
 
 <script>
-// ========== DATA ==========
+// ═══════════════════════════════════════════════════════════
+// DATA
+// ═══════════════════════════════════════════════════════════
 const DATA = [
   // === APPA 15 品类（来自Excel原始数据） ===
   // Bags
@@ -876,422 +1209,682 @@ const DATA = [
   {cat:"Flags",catCn:"旗帜横幅",product:"X-Banners",city:"Changzhou",province:"Jiangsu",cityCn:"常州",provCn:"江苏"},
 ];
 
-// Category CSS class mapping
-const CAT_CLASS = {
-  "Bags":"cat-bag","Clothing":"cat-clothing","Drinkware":"cat-drinkware",
-  "Exhibition&Events":"cat-exhibition","Fun&Games":"cat-fun","Headwear":"cat-headwear",
-  "Health&Personal":"cat-health","Home&Living":"cat-home","Keyrings&Tools":"cat-keyring",
-  "Leisure&Outdoors":"cat-leisure","Office":"cat-office","Pens&Pencils":"cat-pen",
-  "Print":"cat-print","USB&Tech":"cat-usb","Writing":"cat-writing",
-  "Food&Beverage":"cat-food","Pet":"cat-pet","Eco&Sustainable":"cat-eco",
-  "Jewelry":"cat-jewelry","Sports&Fitness":"cat-sports","Craft&Art":"cat-craft",
-  "Textile":"cat-textile","Cosmetic&Beauty":"cat-cosmetic","Ceramic&Tableware":"cat-ceramic",
-  "Festival&Decor":"cat-festival","Outdoor&Travel":"cat-outdoor","Auto":"cat-auto",
-  "SmartWearable":"cat-smart","Stationery":"cat-stationery","Candle&Aroma":"cat-candle",
-  "Clock&Watch":"cat-clock","Trophy&Medal":"cat-trophy","Leather":"cat-bag",
-  "Eyewear":"cat-smart","Musical":"cat-craft","Appliances":"cat-home",
-  "Umbrella":"cat-outdoor","Luggage":"cat-bag","Flags":"cat-exhibition",
-  "Badges&Pins":"cat-exhibition","Packaging":"cat-print","Mirror&Comb":"cat-health",
-  "Sewing":"cat-clothing","Power&Lighting":"cat-usb",
-  "Baby&Maternity":"cat-pet","HairProducts":"cat-cosmetic","CulturalCreative":"cat-fun",
-  "HouseholdChemical":"cat-health","Coffee&Tea":"cat-drinkware","Hardware":"cat-keyring",
-  "Lighting":"cat-office","ArtificialPlants":"cat-home","Smoking&Wine":"cat-leisure",
-  "Massage&Health":"cat-health","SeniorCare":"cat-health","Gardening":"cat-eco",
-  "Display&Storage":"cat-home","DeskDecor":"cat-office","GiftCards":"cat-print",
-  "Bamboo&Wood":"cat-eco","Canvas&Textile":"cat-bag","MusicalGift":"cat-fun",
-  "Bath&Shower":"cat-health","Novelty":"cat-fun","FoodContainer":"cat-drinkware",
-  "KeyCardHolder":"cat-keyring","Magnetic":"cat-stationery"
+const CITY_COORDS = {
+  // Fujian
+  "Quanzhou":{lat:24.874,lng:118.675,cn:"泉州",prov:"Fujian",provCn:"福建"},
+  "Jinjiang":{lat:24.782,lng:118.552,cn:"晋江",prov:"Fujian",provCn:"福建"},
+  "Xiamen":{lat:24.480,lng:118.089,cn:"厦门",prov:"Fujian",provCn:"福建"},
+  "Zhangzhou":{lat:24.513,lng:117.647,cn:"漳州",prov:"Fujian",provCn:"福建"},
+  "Fu'an":{lat:27.089,lng:119.648,cn:"福安",prov:"Fujian",provCn:"福建"},
+  "Nanping":{lat:26.636,lng:118.178,cn:"南平",prov:"Fujian",provCn:"福建"},
+  "Xianyou":{lat:25.362,lng:118.694,cn:"仙游",prov:"Fujian",provCn:"福建"},
+  // Guangdong
+  "Guangzhou":{lat:23.129,lng:113.264,cn:"广州",prov:"Guangdong",provCn:"广东"},
+  "Shenzhen":{lat:22.543,lng:114.058,cn:"深圳",prov:"Guangdong",provCn:"广东"},
+  "Dongguan":{lat:23.021,lng:113.752,cn:"东莞",prov:"Guangdong",provCn:"广东"},
+  "Foshan":{lat:23.022,lng:113.122,cn:"佛山",prov:"Guangdong",provCn:"广东"},
+  "Zhongshan":{lat:22.517,lng:113.393,cn:"中山",prov:"Guangdong",provCn:"广东"},
+  "Huizhou":{lat:23.111,lng:114.416,cn:"惠州",prov:"Guangdong",provCn:"广东"},
+  "Chaozhou":{lat:23.657,lng:116.623,cn:"潮州",prov:"Guangdong",provCn:"广东"},
+  "Yangjiang":{lat:21.858,lng:111.982,cn:"阳江",prov:"Guangdong",provCn:"广东"},
+  "Zhuhai":{lat:22.271,lng:113.577,cn:"珠海",prov:"Guangdong",provCn:"广东"},
+  "Chenghai":{lat:23.467,lng:116.756,cn:"澄海",prov:"Guangdong",provCn:"广东"},
+  "Guzhen":{lat:22.617,lng:113.192,cn:"古镇",prov:"Guangdong",provCn:"广东"},
+  "Shiling":{lat:23.394,lng:113.184,cn:"狮岭",prov:"Guangdong",provCn:"广东"},
+  // Zhejiang
+  "Hangzhou":{lat:30.274,lng:120.155,cn:"杭州",prov:"Zhejiang",provCn:"浙江"},
+  "Ningbo":{lat:29.868,lng:121.544,cn:"宁波",prov:"Zhejiang",provCn:"浙江"},
+  "Yiwu":{lat:29.306,lng:120.075,cn:"义乌",prov:"Zhejiang",provCn:"浙江"},
+  "Yongkang":{lat:28.888,lng:120.048,cn:"永康",prov:"Zhejiang",provCn:"浙江"},
+  "Wenzhou":{lat:28.001,lng:120.672,cn:"温州",prov:"Zhejiang",provCn:"浙江"},
+  "Taizhou":{lat:28.656,lng:121.421,cn:"台州",prov:"Zhejiang",provCn:"浙江"},
+  "Shaoxing":{lat:30.001,lng:120.581,cn:"绍兴",prov:"Zhejiang",provCn:"浙江"},
+  "Jinhua":{lat:29.079,lng:119.650,cn:"金华",prov:"Zhejiang",provCn:"浙江"},
+  "Dongyang":{lat:29.258,lng:120.232,cn:"东阳",prov:"Zhejiang",provCn:"浙江"},
+  "Tongxiang":{lat:30.633,lng:120.565,cn:"桐乡",prov:"Zhejiang",provCn:"浙江"},
+  "Zhuji":{lat:29.707,lng:120.236,cn:"诸暨",prov:"Zhejiang",provCn:"浙江"},
+  "Pujiang":{lat:29.452,lng:119.892,cn:"浦江",prov:"Zhejiang",provCn:"浙江"},
+  "Anji":{lat:30.683,lng:119.682,cn:"安吉",prov:"Zhejiang",provCn:"浙江"},
+  "Cangnan":{lat:27.519,lng:120.406,cn:"苍南",prov:"Zhejiang",provCn:"浙江"},
+  "Lishui":{lat:28.468,lng:119.922,cn:"丽水",prov:"Zhejiang",provCn:"浙江"},
+  "Shengzhou":{lat:29.588,lng:120.822,cn:"嵊州",prov:"Zhejiang",provCn:"浙江"},
+  "Pinghu":{lat:30.677,lng:121.015,cn:"平湖",prov:"Zhejiang",provCn:"浙江"},
+  "Tonglu":{lat:29.673,lng:119.643,cn:"桐庐",prov:"Zhejiang",provCn:"浙江"},
+  "Yunhe":{lat:28.116,lng:119.568,cn:"云和",prov:"Zhejiang",provCn:"浙江"},
+  // Jiangsu
+  "Changshu":{lat:31.654,lng:120.752,cn:"常熟",prov:"Jiangsu",provCn:"江苏"},
+  "Changzhou":{lat:31.811,lng:119.974,cn:"常州",prov:"Jiangsu",provCn:"江苏"},
+  "Danyang":{lat:32.000,lng:119.575,cn:"丹阳",prov:"Jiangsu",provCn:"江苏"},
+  "Nantong":{lat:31.980,lng:120.894,cn:"南通",prov:"Jiangsu",provCn:"江苏"},
+  "Suzhou":{lat:31.299,lng:120.585,cn:"苏州",prov:"Jiangsu",provCn:"江苏"},
+  "Xuzhou":{lat:34.262,lng:117.186,cn:"徐州",prov:"Jiangsu",provCn:"江苏"},
+  "Yangzhou":{lat:32.394,lng:119.413,cn:"扬州",prov:"Jiangsu",provCn:"江苏"},
+  "Yixing":{lat:31.340,lng:119.823,cn:"宜兴",prov:"Jiangsu",provCn:"江苏"},
+  // Shandong
+  "Qingdao":{lat:36.067,lng:120.383,cn:"青岛",prov:"Shandong",provCn:"山东"},
+  "Jining":{lat:35.414,lng:116.587,cn:"济宁",prov:"Shandong",provCn:"山东"},
+  "Weihai":{lat:37.513,lng:122.120,cn:"威海",prov:"Shandong",provCn:"山东"},
+  // Hebei
+  "Baigou":{lat:39.078,lng:116.005,cn:"白沟",prov:"Hebei",provCn:"河北"},
+  "Gaoyang":{lat:38.684,lng:115.649,cn:"高阳",prov:"Hebei",provCn:"河北"},
+  "Hejian":{lat:38.446,lng:116.099,cn:"河间",prov:"Hebei",provCn:"河北"},
+  "Tangshan":{lat:39.632,lng:118.175,cn:"唐山",prov:"Hebei",provCn:"河北"},
+  // Henan
+  "Zhengzhou":{lat:34.747,lng:113.625,cn:"郑州",prov:"Henan",provCn:"河南"},
+  "Nanyang":{lat:33.004,lng:112.528,cn:"南阳",prov:"Henan",provCn:"河南"},
+  "Shangqiu":{lat:34.414,lng:115.656,cn:"商丘",prov:"Henan",provCn:"河南"},
+  "Xuchang":{lat:34.026,lng:113.852,cn:"许昌",prov:"Henan",provCn:"河南"},
+  // Hubei
+  "Qianjiang":{lat:30.402,lng:112.900,cn:"潜江",prov:"Hubei",provCn:"湖北"},
+  "Xiantao":{lat:30.362,lng:113.444,cn:"仙桃",prov:"Hubei",provCn:"湖北"},
+  // Hunan
+  "Liuyang":{lat:28.162,lng:113.634,cn:"浏阳",prov:"Hunan",provCn:"湖南"},
+  "Liling":{lat:27.671,lng:113.497,cn:"醴陵",prov:"Hunan",provCn:"湖南"},
+  // Jiangxi
+  "Jingdezhen":{lat:29.269,lng:117.178,cn:"景德镇",prov:"Jiangxi",provCn:"江西"},
+  "Nanchang":{lat:28.682,lng:115.858,cn:"南昌",prov:"Jiangxi",provCn:"江西"},
+  // Guangxi
+  "Wuzhou":{lat:23.477,lng:111.279,cn:"梧州",prov:"Guangxi",provCn:"广西"},
+  // Shanxi
+  "Qi County":{lat:37.353,lng:112.337,cn:"祁县",prov:"Shanxi",provCn:"山西"},
+  // Liaoning
+  "Xingcheng":{lat:40.604,lng:120.734,cn:"兴城",prov:"Liaoning",provCn:"辽宁"},
+  // Yunnan
+  "Kunming":{lat:25.039,lng:102.718,cn:"昆明",prov:"Yunnan",provCn:"云南"},
+  // Anhui
+  "Jieshou":{lat:33.258,lng:115.374,cn:"界首",prov:"Anhui",provCn:"安徽"},
+  "Anhui":{lat:31.861,lng:117.283,cn:"安徽",prov:"Anhui",provCn:"安徽"},
+  // Shanghai
+  "Shanghai":{lat:31.230,lng:121.474,cn:"上海",prov:"Shanghai",provCn:"上海"},
+  // Beijing
+  "Beijing":{lat:39.904,lng:116.407,cn:"北京",prov:"Beijing",provCn:"北京"},
 };
 
-// Search aliases (Chinese keywords → English product names)
-const ALIASES = {
-  "背包":["Backpacks"],"书包":["Backpacks"],"手提包":["Shoppers / Tote Bags"],"托特包":["Shoppers / Tote Bags"],
-  "保温杯":["Flasks, Travel Mugs, Steel Bottles"],"不锈钢杯":["Flasks, Travel Mugs, Steel Bottles"],
-  "T恤":["T-Shirts / Singlets"],"体恤":["T-Shirts / Singlets"],"卫衣":["Hoodies / Pullovers"],
-  "polo衫":["Polo Shirts"],"外套":["Jackets"],"裤子":["Pants"],"短裤":["Shorts"],
-  "裙子":["Skirts / Dresses"],"袜子":["Socks"],"鞋":["Footwear"],"手套":["Gloves"],
-  "围巾":["Scarves"],"围裙":["Aprons"],"丝巾":["Scarves"],
-  "保温壶":["Flasks, Travel Mugs, Steel Bottles"],"塑料杯":["Plastic Shakers, Sports Bottles"],
-  "水杯":["Flasks, Travel Mugs, Steel Bottles"],"运动水壶":["Plastic Shakers, Sports Bottles"],
-  "红酒杯":["High-end Wine Glasses"],"陶瓷杯":["Ceramic Mugs"],"玻璃杯":["Borosilicate Glassware"],
-  "帐篷":["Large Marquees","Camping Tents","Camping Gear"],"挂绳":["Lanyards, Wrist Bands, Medals"],
-  "徽章":["Badge Holders, Name Badges","Enamel Pins","Button Badges","Lapel Pins"],
-  "毛绒玩具":["Plush & Textiles"],"塑料玩具":["Plastic & Electronic Toys"],
-  "帽子":["Baseball Caps, Flat Peaks, Trucker Caps","Beanies, Knitted Headbands","Bucket Hats, Sun Hats"],
-  "棒球帽":["Baseball Caps, Flat Peaks, Trucker Caps"],"遮阳帽":["Bucket Hats, Sun Hats"],
-  "毛毯":["Blankets, Pillows, Eye Masks"],"枕头":["Blankets, Pillows, Eye Masks"],
-  "眼罩":["Blankets, Pillows, Eye Masks"],"指甲刀":["Manicure Sets"],"口罩":["Face Masks, First Aid Kits"],
-  "急救包":["Face Masks, First Aid Kits"],"按摩器":["Head Massagers"],
-  "地垫":["Admats / Door Mats"],"酒具":["Bottle Coolers","Wine Accessories"],
-  "厨房":["Kitchenware"],"开瓶器":["Bottle Openeners","Corkscrews"],"存钱罐":["Coin Banks"],
-  "宠物":["Pet Accessories","Pet Toys","Pet Collars & Leashes","Pet Beds","Pet Bowls","Pet Clothing","Pet Grooming Tools"],
-  "手表":["Watches","Wall Clocks","Fashion Watches","Smart Watches"],
-  "钥匙扣":["Keyrings"],"望远镜":["Binoculars"],"工具":["General Tools","Tool Sets","Multi Tools"],
-  "卷尺":["Tape Measures"],"手电筒":["Torches / Flashlights"],
-  "烧烤":["BBQ Sets"],"折叠椅":["Chairs / Camping Chairs"],"健身带":["Fitness Bands"],
-  "高尔夫":["Golf Accessories","Golf Balls"],"跳绳":["Jump Ropes"],
-  "计步器":["Pedometers"],"野餐":["Picnic Rugs","Picnic Sets"],"球":["Sports Balls"],
-  "太阳镜":["Sunglasses"],"吸汗带":["Sweat Bands"],"雨伞":["Umbrellas"],
-  "笔记本":["Notebooks","Notepads"],"计算器":["Calculators"],"文件夹":["Portfolios"],
-  "便利贴":["Sticky Notes"],"回形针":["Clips"],"橡皮":["Erasers"],
-  "铅笔":["Lead Pencils","Coloured Pencils"],"笔":["Fountain Pens","Gel Pens","Ballpoint Pens","Highlighters","Stylus Pens","Plastic Pens","Novelty Pens","Eco Pens"],
-  "钢笔":["Fountain Pens"],"圆珠笔":["Ballpoint Pens"],"中性笔":["Gel Pens"],
-  "荧光笔":["Highlighters"],"马克笔":["Marker Pens"],
-  "蓝牙音箱":["Bluetooth Speakers"],"充电宝":["Powerbanks"],"充电线":["Charging Cables"],
-  "充电器":["Car Chargers","Wireless Chargers"],"耳机":["Earbuds","Headphones"],
-  "U盘":["USB Drives"],"鼠标垫":["Mouse Mats"],"手机支架":["Phone Stands"],
-  "无线充":["Wireless Chargers"],"旅行适配器":["Travel Adapters"],
-  "印刷":["Ad Labels","Business Cards","Calendars","Combo Pads","Pads & Planners"],
-  "名片":["Business Cards"],"日历":["Calendars"],"丝带":["Ribbons"],
-  "瑜伽垫":["Yoga Mats"],"哑铃":["Dumbbells / Weights"],"泳装":["Swimwear"],
-  "渔具":["Fishing Gear"],"运动鞋":["Sneakers / Sports Shoes"],"羽毛球拍":["Badminton Rackets"],
-  "环保":["Bamboo Products","Cotton Bags / Totes","Recycled Notebooks","Wheat Straw Products","Cork Products","RPET Bags","Jute Bags"],
-  "竹制品":["Bamboo Products"],"棉布袋":["Cotton Bags / Totes"],"软木":["Cork Products"],
-  "首饰":["Fashion Jewelry","Gold Jewelry","Pearl Jewelry","Silver Jewelry"],
-  "珍珠":["Pearl Jewelry"],"水晶":["Crystal Crafts","Crystal Ornaments","Crystal Awards"],
-  "人造宝石":["Artificial Gems"],"翡翠":["Jade Carvings"],
-  "工艺品":["Resin Crafts","Crystal Crafts","Bamboo Weaving","Wood Carvings","Embroidery"],
-  "树脂":["Resin Crafts"],"陶瓷工艺":["Ceramic Crafts"],"木雕":["Wood Carvings"],"刺绣":["Embroidery"],
-  "丝绸":["Silk Products"],"领带":["Neckties"],"毛巾":["Towels"],"床上用品":["Bedding Sets"],
-  "窗帘":["Curtains"],"羽绒服":["Down Jackets"],
-  "化妆":["Makeup Brushes","Cosmetic Bags","Nail Art Supplies"],"化妆包":["Cosmetic Bags"],
-  "化妆刷":["Makeup Brushes"],"美甲":["Nail Art Supplies"],
-  "餐具":["Porcelain Tableware","Stoneware","Bone China","Dinner Sets","Chopsticks"],
-  "瓷器":["Porcelain Tableware","Stoneware","Bone China"],"筷子":["Chopsticks"],
-  "圣诞":["Christmas Decorations"],"派对":["Party Supplies"],"灯笼":["Lanterns"],
-  "烟花":["Fireworks"],"假花":["Artificial Flowers"],"贺卡":["Greeting Cards"],
-  "奖杯":["Trophies"],"奖牌":["Medals"],"奖座":["Acrylic Awards","Plaques"],
-  "箱包":["Hard Shell Suitcases","Soft Shell Suitcases","Briefcases","Kids Luggage"],
-  "行李箱":["Hard Shell Suitcases","Soft Shell Suitcases"],
-  "皮具":["Leather Wallets","Leather Belts","Leather Bags","Leather Portfolios","PU Leather Products"],
-  "皮带":["Leather Belts"],"皮包":["Leather Bags"],
-  "眼镜":["Prescription Glasses","Sunglasses","Reading Glasses","Safety Glasses","Optical Frames"],
-  "乐器":["Guitars","Violins","Pianos","Wind Instruments"],
-  "吉他":["Guitars"],"小提琴":["Violins"],"钢琴":["Pianos"],
-  "加湿器":["Humidifiers"],"风扇":["Mini Fans"],"净化器":["Air Purifiers"],
-  "咖啡机":["Coffee Makers"],"电热水壶":["Electric Kettles"],
-  "雨衣":["Raincoats"],"折叠伞":["Folding Umbrellas"],"高尔夫伞":["Golf Umbrellas"],
-  "旗帜":["National Flags","Custom Banners","Beach Flags","Table Flags"],
-  "横幅":["Custom Banners"],
-  "别针":["Enamel Pins","Button Badges","Lapel Pins"],
-  "礼品盒":["Gift Boxes"],"包装":["Gift Boxes","Paper Bags (Gift)","Ribbons & Wrapping"],
-  "镜子":["Compact Mirrors","Vanity Mirrors"],"梳子":["Combs & Hair Brushes"],
-  "缝纫":["Sewing Kits","Embroidery Threads"],"毛线":["Knitting Yarn"],
-  "手电":["LED Torches"],"台灯":["Desk Lamps"],"小夜灯":["Night Lights"],
-  "香薰":["Scented Candles","Essential Oils","Reed Diffusers"],"蜡烛":["Scented Candles","Candle Holders"],
-  "精油":["Essential Oils"],"线香":["Incense"],
-  "闹钟":["Alarm Clocks"],"挂钟":["Wall Clocks"],
-  "智能手表":["Smart Watches"],"智能手环":["Smart Bands"],"智能戒指":["Smart Rings"],
-  "VR":["VR Glasses"],
-  "汽车":["Car Organizers","Car Air Fresheners","Seat Covers","Steering Wheel Covers","Car Wash Supplies"],
-  "汽车香水":["Car Air Fresheners"],"座套":["Seat Covers"],"方向盘套":["Steering Wheel Covers"],
-  "户外":["Camping Gear","Hiking Backpacks","Waterproof Bags","Travel Pillows","Sleeping Bags"],
-  "露营":["Camping Gear","Camping Tents","Camping Chairs"],
-  "展示架":["Display Stands"],"首饰盒":["Jewelry Boxes"],
-  "宠物玩具":["Pet Toys"],"宠物衣服":["Pet Clothing"],"宠物碗":["Pet Bowls"],
-  "商务卡包":["Business Card Holders"],"公文包":["Briefcases"],
-  "旅行枕":["Travel Pillows"],"睡袋":["Sleeping Bags"],
-  "沙滩伞":["Beach Umbrellas"],"沙滩旗":["Beach Flags"],
-  "白板":["Whiteboards"],"美术用品":["Art Supplies"],"几何套装":["Geometry Sets"],
+const CHINA_PORTS = [
+  {id:'PVG',name:'Shanghai Pudong International Airport',code:'PVG',type:'airport',lat:31.1443,lng:121.8083,cn:'上海浦东国际机场'},
+  {id:'CAN',name:'Guangzhou Baiyun International Airport',code:'CAN',type:'airport',lat:23.3925,lng:113.2988,cn:'广州白云国际机场'},
+  {id:'SZX',name:"Shenzhen Bao'an International Airport",code:'SZX',type:'airport',lat:22.6394,lng:113.8146,cn:'深圳宝安国际机场'},
+  {id:'PEK',name:'Beijing Capital International Airport',code:'PEK',type:'airport',lat:40.0799,lng:116.6031,cn:'北京首都国际机场'},
+  {id:'HKG',name:'Hong Kong International Airport',code:'HKG',type:'airport',lat:22.3080,lng:113.9185,cn:'香港国际机场'},
+  {id:'SHA_PORT',name:'Shanghai Port',code:'SHA',type:'seaport',lat:31.2304,lng:121.4737,cn:'上海港'},
+  {id:'NGB_PORT',name:'Ningbo-Zhoushan Port',code:'NGB',type:'seaport',lat:29.8683,lng:121.5444,cn:'宁波舟山港'},
+  {id:'SZX_PORT',name:'Shenzhen Port',code:'SZX Port',type:'seaport',lat:22.5431,lng:113.9053,cn:'深圳港'},
+  {id:'TAO_PORT',name:'Qingdao Port',code:'TAO',type:'seaport',lat:36.0671,lng:120.3826,cn:'青岛港'},
+  {id:'CAN_PORT',name:'Guangzhou Nansha Port',code:'CAN Port',type:'seaport',lat:22.7356,lng:113.5694,cn:'广州南沙港'},
+];
 
-  // 第二轮扩展别名
-  "化妆包":["Cosmetic Bags","Cosmetic Bags"],"妈咪包":["Baby Diaper Bags","Diaper Bags"],
-  "尿布包":["Diaper Bags"],"婴儿":["Baby Bibs","Baby Blankets","Baby Clothing","Baby Rattles / Teethers"],
-  "奶瓶":["Baby Bottles"],"口水巾":["Baby Bibs"],"磨牙棒":["Baby Rattles / Teethers"],
-  "假发":["Human Hair Wigs","Synthetic Wigs","Hair Extensions","Lace Front Wigs"],
-  "假睫毛":["False Eyelashes"],"接发":["Hair Extensions"],
-  "盲盒":["Blind Boxes"],"潮玩":["Designer Toys","Blind Boxes","Cartoon Figurines"],
-  "IP周边":["IP Keychains","Cultural Creative Gifts","Museum Merchandise"],
-  "博物馆":["Museum Merchandise"],"文创":["Cultural Creative Gifts","Museum Merchandise"],
-  "洗手液":["Hand Soaps","Hand Sanitisers"],"消毒":["Hand Sanitisers","Wet Wipes"],
-  "湿巾":["Wet Wipes"],"驱蚊":["Mosquito Repellent"],
-  "茶具":["Gongfu Tea Sets","Tea Caddies","Tea Infusers"],"咖啡":["Coffee Drippers","Coffee Filters","French Presses"],
-  "功夫茶":["Gongfu Tea Sets"],"茶罐":["Tea Caddies"],
-  "五金":["Hammers","Padlocks","Screwdriver Sets","Wrench Sets","Knives / Pocket Knives","Scissors"],
-  "锤子":["Hammers"],"锁":["Padlocks"],"螺丝刀":["Screwdriver Sets"],"扳手":["Wrench Sets"],
-  "刀":["Knives / Pocket Knives"],"剪刀":["Scissors"],"登山扣":["Carabiners"],
-  "灯":["Chandeliers","Table Lamps","Christmas Lights","LED Strip Lights","Solar Garden Lights"],
-  "灯饰":["Chandeliers","Novelty Lamps","Festival Lights"],"圣诞灯":["Christmas Lights"],
-  "仿真花":["Artificial Flowers","Dried Flowers","Preserved Flowers","Wreaths"],
-  "干花":["Dried Flowers"],"永生花":["Preserved Flowers"],"花环":["Wreaths"],
-  "烟灰缸":["Ashtrays"],"打火机":["Lighters"],"雪茄":["Cigar Cutters","Cigar Humidors"],
-  "醒酒器":["Decanters","Wine Decanters"],"酒壶":["Flasks (Liquor)"],
-  "按摩枪":["Massage Guns"],"筋膜枪":["Massage Guns"],"颈椎按摩":["Neck Massagers"],
-  "眼部按摩":["Eye Massagers"],"足浴":["Foot Massagers"],
-  "拐杖":["Canes / Walking Sticks"],"助听器":["Hearing Amplifiers"],
-  "热水袋":["Hot Water Bottles"],"护膝":["Knee Braces"],"放大镜":["Magnifying Glasses"],
-  "花盆":["Flower Pots","Planters"],"园艺":["Garden Tools","Garden Gloves","Watering Cans"],
-  "园艺手套":["Garden Gloves"],"浇水壶":["Watering Cans"],
-  "展示架":["Acrylic Display Stands","Countertop Displays","Display Stands"],
-  "名片盒":["Business Card Holders"],"手表盒":["Watch Boxes"],
-  "水晶摆件":["Crystal Desk Ornaments"],"沙漏":["Hourglasses"],
-  "笔筒":["Pen Holders"],"牛顿摆":["Newton's Cradles"],"磁力雕塑":["Magnetic Sculptures"],
-  "礼品卡":["Gift Card Holders","Gift Vouchers","Membership Cards"],"代金券":["Gift Vouchers"],
-  "会员卡":["Membership Cards"],"刮刮卡":["Scratch Cards"],
-  "竹制品":["Bamboo Cheese Boards","Bamboo Cutting Boards","Bamboo Desk Organizers","Bamboo Pens","Bamboo Phone Stands","Chopsticks (Bamboo)"],
-  "竹砧板":["Bamboo Cutting Boards"],"竹手机支架":["Bamboo Phone Stands"],
-  "帆布袋":["Canvas Tote Bags","Canvas Pouches"],"棉布袋":["Canvas Tote Bags","Cotton Bags / Totes"],
-  "鞋袋":["Shoe Bags"],"酒袋":["Wine Bags (Fabric)"],
-  "尤克里里":["Ukuleles"],"拇指琴":["Kalimbas / Thumb Pianos"],
-  "麦克风":["Bluetooth Karaoke Mics"],"口琴":["Harmonicas"],
-  "浴球":["Bath Bombs"],"浴盐":["Bath Salts"],"沐浴球":["Loofahs / Bath Sponges"],
-  "浴帽":["Shower Caps"],"浴帘":["Shower Curtains"],"毛巾套装":["Towel Sets"],
-  "肥皂盒":["Soap Dishes"],
-  "变色杯":["Color-Changing Mugs"],"泡泡":["Bubble Blowwers"],
-  "便当盒":["Bento Boxes"],"保温饭盒":["Insulated Food Jars","Vacuum Flasks (Food)"],
-  "午餐盒":["Lunch Boxes"],"硅胶盖":["Silicone Food Lids"],
-  "卡套":["Card Holders (RFID)","Retractable Badge Holders"],
-  "护照套":["Passport Covers"],"伸缩扣":["Retractable Badge Holders","Lanyard Reels"],
-  "冰箱贴":["PVC Fridge Magnets","Resin Fridge Magnets","Flexible Magnets"],
-  "磁性开瓶器":["Magnetic Bottle Openers"],"磁贴日历":["Magnetic Calendars"],
-  "旗帜":["Feather Flags","Teardrop Flags","National Flags","Custom Banners"],
-  "刀旗":["Feather Flags"],"水滴旗":["Teardrop Flags"],"易拉宝":["Pull Up Banners","Retractable Banners"],
-  "X展架":["X-Banners"],
-  "抱枕":["Cushions / Throw Pillows"],"收纳盒":["Storage Boxes"],
-  "抽纸盒":["Tissue Box Covers"],"花瓶":["Flower Vases"],
-  "钥匙钩":["Key Holders / Hooks"],"门吸":["Door Stoppers"],
-  "空气净化袋":["Air Purifier Bags (Bamboo Charcoal)"],
-  "桌游":["Board Games"],"减压球":["Stress Balls"],"飞盘":["Frisbees"],
-  "拼图":["Puzzles"],"遥控玩具":["RC Toys"],"指尖陀螺":["Fidget Spinners / Toys"],
-  "浴袍":["Bathrobes"],"工装":["Workwear / Uniforms","Corporate Wear"],
-  "球衣":["Custom Jerseys"],"睡衣":["Pajamas"],"内衣":["Underwear"],
-  "领带":["Ties","Neckties"],"雨衣":["Rain Coats / Ponchos"],
-  "保温杯套":["Stubby Holders / Can Coolers","Bottle Coolers"],
-  "吸管":["Stainless Steel Straws"],"硅胶杯":["Silicone Collapsible Cups"],
-  "梅森杯":["Mason Jars"],"转印杯":["Sublimation Mugs"],
-  "卡比纳":["Carabiners"],
-  "扑克":["Board Games"],"悠悠球":["Yo-Yos"],
-  "公文包":["Briefcases","Leather Portfolios"],
-  "户外椅":["Chairs / Camping Chairs"],
+const PROVINCE_CN_MAP = {
+  "福建":["Quanzhou","Jinjiang","Xiamen","Zhangzhou","Fu'an","Nanping","Xianyou"],
+  "广东":["Guangzhou","Shenzhen","Dongguan","Foshan","Zhongshan","Huizhou","Chaozhou","Yangjiang","Zhuhai","Chenghai","Guzhen","Shiling"],
+  "浙江":["Hangzhou","Ningbo","Yiwu","Yongkang","Wenzhou","Taizhou","Shaoxing","Jinhua","Dongyang","Tongxiang","Zhuji","Pujiang","Anji","Cangnan","Lishui","Shengzhou","Pinghu","Tonglu","Yunhe"],
+  "江苏":["Changshu","Changzhou","Danyang","Nantong","Suzhou","Xuzhou","Yangzhou","Yixing"],
+  "山东":["Qingdao","Jining","Weihai"],
+  "河北":["Baigou","Gaoyang","Hejian","Tangshan"],
+  "河南":["Zhengzhou","Nanyang","Shangqiu","Xuchang"],
+  "湖北":["Qianjiang","Xiantao"],
+  "湖南":["Liuyang","Liling"],
+  "江西":["Jingdezhen","Nanchang"],
+  "广西":["Wuzhou"],
+  "山西":["Qi County"],
+  "辽宁":["Xingcheng"],
+  "云南":["Kunming"],
+  "安徽":["Jieshou"],
+  "上海":["Shanghai"],
+  "北京":["Beijing"],
+  "Fujian":["Quanzhou","Jinjiang","Xiamen","Zhangzhou","Fu'an","Nanping","Xianyou"],
+  "Guangdong":["Guangzhou","Shenzhen","Dongguan","Foshan","Zhongshan","Huizhou","Chaozhou","Yangjiang","Zhuhai","Chenghai","Guzhen","Shiling"],
+  "Zhejiang":["Hangzhou","Ningbo","Yiwu","Yongkang","Wenzhou","Taizhou","Shaoxing","Jinhua","Dongyang","Tongxiang","Zhuji","Pujiang","Anji","Cangnan","Lishui","Shengzhou","Pinghu","Tonglu","Yunhe"],
+  "Jiangsu":["Changshu","Changzhou","Danyang","Nantong","Suzhou","Xuzhou","Yangzhou","Yixing"],
+  "Shandong":["Qingdao","Jining","Weihai"],
+  "Hebei":["Baigou","Gaoyang","Hejian","Tangshan"],
+  "Henan":["Zhengzhou","Nanyang","Shangqiu","Xuchang"],
+  "Hubei":["Qianjiang","Xiantao"],
+  "Hunan":["Liuyang","Liling"],
+  "Jiangxi":["Jingdezhen","Nanchang"],
+  "Guangxi":["Wuzhou"],
+  "Shanxi":["Qi County"],
+  "Liaoning":["Xingcheng"],
+  "Yunnan":["Kunming"],
+  "Anhui":["Jieshou"],
+  "Shanghai":["Shanghai"],
+  "Beijing":["Beijing"],
 };
 
-// ========== APP ==========
-let activeFilter = "all";
-let activeCity = "all";
-let currentView = "card";
-
-function init() {
-  // Stats
-  const products = new Set(DATA.map(d => d.product));
-  const cities = new Set(DATA.map(d => d.city));
-  const cats = new Set(DATA.map(d => d.cat));
-  const provs = new Set(DATA.map(d => d.province));
-  document.getElementById('statProducts').textContent = products.size;
-  document.getElementById('statCities').textContent = cities.size;
-  document.getElementById('statCategories').textContent = cats.size;
-  document.getElementById('statProvinces').textContent = provs.size;
-
-  // Build filter tags
-  buildFilters();
-  buildCityFilters();
-  render(DATA);
+// ═══════════════════════════════════════════════════════════
+// TAB SWITCHING
+// ═══════════════════════════════════════════════════════════
+function switchTab(tab) {
+  document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+  document.querySelectorAll('.module').forEach(m => m.classList.remove('active'));
+  event.target.classList.add('active');
+  if (tab === 'ai') document.getElementById('moduleAI').classList.add('active');
+  else if (tab === 'search') document.getElementById('moduleSearch').classList.add('active');
+  else if (tab === 'dist') document.getElementById('moduleDist').classList.add('active');
 }
 
-function buildFilters() {
-  const bar = document.getElementById('filterBar');
-  const cats = [...new Set(DATA.map(d => d.cat))];
-  // Sort by count
-  const catCounts = {};
-  cats.forEach(c => { catCounts[c] = DATA.filter(d => d.cat === c).length; });
-  cats.sort((a, b) => catCounts[b] - catCounts[a]);
-
-  let html = `<span class="filter-tag active" onclick="filterCat('all',this)">全部</span>`;
-  cats.forEach(c => {
-    const cn = DATA.find(d => d.cat === c)?.catCn || c;
-    html += `<span class="filter-tag" onclick="filterCat('${c}',this)">${cn}</span>`;
-  });
-  bar.innerHTML = html;
-}
-
-function filterCat(cat, el) {
-  activeFilter = cat;
-  // Clear city filter when switching category
-  if (cat !== 'all') {
-    activeCity = 'all';
-    document.querySelectorAll('.city-tag').forEach(t => t.classList.remove('active'));
-    document.getElementById('cityStatsPanel').classList.remove('show');
+// ═══════════════════════════════════════════════════════════
+// SETTINGS
+// ═══════════════════════════════════════════════════════════
+function toggleSettings() {
+  const m = document.getElementById('settingsModal');
+  m.classList.toggle('show');
+  if (m.classList.contains('show')) {
+    document.getElementById('aiProvider').value = localStorage.getItem('ai_provider') || 'none';
+    document.getElementById('aiApiKey').value = localStorage.getItem('ai_key') || '';
+    document.getElementById('aiApiBase').value = localStorage.getItem('ai_base') || '';
+    document.getElementById('aiModel').value = localStorage.getItem('ai_model') || '';
+    onProviderChange();
   }
-  document.querySelectorAll('.filter-tag').forEach(t => t.classList.remove('active'));
-  el.classList.add('active');
+}
+function onProviderChange() {
+  const p = document.getElementById('aiProvider').value;
+  const base = document.getElementById('aiApiBase');
+  const model = document.getElementById('aiModel');
+  if (p === 'deepseek') { base.value = 'https://api.deepseek.com'; model.value = 'deepseek-chat'; }
+  else if (p === 'qwen') { base.value = 'https://dashscope.aliyuncs.com/compatible-mode'; model.value = 'qwen-plus'; }
+  else if (p === 'wenxin') { base.value = 'https://aip.baidubce.com'; model.value = 'ernie-4.0-8k'; }
+  else { base.value = ''; model.value = ''; }
+}
+function saveSettings() {
+  localStorage.setItem('ai_provider', document.getElementById('aiProvider').value);
+  localStorage.setItem('ai_key', document.getElementById('aiApiKey').value);
+  localStorage.setItem('ai_base', document.getElementById('aiApiBase').value);
+  localStorage.setItem('ai_model', document.getElementById('aiModel').value);
+  document.getElementById('settingsModal').classList.remove('show');
+  showAIAlert('设置已保存', 'success');
+}
+
+// ═══════════════════════════════════════════════════════════
+// MODULE 1: AI CITY MATCH
+// ═══════════════════════════════════════════════════════════
+
+// -- Address parsing engine --
+function parseAddressToCity(addr) {
+  if (!addr) return null;
+  const a = addr.trim();
+  // Try Chinese province/city names
+  for (const [provKey, cities] of Object.entries(PROVINCE_CN_MAP)) {
+    // Check if address contains Chinese province name
+    const provInfo = CITY_COORDS[cities[0]];
+    if (provInfo && a.includes(provInfo.provCn)) {
+      // Found province, now try to match specific city
+      for (const c of cities) {
+        const ci = CITY_COORDS[c];
+        if (ci && a.includes(ci.cn)) return { city: c, method: 'address', confidence: 'high', ...ci };
+      }
+      // Province matched but no specific city → return first city in that province as low confidence
+      const firstCity = cities[0];
+      const fc = CITY_COORDS[firstCity];
+      return { city: firstCity, method: 'address', confidence: 'mid', ...fc };
+    }
+  }
+  // Try English city names in address
+  for (const [cityName, info] of Object.entries(CITY_COORDS)) {
+    const re = new RegExp('\\b' + cityName.replace(/[.*+?^${}()|[\]\\]/g, '\\$&') + '\\b', 'i');
+    if (re.test(a)) return { city: cityName, method: 'address', confidence: 'high', ...info };
+  }
+  // Try Chinese city names directly
+  for (const [cityName, info] of Object.entries(CITY_COORDS)) {
+    if (a.includes(info.cn)) return { city: cityName, method: 'address', confidence: 'high', ...info };
+  }
+  return null;
+}
+
+// -- Category matching engine --
+function matchCategoryToCity(keyword) {
+  if (!keyword) return [];
+  const kw = keyword.toLowerCase().trim();
+  const results = [];
+  const seen = new Set();
+  DATA.forEach(d => {
+    const prodLower = d.product.toLowerCase();
+    const catLower = d.cat.toLowerCase();
+    const catCnLower = d.catCn;
+    let score = 0;
+    // Exact match
+    if (prodLower === kw || catLower === kw || catCnLower === kw) score = 100;
+    else if (prodLower.includes(kw) || catLower.includes(kw)) score = 80;
+    else if (catCnLower.includes(kw)) score = 75;
+    // Word match
+    else {
+      const kwWords = kw.split(/[\s,/+&]+/).filter(w => w.length > 1);
+      const prodWords = prodLower.split(/[\s,/+&]+/);
+      let matchCount = 0;
+      kwWords.forEach(kww => {
+        prodWords.forEach(pw => {
+          if (pw === kww) matchCount += 10;
+          else if (pw.startsWith(kww) || kww.startsWith(pw)) matchCount += 6;
+          else if (pw.includes(kww)) matchCount += 3;
+        });
+      });
+      score = matchCount;
+    }
+    if (score > 0) {
+      const key = d.city + '|' + d.province;
+      if (!seen.has(key)) {
+        seen.add(key);
+        const coords = CITY_COORDS[d.city];
+        results.push({ city: d.city, province: d.province, cityCn: d.cityCn, provCn: d.provCn, score, method: 'category', confidence: score >= 50 ? 'high' : score >= 20 ? 'mid' : 'low', lat: coords?.lat, lng: coords?.lng });
+      }
+    }
+  });
+  results.sort((a, b) => b.score - a.score);
+  return results;
+}
+
+// -- External AI API call --
+async function callAIAPI(prompt) {
+  const provider = localStorage.getItem('ai_provider') || 'none';
+  const key = localStorage.getItem('ai_key') || '';
+  const base = localStorage.getItem('ai_base') || '';
+  const model = localStorage.getItem('ai_model') || '';
+  if (provider === 'none' || !key || !base) return null;
+
+  try {
+    let url, body, headers = { 'Content-Type': 'application/json' };
+    if (provider === 'deepseek' || provider === 'qwen') {
+      // OpenAI-compatible API
+      url = base + '/v1/chat/completions';
+      headers['Authorization'] = 'Bearer ' + key;
+      body = JSON.stringify({ model: model, messages: [{ role: 'user', content: prompt }], temperature: 0.1, max_tokens: 200 });
+    } else if (provider === 'wenxin') {
+      // ERNIE needs access token first - simplified: use compatible endpoint
+      url = base + '/rpc/2.0/ai_custom/v1/wenxinworkshop/chat/' + model;
+      body = JSON.stringify({ messages: [{ role: 'user', content: prompt }] });
+      // Note: Wenxin requires different auth, simplified here
+      return null;
+    } else {
+      return null;
+    }
+
+    const resp = await fetch(url, { method: 'POST', headers, body, signal: AbortSignal.timeout(15000) });
+    if (!resp.ok) return null;
+    const data = await resp.json();
+    const content = data.choices?.[0]?.message?.content || '';
+    return content;
+  } catch (e) {
+    console.error('AI API error:', e);
+    return null;
+  }
+}
+
+// -- Main AI match function --
+async function aiMatch() {
+  const supplier = document.getElementById('aiSupplier').value.trim();
+  const category = document.getElementById('aiCategory').value.trim();
+  const address = document.getElementById('aiAddress').value.trim();
+  if (!category && !address) { showAIAlert('请至少输入品类关键词或供应商地址', 'error'); return; }
+
+  const results = [];
+  const seen = new Set();
+
+  // Step 1: Address parsing
+  if (address) {
+    const addrResult = parseAddressToCity(address);
+    if (addrResult) {
+      const key = addrResult.city;
+      if (!seen.has(key)) {
+        seen.add(key);
+        results.push({ ...addrResult, cityCn: addrResult.cn, provCn: addrResult.provCn });
+      }
+    }
+  }
+
+  // Step 2: Category matching
+  if (category) {
+    const catResults = matchCategoryToCity(category);
+    catResults.forEach(r => {
+      if (!seen.has(r.city)) {
+        seen.add(r.city);
+        results.push(r);
+      }
+    });
+  }
+
+  // Step 3: If no local match, try external AI
+  if (results.length === 0) {
+    const prompt = `你是一个中国礼品行业供应链专家。请根据以下信息，判断该供应商最可能的制造城市（从中国主要产业集群城市中选择）。
+${supplier ? '供应商名称：' + supplier : ''}
+${address ? '注册地址：' + address : ''}
+${category ? '品类/产品：' + category : ''}
+
+请只返回城市名称（中文），不要解释。如果无法确定，返回"未知"。`;
+
+    const aiResult = await callAIAPI(prompt);
+    if (aiResult) {
+      const cityName = aiResult.trim().replace(/[。.！!，,]/g, '');
+      // Try to match AI result to our city database
+      for (const [engName, info] of Object.entries(CITY_COORDS)) {
+        if (cityName.includes(info.cn) || cityName === info.cn || cityName === engName) {
+          results.push({ city: engName, lat: info.lat, lng: info.lng, method: 'ai', confidence: 'mid', cityCn: info.cn, provCn: info.provCn });
+          break;
+        }
+      }
+    }
+  }
+
+  // Render results
+  renderAIResults(results, address, category);
+}
+
+function renderAIResults(results, address, category) {
+  const container = document.getElementById('aiResults');
+  if (results.length === 0) {
+    container.innerHTML = '<div style="text-align:center;padding:30px;color:var(--text-muted)"><h3 style="font-size:1rem;margin-bottom:6px">未匹配到制造城市</h3><p style="font-size:.85rem">请尝试更精确的地址或品类关键词，或在设置中配置 AI API</p></div>';
+    return;
+  }
+
+  let html = '<div style="margin-bottom:8px;font-size:.85rem;color:var(--text-muted)">找到 <strong style="color:var(--primary)">' + results.length + '</strong> 个匹配城市</div>';
+  results.forEach((r, idx) => {
+    const methodLabel = r.method === 'address' ? '地址解析' : r.method === 'category' ? '品类匹配' : 'AI 识别';
+    const methodClass = r.method === 'address' ? 'match-addr' : r.method === 'category' ? 'match-cat' : 'match-ai';
+    const confLabel = r.confidence === 'high' ? '高置信度' : r.confidence === 'mid' ? '中置信度' : '低置信度';
+    const confClass = r.confidence === 'high' ? 'conf-high' : r.confidence === 'mid' ? 'conf-mid' : 'conf-low';
+
+    html += '<div class="ai-result-card">' +
+      '<span class="ai-match-type ' + methodClass + '">' + methodLabel + '</span>' +
+      '<span class="ai-confidence ' + confClass + '">' + confLabel + '</span>' +
+      '<div class="ai-city-name">' + (r.cityCn || r.cn || r.city) + '（' + r.city + '）</div>' +
+      (r.provCn ? '<div style="font-size:.82rem;color:var(--text-muted)">' + r.provCn + '省</div>' : '') +
+      (r.lat ? '<div class="ai-coords">📍 ' + r.lat.toFixed(4) + ', ' + r.lng.toFixed(4) + '</div>' : '') +
+      (r.score ? '<div style="font-size:.75rem;color:var(--text-muted)">匹配度: ' + r.score + '</div>' : '') +
+      (r.lat ? '<button class="ai-to-dist" onclick="aiToDist('' + r.city + '')">🚚 计算到出口港距离 →</button>' : '') +
+      '</div>';
+  });
+  container.innerHTML = html;
+}
+
+function aiClear() {
+  document.getElementById('aiSupplier').value = '';
+  document.getElementById('aiCategory').value = '';
+  document.getElementById('aiAddress').value = '';
+  document.getElementById('aiResults').innerHTML = '';
+  document.getElementById('aiAlert').classList.add('hidden');
+}
+
+function aiToDist(cityName) {
+  // Switch to dist tab and pre-fill city
+  document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+  document.querySelectorAll('.module').forEach(m => m.classList.remove('active'));
+  document.querySelectorAll('.tab-btn')[2].classList.add('active');
+  document.getElementById('moduleDist').classList.add('active');
+  document.getElementById('distCityInput').value = cityName;
+  distSearch();
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+
+function showAIAlert(msg, type) {
+  const a = document.getElementById('aiAlert');
+  a.className = 'alert alert-' + (type === 'error' ? 'error' : type === 'warning' ? 'warning' : type === 'success' ? 'success' : 'info');
+  a.textContent = msg;
+  a.classList.remove('hidden');
+  setTimeout(() => a.classList.add('hidden'), 5000);
+}
+
+// ── AI Batch ──
+var aiBatchResults = [];
+
+function handleAIBatchFile(event) {
+  const file = event.target.files[0];
+  if (!file) return;
+  document.getElementById('aiBatchFileName').textContent = file.name;
+  const reader = new FileReader();
+  reader.onload = function(e) {
+    try {
+      const wb = XLSX.read(e.target.result, { type: 'array' });
+      const ws = wb.Sheets[wb.SheetNames[0]];
+      const rows = XLSX.utils.sheet_to_json(ws, { header: 1 });
+      processAIBatch(rows);
+    } catch(err) { showAIAlert('Excel 解析失败: ' + err.message, 'error'); }
+  };
+  reader.readAsArrayBuffer(file);
+}
+
+async function processAIBatch(rows) {
+  if (rows.length < 2) { showAIAlert('Excel 无数据行', 'error'); return; }
+  const header = rows[0];
+  aiBatchResults = [];
+  const prog = document.getElementById('aiBatchProgress');
+  prog.classList.add('show');
+
+  for (let i = 1; i < rows.length; i++) {
+    const row = rows[i];
+    if (!row || row.length === 0) continue;
+    const supplier = String(row[0] || '').trim();
+    const address = String(row[1] || '').trim();
+    const category = String(row[2] || '').trim();
+    if (!address && !category) { aiBatchResults.push({ supplier, address, category, city: '-', cityCn: '-', method: '-', confidence: '-', status: 'skip' }); continue; }
+
+    let match = null;
+    // Try address first
+    if (address) match = parseAddressToCity(address);
+    // Try category
+    if (!match && category) {
+      const catResults = matchCategoryToCity(category);
+      if (catResults.length > 0) match = catResults[0];
+    }
+    // Try AI
+    if (!match) {
+      const prompt = `判断制造城市。供应商：${supplier}，地址：${address}，品类：${category}。只返回中文城市名。`;
+      const aiResult = await callAIAPI(prompt);
+      if (aiResult) {
+        const cn = aiResult.trim().replace(/[。.！!，,]/g, '');
+        for (const [eng, info] of Object.entries(CITY_COORDS)) {
+          if (cn.includes(info.cn) || cn === eng) { match = { city: eng, ...info }; break; }
+        }
+      }
+    }
+
+    aiBatchResults.push({
+      supplier, address, category,
+      city: match ? match.city : '未匹配',
+      cityCn: match ? (match.cn || match.cityCn || match.city) : '-',
+      province: match ? (match.prov || match.province || '') : '-',
+      lat: match ? match.lat : null,
+      lng: match ? match.lng : null,
+      method: match ? (match.method || 'address') : '-',
+      confidence: match ? (match.confidence || 'mid') : '-',
+      status: match ? 'ok' : 'no_match'
+    });
+
+    const pct = Math.round((i / (rows.length - 1)) * 100);
+    document.getElementById('aiBatchProgressFill').style.width = pct + '%';
+    document.getElementById('aiBatchProgressText').textContent = i + '/' + (rows.length - 1) + ' 已处理';
+  }
+
+  renderAIBatchTable();
+  document.getElementById('aiBatchActions').style.display = 'flex';
+}
+
+function renderAIBatchTable() {
+  const thead = document.getElementById('aiBatchTHead');
+  const tbody = document.getElementById('aiBatchTBody');
+  thead.innerHTML = '<tr><th>#</th><th>供应商</th><th>地址</th><th>品类</th><th>匹配城市</th><th>方式</th><th>置信度</th></tr>';
+  let html = '';
+  aiBatchResults.forEach((r, i) => {
+    const statusClass = r.status === 'ok' ? 'dist-status-ok' : r.status === 'skip' ? 'dist-status-warn' : 'dist-status-err';
+    html += '<tr><td>' + (i + 1) + '</td><td>' + escHTML(r.supplier) + '</td><td>' + escHTML(r.address) + '</td><td>' + escHTML(r.category) + '</td><td><strong>' + escHTML(r.cityCn) + '</strong> (' + escHTML(r.city) + ')</td><td>' + r.method + '</td><td class="' + statusClass + '">' + r.confidence + '</td></tr>';
+  });
+  tbody.innerHTML = html;
+  document.getElementById('aiBatchTableWrap').style.display = 'block';
+}
+
+function exportAIBatch() {
+  const wb = XLSX.utils.book_new();
+  const data = [['#', '供应商', '地址', '品类', '匹配城市(EN)', '匹配城市(CN)', '省份', '纬度', '经度', '匹配方式', '置信度']];
+  aiBatchResults.forEach((r, i) => data.push([i + 1, r.supplier, r.address, r.category, r.city, r.cityCn, r.province || '', r.lat || '', r.lng || '', r.method, r.confidence]));
+  const ws = XLSX.utils.aoa_to_sheet(data);
+  XLSX.utils.book_append_sheet(wb, ws, 'AI匹配结果');
+  XLSX.writeFile(wb, 'AI城市匹配结果.xlsx');
+}
+
+function aiBatchToDist() {
+  // Transfer matched results to distance batch
+  const matched = aiBatchResults.filter(r => r.status === 'ok' && r.lat);
+  if (matched.length === 0) { showAIAlert('没有可计算距离的匹配结果', 'warning'); return; }
+  // Switch to dist tab and populate
+  switchTab('dist');
+  document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+  document.querySelectorAll('.module').forEach(m => m.classList.remove('active'));
+  document.querySelectorAll('.tab-btn')[2].classList.add('active');
+  document.getElementById('moduleDist').classList.add('active');
+  // Process these as dist batch
+  distBatchResults = matched.map(r => ({
+    supplier: r.supplier, address: r.address, category: r.category,
+    city: r.city, cityCn: r.cityCn, lat: r.lat, lng: r.lng,
+    matched: r.cityCn, distances: {}, status: 'ok'
+  }));
+  processDistBatchFromResults();
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+
+function clearAIBatch() {
+  aiBatchResults = [];
+  document.getElementById('aiBatchTableWrap').style.display = 'none';
+  document.getElementById('aiBatchActions').style.display = 'none';
+  document.getElementById('aiBatchProgress').classList.remove('show');
+  document.getElementById('aiBatchFileName').textContent = '';
+  document.getElementById('aiBatchFile').value = '';
+}
+
+function downloadAITemplate() {
+  const wb = XLSX.utils.book_new();
+  const data = [['供应商名称', '注册地址', '品类/产品关键词'], ['示例：深圳XX公司', '广东省深圳市南山区科技路1号', 'USB / 电子产品'], ['示例：义乌YY贸易', '浙江省义乌市国际商贸城', 'Bags / 箱包']];
+  const ws = XLSX.utils.aoa_to_sheet(data);
+  ws['!cols'] = [{ wch: 25 }, { wch: 40 }, { wch: 25 }];
+  XLSX.utils.book_append_sheet(wb, ws, '供应商数据');
+  XLSX.writeFile(wb, 'AI匹配模板.xlsx');
+}
+
+function escHTML(s) { return String(s || '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;'); }
+
+
+// ═══════════════════════════════════════════════════════════
+// MODULE 2: CITY SEARCH (from manufacturer-search)
+// ═══════════════════════════════════════════════════════════
+var currentFilter = 'all', currentCity = null, currentView = 'card';
+
+// Build category colors
+const CAT_COLORS = {};
+const catStyles = document.querySelectorAll('[class^="cat-"]');
+const catNames = ['Bags','Clothing','Drinkware','Exhibition','Fun','Headwear','Health','Home','Keyring','Leisure','Office','Pen','Print','Usb','Writing','Food','Pet','Eco','Jewelry','Sports','Craft','Textile','Cosmetic','Ceramic','Festival','Outdoor','Auto','Smart','Stationery','Candle','Clock','Trophy'];
+catNames.forEach((c, i) => { CAT_COLORS[c] = catStyles[i] || 'cat-bag'; });
+
+function getCatClass(cat) {
+  const map = {'Bags':'cat-bag','Clothing':'cat-clothing','Drinkware':'cat-drinkware','Exhibition & Events':'cat-exhibition','Fun & Games':'cat-fun','Headwear':'cat-headwear','Health & Personal Care':'cat-health','Home & Living':'cat-home','Keyrings & Tools':'cat-keyring','Leisure & Outdoors':'cat-leisure','Office':'cat-office','Pens & Pencils':'cat-pen','Print':'cat-print','USB & Tech':'cat-usb','Writing Instruments':'cat-writing','Food & Beverage':'cat-food','Pet Products':'cat-pet','Eco Friendly':'cat-eco','Jewelry & Accessories':'cat-jewelry','Sports & Fitness':'cat-sports','Arts & Crafts':'cat-craft','Textile & Fabric':'cat-textile','Cosmetics & Beauty':'cat-cosmetic','Ceramic & Pottery':'cat-ceramic','Festival & Holiday':'cat-festival','Outdoor & Garden':'cat-outdoor','Automotive':'cat-auto','Smart Devices':'cat-smart','Stationery':'cat-stationery','Candles & Home Fragrance':'cat-candle','Clocks & Watches':'cat-clock','Trophies & Awards':'cat-trophy'};
+  return map[cat] || 'cat-bag';
+}
+
+function initSearch() {
+  // Build category filters
+  const cats = [...new Set(DATA.map(d => d.cat))];
+  const catCnMap = {};
+  DATA.forEach(d => { if (!catCnMap[d.cat]) catCnMap[d.cat] = d.catCn; });
+  const bar = document.getElementById('filterBar');
+  let html = '<span class="filter-tag active" onclick="filterCat('all',this)">全部 (' + DATA.length + ')</span>';
+  cats.forEach(c => html += '<span class="filter-tag" onclick="filterCat('' + c.replace(/'/g, "\'") + '',this)">' + (catCnMap[c] || c) + '</span>');
+  bar.innerHTML = html;
+
+  // Build city filters
+  buildCityFilters();
   doSearch();
 }
 
-// ========== City Filter ==========
 function buildCityFilters() {
-  const bar = document.getElementById('cityFilterBar');
-  
-  // Group cities by province
-  const provMap = {};
+  const citiesByProvince = {};
   DATA.forEach(d => {
-    if (!provMap[d.provCn]) provMap[d.provCn] = new Set();
-    provMap[d.provCn].add(d.cityCn);
+    if (!citiesByProvince[d.province]) citiesByProvince[d.province] = {};
+    if (!citiesByProvince[d.province][d.city]) citiesByProvince[d.province][d.city] = { cn: d.cityCn, provCn: d.provCn, count: 0 };
+    citiesByProvince[d.province][d.city].count++;
   });
 
-  // Sort provinces by city count
-  const provOrder = Object.keys(provMap).sort((a, b) => provMap[b].size - provMap[a].size);
-  // Default expanded provinces
-  const expanded = new Set(['广东', '浙江']);
-
+  const bar = document.getElementById('cityFilterBar');
   let html = '';
-  provOrder.forEach(prov => {
-    const cities = [...provMap[prov]].sort((a, b) => {
-      const ca = DATA.filter(d => d.cityCn === a).length;
-      const cb = DATA.filter(d => d.cityCn === b).length;
-      return cb - ca;
+  const sortedProvs = Object.keys(citiesByProvince).sort();
+  sortedProvs.forEach(prov => {
+    const firstCity = Object.values(citiesByProvince[prov])[0];
+    html += '<div class="city-province-group"><div class="city-province-label" onclick="toggleProvinceGroup(this)">' + firstCity.provCn + '</div><div class="city-province-tags">';
+    const sortedCities = Object.entries(citiesByProvince[prov]).sort((a, b) => b[1].count - a[1].count);
+    sortedCities.forEach(([city, info]) => {
+      html += '<span class="city-tag" onclick="filterCity('' + city.replace(/'/g, "\'") + '',this)">' + info.cn + '<span class="city-count">' + info.count + '</span></span>';
     });
-    const collapsed = expanded.has(prov) ? '' : ' collapsed';
-    html += `<div class="city-province-group${collapsed}">`;
-    html += `<div class="city-province-label" onclick="this.parentElement.classList.toggle('collapsed')">${prov}（${cities.length}城）</div>`;
-    html += `<div class="city-province-tags">`;
-    cities.forEach(city => {
-      const count = DATA.filter(d => d.cityCn === city).length;
-      const catCount = new Set(DATA.filter(d => d.cityCn === city).map(d => d.catCn)).size;
-      html += `<span class="city-tag" onclick="filterCity('${city}',this)" title="${catCount}个品类 · ${count}个产品">${city}<span class="city-count">${count}</span></span>`;
-    });
-    html += `</div></div>`;
+    html += '</div></div>';
   });
   bar.innerHTML = html;
+}
+
+function toggleProvinceGroup(el) { el.parentElement.classList.toggle('collapsed'); }
+
+function filterCat(cat, el) {
+  currentFilter = cat;
+  currentCity = null;
+  document.querySelectorAll('.filter-tag').forEach(t => t.classList.remove('active'));
+  document.querySelectorAll('.city-tag').forEach(t => t.classList.remove('active'));
+  el.classList.add('active');
+  document.getElementById('cityStatsPanel').classList.remove('show');
+  doSearch();
 }
 
 function filterCity(city, el) {
-  if (activeCity === city) {
-    // Toggle off
-    activeCity = 'all';
-    document.querySelectorAll('.city-tag').forEach(t => t.classList.remove('active'));
-    document.getElementById('cityStatsPanel').classList.remove('show');
-  } else {
-    activeCity = city;
-    document.querySelectorAll('.city-tag').forEach(t => t.classList.remove('active'));
-    el.classList.add('active');
-    // Show city stats panel
-    showCityStats(city);
-  }
+  currentCity = city;
+  document.querySelectorAll('.city-tag').forEach(t => t.classList.remove('active'));
+  el.classList.add('active');
+  if (currentFilter !== 'all') { currentFilter = 'all'; document.querySelectorAll('.filter-tag').forEach(t => t.classList.remove('active')); document.querySelector('.filter-tag').classList.add('active'); }
   doSearch();
+  // Show city stats
+  showCityStats(city);
 }
 
 function showCityStats(city) {
   const panel = document.getElementById('cityStatsPanel');
   const grid = document.getElementById('cityStatsGrid');
-  const cityData = DATA.filter(d => d.cityCn === city);
-  
-  // Group by category
-  const catMap = {};
-  cityData.forEach(d => {
-    if (!catMap[d.catCn]) catMap[d.catCn] = { cat: d.cat, products: [] };
-    catMap[d.catCn].products.push(d.product);
-  });
-
-  const maxCount = Math.max(...Object.values(catMap).map(v => v.products.length));
   const title = document.getElementById('cityStatsTitle');
-  title.textContent = `📊 ${city} — 品类分布（${Object.keys(catMap).length}个品类 · ${cityData.length}个产品）`;
-
+  const cityData = DATA.filter(d => d.city === city);
+  const cityInfo = CITY_COORDS[city];
+  title.textContent = (cityInfo ? cityInfo.cn : city) + ' 品类分布';
+  const catCounts = {};
+  cityData.forEach(d => { catCounts[d.cat] = (catCounts[d.cat] || 0) + 1; });
+  const maxCount = Math.max(...Object.values(catCounts));
   let html = '';
-  Object.entries(catMap).sort((a, b) => b[1].products.length - a[1].products.length).forEach(([catCn, info]) => {
-    const count = info.products.length;
-    const pct = Math.round(count / maxCount * 100);
-    const cls = CAT_CLASS[info.cat] || 'cat-bag';
-    html += `<div class="city-stat-item" onclick="filterCat('${info.cat}',document.querySelector('.filter-tag[onclick*=\"${info.cat}\"]'))">
-      <div style="flex:1">
-        <div class="city-stat-name">${catCn}</div>
-        <div class="city-stat-detail">${info.products.slice(0, 3).join('、')}${info.products.length > 3 ? '...' : ''}</div>
-        <div class="city-stat-bar"><div class="city-stat-bar-fill" style="width:${pct}%"></div></div>
-      </div>
-      <div class="city-stat-count">${count}</div>
-    </div>`;
+  Object.entries(catCounts).sort((a, b) => b[1] - a[1]).forEach(([cat, count]) => {
+    const catCn = cityData.find(d => d.cat === cat)?.catCn || cat;
+    html += '<div class="city-stat-item"><div><div class="city-stat-name">' + catCn + '</div><div style="font-size:.72rem;color:var(--text-muted)">' + cat + '</div></div><div class="city-stat-count">' + count + '</div></div>';
   });
   grid.innerHTML = html;
   panel.classList.add('show');
 }
 
-function buildCityComparison() {
-  // Build a city → category count map for comparison
-  const cityCats = {};
-  DATA.forEach(d => {
-    if (!cityCats[d.cityCn]) cityCats[d.cityCn] = new Set();
-    cityCats[d.cityCn].add(d.catCn);
-  });
-  return cityCats;
-}
-
 function doSearch() {
-  const q = document.getElementById('searchInput').value.trim().toLowerCase();
+  const query = document.getElementById('searchInput').value.toLowerCase().trim();
   let results = DATA;
-
-  // Category filter
-  if (activeFilter !== 'all') {
-    results = results.filter(d => d.cat === activeFilter);
-  }
-
-  // City filter
-  if (activeCity !== 'all') {
-    results = results.filter(d => d.cityCn === activeCity);
-  }
-
-  // Search
-  if (q) {
-    // Check aliases first
-    let aliasProducts = new Set();
-    Object.keys(ALIASES).forEach(key => {
-      if (key.toLowerCase().includes(q) || q.includes(key.toLowerCase())) {
-        ALIASES[key].forEach(p => aliasProducts.add(p));
-      }
-    });
-
-    results = results.filter(d => {
-      const text = `${d.product} ${d.cat} ${d.catCn} ${d.city} ${d.cityCn} ${d.province} ${d.provCn}`.toLowerCase();
-      return text.includes(q) || aliasProducts.has(d.product);
-    });
-  }
-
-  render(results);
+  if (currentFilter !== 'all') results = results.filter(d => d.cat === currentFilter);
+  if (currentCity) results = results.filter(d => d.city === currentCity);
+  if (query) results = results.filter(d => d.product.toLowerCase().includes(query) || d.cat.toLowerCase().includes(query) || d.catCn.includes(query) || d.cityCn.includes(query) || d.city.toLowerCase().includes(query));
+  renderResults(results, query);
 }
 
-function render(data) {
-  document.getElementById('resultsCount').textContent = `共找到 ${data.length} 条结果`;
-  document.getElementById('noResults').style.display = data.length ? 'none' : 'block';
+function renderResults(results, query) {
+  document.getElementById('resultsCount').textContent = '共 ' + results.length + ' 条结果';
+  const noRes = document.getElementById('noResults');
+  if (results.length === 0) { noRes.style.display = 'block'; document.getElementById('resultsGrid').innerHTML = ''; document.getElementById('listBody').innerHTML = ''; return; }
+  noRes.style.display = 'none';
 
-  renderCards(data);
-  renderList(data);
-}
-
-function highlightText(text, query) {
-  if (!query) return text;
-  const re = new RegExp(`(${query.replace(/[.*+?^${}()|[\]\\]/g,'\\$&')})`, 'gi');
-  return text.replace(re, '<span class="highlight">$1</span>');
-}
-
-function renderCards(data) {
+  // Card view
   const grid = document.getElementById('resultsGrid');
-  const q = document.getElementById('searchInput').value.trim().toLowerCase();
+  let ghtml = '';
+  results.forEach(d => {
+    const hl = query ? d.product.replace(new RegExp('(' + query.replace(/[.*+?^${}()|[\]\\]/g, '\\$&') + ')', 'gi'), '<span class="highlight">$1</span>') : d.product;
+    ghtml += '<div class="card"><span class="card-category ' + getCatClass(d.cat) + '">' + d.catCn + '</span><div class="card-products">' + hl + '</div><div class="card-city"><span class="city-icon">📍</span><span class="city-name">' + d.cityCn + '</span><span class="city-province">' + d.provCn + '</span></div></div>';
+  });
+  grid.innerHTML = ghtml;
 
-  grid.innerHTML = data.map((d, i) => {
-    const cls = CAT_CLASS[d.cat] || 'cat-bag';
-    const prod = highlightText(d.product, q);
-    return `<div class="card" style="animation-delay:${Math.min(i * 0.03, 0.5)}s">
-      <span class="card-category ${cls}">${d.catCn}</span>
-      <div class="card-products">${prod}</div>
-      <div class="card-city">
-        <span class="city-icon">📍</span>
-        <span class="city-name">${d.cityCn}</span>
-        <span class="city-province">${d.provCn}省</span>
-      </div>
-    </div>`;
-  }).join('');
-}
-
-function renderList(data) {
-  const body = document.getElementById('listBody');
-  const q = document.getElementById('searchInput').value.trim().toLowerCase();
-
-  body.innerHTML = data.map(d => {
-    const prod = highlightText(d.product, q);
-    return `<div class="list-row">
-      <span class="list-cat">${d.catCn}</span>
-      <span>${prod}</span>
-      <span class="list-city">${d.cityCn}</span>
-      <span>${d.provCn}</span>
-    </div>`;
-  }).join('');
+  // List view
+  const list = document.getElementById('listBody');
+  let lhtml = '';
+  results.forEach(d => {
+    lhtml += '<div class="list-row"><span class="list-cat">' + d.catCn + '</span><span>' + d.product + '</span><span class="list-city">' + d.cityCn + '</span><span>' + d.provCn + '</span></div>';
+  });
+  list.innerHTML = lhtml;
 }
 
 function setView(view, btn) {
@@ -1302,16 +1895,388 @@ function setView(view, btn) {
   document.getElementById('resultsList').style.display = view === 'list' ? 'flex' : 'none';
 }
 
-// Search on type
-document.getElementById('searchInput').addEventListener('input', () => doSearch());
-document.getElementById('searchInput').addEventListener('keydown', e => { if(e.key==='Enter') doSearch(); });
 
-// Back to top
-window.addEventListener('scroll', () => {
-  document.getElementById('backTop').classList.toggle('show', window.scrollY > 400);
+// ═══════════════════════════════════════════════════════════
+// MODULE 3: DISTANCE MATRIX
+// ═══════════════════════════════════════════════════════════
+var distState = { fromLat: null, fromLng: null, fromAddr: '', results: {}, currentTab: 'all' };
+var distBatchResults = [];
+
+function haversine(lat1, lng1, lat2, lng2) {
+  const R = 6371;
+  const dLat = (lat2 - lat1) * Math.PI / 180;
+  const dLng = (lng2 - lng1) * Math.PI / 180;
+  const a = Math.sin(dLat / 2) ** 2 + Math.cos(lat1 * Math.PI / 180) * Math.cos(lat2 * Math.PI / 180) * Math.sin(dLng / 2) ** 2;
+  return R * 2 * Math.atan2(Math.sqrt(a), Math.sqrt(1 - a));
+}
+
+function estimateDrive(km) {
+  // China road estimate: ~1.4x straight line, avg 80km/h
+  return { km: Math.round(km * 1.4 * 10) / 10, min: Math.round(km * 1.4 / 80 * 60) };
+}
+
+async function getOSRMDistance(fromLat, fromLng, toLat, toLng) {
+  try {
+    const url = 'https://router.project-osrm.org/route/v1/driving/' + fromLng + ',' + fromLat + ';' + toLng + ',' + toLat + '?overview=false';
+    const resp = await fetch(url, { signal: AbortSignal.timeout(6000) });
+    if (!resp.ok) return null;
+    const data = await resp.json();
+    if (data.code === 'Ok' && data.routes && data.routes.length > 0) {
+      return { km: data.routes[0].distance / 1000, min: data.routes[0].duration / 60 };
+    }
+  } catch (e) {}
+  return null;
+}
+
+async function distSearch() {
+  const input = document.getElementById('distCityInput').value.trim();
+  if (!input) { showDistAlert('请输入城市名称', 'error'); return; }
+  hideDistAlert();
+
+  // Try to match city
+  let match = null;
+  // Try English name
+  if (CITY_COORDS[input]) match = { city: input, ...CITY_COORDS[input] };
+  else {
+    // Try Chinese name
+    for (const [name, info] of Object.entries(CITY_COORDS)) {
+      if (input === info.cn || input.includes(info.cn) || info.cn.includes(input)) {
+        match = { city: name, ...info };
+        break;
+      }
+    }
+    // Try English partial match
+    if (!match) {
+      for (const [name, info] of Object.entries(CITY_COORDS)) {
+        if (name.toLowerCase().startsWith(input.toLowerCase()) || input.toLowerCase().startsWith(name.toLowerCase())) {
+          match = { city: name, ...info };
+          break;
+        }
+      }
+    }
+  }
+
+  if (!match) { showDistAlert('未找到匹配城市，请尝试英文名或中文名', 'error'); return; }
+
+  document.getElementById('distStatusBar').classList.remove('hidden');
+  document.getElementById('distStatusText').textContent = '匹配到: ' + (match.cn || match.city) + '，正在计算距离...';
+
+  await computeDistAll(match.lat, match.lng, (match.cn || match.city) + ' (' + match.city + ')');
+
+  document.getElementById('distStatusBar').classList.add('hidden');
+  document.getElementById('distResetBtn').style.display = 'inline-flex';
+}
+
+async function distCoordCalc() {
+  const lat = parseFloat(document.getElementById('distLatInput').value);
+  const lng = parseFloat(document.getElementById('distLngInput').value);
+  if (isNaN(lat) || isNaN(lng)) { showDistAlert('请输入有效的经纬度', 'error'); return; }
+  document.getElementById('distStatusBar').classList.remove('hidden');
+  document.getElementById('distStatusText').textContent = '使用手工坐标计算...';
+  await computeDistAll(lat, lng, lat.toFixed(4) + ', ' + lng.toFixed(4) + ' (手动坐标)');
+  document.getElementById('distStatusBar').classList.add('hidden');
+}
+
+function distQuick(city) {
+  document.getElementById('distCityInput').value = city;
+  distSearch();
+}
+
+async function computeDistAll(lat, lng, addrDisplay) {
+  distState.fromLat = lat;
+  distState.fromLng = lng;
+  distState.fromAddr = addrDisplay;
+  distState.results = {};
+
+  document.getElementById('distLatInput').value = lat.toFixed(6);
+  document.getElementById('distLngInput').value = lng.toFixed(6);
+
+  // Straight-line distances
+  CHINA_PORTS.forEach(p => {
+    distState.results[p.id] = { straight: haversine(lat, lng, p.lat, p.lng) };
+  });
+
+  // Try OSRM for driving distances
+  let osrmOK = false;
+  try {
+    const promises = CHINA_PORTS.map(p => getOSRMDistance(lat, lng, p.lat, p.lng).then(r => ({ id: p.id, osrm: r })).catch(() => ({ id: p.id, osrm: null })));
+    const results = await Promise.all(promises);
+    results.forEach(r => {
+      if (r.osrm) {
+        osrmOK = true;
+        distState.results[r.id].drive = r.osrm.km;
+        distState.results[r.id].durationMin = r.osrm.min;
+        distState.results[r.id].estimated = false;
+      } else {
+        const est = estimateDrive(distState.results[r.id].straight);
+        distState.results[r.id].drive = est.km;
+        distState.results[r.id].durationMin = est.min;
+        distState.results[r.id].estimated = true;
+      }
+    });
+  } catch (e) {
+    CHINA_PORTS.forEach(p => {
+      const est = estimateDrive(distState.results[p.id].straight);
+      distState.results[p.id].drive = est.km;
+      distState.results[p.id].durationMin = est.min;
+      distState.results[p.id].estimated = true;
+    });
+  }
+
+  if (!osrmOK) {
+    showDistAlert('OSRM 不可用，驾车距离按直线 ×1.4 估算', 'warning');
+  }
+
+  // Show UI
+  document.getElementById('distTabRow').style.display = 'flex';
+  document.getElementById('distToolRow').style.display = 'flex';
+  document.getElementById('distResolvedAddr').textContent = addrDisplay;
+  document.getElementById('distFooter').style.display = 'block';
+  distSetTab('all');
+  distRenderCards();
+}
+
+function distSetTab(tab) {
+  distState.currentTab = tab;
+  document.querySelectorAll('.dist-tab').forEach(t => t.classList.toggle('active', t.dataset.tab === tab));
+  distRenderCards();
+}
+
+function distRenderCards() {
+  const sort = document.getElementById('distSortSel')?.value || 'default';
+  let ports = CHINA_PORTS.slice();
+  if (distState.currentTab !== 'all') ports = ports.filter(p => p.type === distState.currentTab);
+
+  if (sort === 'drive_asc') ports.sort((a, b) => (distState.results[a.id]?.drive || 99999) - (distState.results[b.id]?.drive || 99999));
+  else if (sort === 'straight_asc') ports.sort((a, b) => (distState.results[a.id]?.straight || 99999) - (distState.results[b.id]?.straight || 99999));
+
+  const grid = document.getElementById('distCardGrid');
+  let html = '';
+  ports.forEach(p => {
+    const r = distState.results[p.id] || {};
+    const straightKm = r.straight ? r.straight.toFixed(1) : '—';
+    const driveKm = r.drive ? r.drive.toFixed(1) : '—';
+    const driveMin = r.durationMin ? Math.round(r.durationMin) : '—';
+    const est = r.estimated;
+    const icon = p.type === 'airport' ? '✈️' : '🚢';
+    const iconClass = p.type === 'airport' ? 'airport' : 'seaport';
+    const badgeClass = p.type === 'airport' ? 'airport' : 'seaport';
+    const typeLabel = p.type === 'airport' ? '空港' : '海港';
+    const mapsUrl = 'https://www.google.com/maps/dir/' + distState.fromLat + ',' + distState.fromLng + '/' + p.lat + ',' + p.lng;
+
+    html += '<div class="dist-card"><div class="dist-card-head"><div class="dist-card-icon ' + iconClass + '">' + icon + '</div><div><div class="dist-card-name">' + p.cn + '</div><div class="dist-card-code">' + p.name + ' <span class="dist-badge ' + badgeClass + '">' + typeLabel + '</span></div></div></div>' +
+      '<div class="dist-row"><span class="dist-label">驾车距离</span><span class="dist-value ' + (est ? 'estimate' : 'driving') + '">' + driveKm + ' km' + (est ? ' *' : '') + '</span></div>' +
+      '<div class="dist-row"><span class="dist-label">驾车时间</span><span class="dist-value ' + (est ? 'estimate' : 'driving') + '">' + driveMin + ' min</span></div>' +
+      '<div class="dist-row"><span class="dist-label">直线距离</span><span class="dist-value straight">' + straightKm + ' km</span></div>' +
+      '<div class="dist-card-action"><a class="dist-maps-link" href="' + mapsUrl + '" target="_blank">🗺️ 查看路线</a></div></div>';
+  });
+  grid.innerHTML = html;
+}
+
+function distReset() {
+  distState = { fromLat: null, fromLng: null, fromAddr: '', results: {}, currentTab: 'all' };
+  document.getElementById('distCityInput').value = '';
+  document.getElementById('distLatInput').value = '';
+  document.getElementById('distLngInput').value = '';
+  document.getElementById('distCardGrid').innerHTML = '';
+  document.getElementById('distTabRow').style.display = 'none';
+  document.getElementById('distToolRow').style.display = 'none';
+  document.getElementById('distFooter').style.display = 'none';
+  document.getElementById('distResetBtn').style.display = 'none';
+  hideDistAlert();
+}
+
+function showDistAlert(msg, type) {
+  const a = document.getElementById('distAlert');
+  a.className = 'alert alert-' + type;
+  a.textContent = msg;
+  a.classList.remove('hidden');
+}
+function hideDistAlert() { document.getElementById('distAlert').classList.add('hidden'); }
+
+// ── Dist Batch ──
+function handleDistBatchFile(event) {
+  const file = event.target.files[0];
+  if (!file) return;
+  document.getElementById('distBatchFileName').textContent = file.name;
+  const reader = new FileReader();
+  reader.onload = function(e) {
+    try {
+      const wb = XLSX.read(e.target.result, { type: 'array' });
+      const ws = wb.Sheets[wb.SheetNames[0]];
+      const rows = XLSX.utils.sheet_to_json(ws, { header: 1 });
+      processDistBatch(rows);
+    } catch(err) { showDistAlert('Excel 解析失败', 'error'); }
+  };
+  reader.readAsArrayBuffer(file);
+}
+
+async function processDistBatch(rows) {
+  if (rows.length < 2) { showDistAlert('Excel 无数据行', 'error'); return; }
+  distBatchResults = [];
+  const prog = document.getElementById('distBatchProgress');
+  prog.classList.add('show');
+
+  for (let i = 1; i < rows.length; i++) {
+    const row = rows[i];
+    if (!row || row.length === 0) continue;
+    const supplier = String(row[0] || '').trim();
+    const address = String(row[1] || '').trim();
+    const category = String(row[2] || '').trim();
+
+    // Match city
+    let match = null;
+    if (address) match = parseAddressToCity(address);
+    if (!match && category) {
+      const catResults = matchCategoryToCity(category);
+      if (catResults.length > 0) match = catResults[0];
+    }
+    // Also try supplier name for city hints
+    if (!match && supplier) match = parseAddressToCity(supplier);
+
+    const result = {
+      supplier, address, category,
+      city: match ? match.city : '未匹配',
+      cityCn: match ? (match.cn || match.cityCn || match.city) : '-',
+      lat: match ? match.lat : null,
+      lng: match ? match.lng : null,
+      matched: match ? (match.cn || match.city) : '-',
+      distances: {},
+      status: match ? 'ok' : 'no_match'
+    };
+
+    if (match) {
+      // Calculate distances
+      CHINA_PORTS.forEach(p => {
+        result.distances[p.id] = {
+          straight: haversine(match.lat, match.lng, p.lat, p.lng),
+          drive: estimateDrive(haversine(match.lat, match.lng, p.lat, p.lng)).km,
+          estimated: true
+        };
+      });
+    }
+
+    distBatchResults.push(result);
+    const pct = Math.round((i / (rows.length - 1)) * 100);
+    document.getElementById('distBatchProgressFill').style.width = pct + '%';
+    document.getElementById('distBatchProgressText').textContent = i + '/' + (rows.length - 1) + ' 已处理';
+  }
+
+  renderDistBatchTable();
+  document.getElementById('distBatchActions').classList.add('show');
+  document.getElementById('distBatchStats').classList.add('show');
+  const okCount = distBatchResults.filter(r => r.status === 'ok').length;
+  document.getElementById('distBatchStats').textContent = '匹配成功 ' + okCount + '/' + distBatchResults.length + '，未匹配 ' + (distBatchResults.length - okCount);
+}
+
+async function processDistBatchFromResults() {
+  // Called from AI batch transfer
+  const prog = document.getElementById('distBatchProgress');
+  prog.classList.add('show');
+
+  for (let i = 0; i < distBatchResults.length; i++) {
+    const r = distBatchResults[i];
+    if (r.lat) {
+      CHINA_PORTS.forEach(p => {
+        r.distances[p.id] = {
+          straight: haversine(r.lat, r.lng, p.lat, p.lng),
+          drive: estimateDrive(haversine(r.lat, r.lng, p.lat, p.lng)).km,
+          estimated: true
+        };
+      });
+    }
+    const pct = Math.round(((i + 1) / distBatchResults.length) * 100);
+    document.getElementById('distBatchProgressFill').style.width = pct + '%';
+    document.getElementById('distBatchProgressText').textContent = (i + 1) + '/' + distBatchResults.length + ' 已计算';
+  }
+
+  renderDistBatchTable();
+  document.getElementById('distBatchActions').classList.add('show');
+  document.getElementById('distBatchStats').classList.add('show');
+  const okCount = distBatchResults.filter(r => r.status === 'ok').length;
+  document.getElementById('distBatchStats').textContent = '匹配成功 ' + okCount + '/' + distBatchResults.length;
+}
+
+function renderDistBatchTable() {
+  const thead = document.getElementById('distBatchTHead');
+  const tbody = document.getElementById('distBatchTBody');
+  let thtml = '<tr><th>#</th><th>供应商</th><th>匹配城市</th><th>状态</th>';
+  CHINA_PORTS.forEach(p => thtml += '<th>' + p.code + '<br><span style="font-weight:400;font-size:.68rem">' + (p.type === 'airport' ? '✈️' : '🚢') + '</span></th>');
+  thtml += '</tr>';
+  thead.innerHTML = thtml;
+
+  let bhtml = '';
+  distBatchResults.forEach((r, i) => {
+    const statusClass = r.status === 'ok' ? 'dist-status-ok' : 'dist-status-err';
+    bhtml += '<tr><td>' + (i + 1) + '</td><td>' + escHTML(r.supplier) + '</td><td>' + escHTML(r.cityCn || r.matched || '-') + '</td><td class="' + statusClass + '">' + (r.status === 'ok' ? '✓' : '✗') + '</td>';
+    CHINA_PORTS.forEach(p => {
+      const d = r.distances[p.id];
+      bhtml += '<td style="text-align:right">' + (d ? d.drive.toFixed(0) + 'km' : '-') + '</td>';
+    });
+    bhtml += '</tr>';
+  });
+  tbody.innerHTML = bhtml;
+  document.getElementById('distBatchTableWrap').classList.add('show');
+}
+
+function exportDistBatch() {
+  const data = [['#', '供应商', '地址', '品类', '匹配城市', '纬度', '经度', '状态']];
+  CHINA_PORTS.forEach(p => data[0].push(p.code + ' 驾车km'));
+  CHINA_PORTS.forEach(p => data[0].push(p.code + ' 直线km'));
+
+  distBatchResults.forEach((r, i) => {
+    const row = [i + 1, r.supplier, r.address, r.category, r.cityCn || r.matched || '', r.lat || '', r.lng || '', r.status === 'ok' ? '已匹配' : '未匹配'];
+    CHINA_PORTS.forEach(p => row.push(r.distances[p.id] ? r.distances[p.id].drive.toFixed(1) : ''));
+    CHINA_PORTS.forEach(p => row.push(r.distances[p.id] ? r.distances[p.id].straight.toFixed(1) : ''));
+    data.push(row);
+  });
+
+  const wb = XLSX.utils.book_new();
+  const ws = XLSX.utils.aoa_to_sheet(data);
+  XLSX.utils.book_append_sheet(wb, ws, '距离计算结果');
+  XLSX.writeFile(wb, '陆运距离结果.xlsx');
+}
+
+function clearDistBatch() {
+  distBatchResults = [];
+  document.getElementById('distBatchTableWrap').classList.remove('show');
+  document.getElementById('distBatchActions').classList.remove('show');
+  document.getElementById('distBatchStats').classList.remove('show');
+  document.getElementById('distBatchProgress').classList.remove('show');
+  document.getElementById('distBatchFileName').textContent = '';
+  document.getElementById('distBatchFile').value = '';
+}
+
+function downloadDistTemplate() {
+  const wb = XLSX.utils.book_new();
+  const data = [['供应商名称', '注册地址', '品类/产品关键词'], ['示例：深圳XX公司', '广东省深圳市南山区科技路1号', 'USB / 电子产品']];
+  const ws = XLSX.utils.aoa_to_sheet(data);
+  ws['!cols'] = [{ wch: 25 }, { wch: 40 }, { wch: 25 }];
+  XLSX.utils.book_append_sheet(wb, ws, '供应商数据');
+  XLSX.writeFile(wb, '距离计算模板.xlsx');
+}
+
+
+// ═══════════════════════════════════════════════════════════
+// INIT
+// ═══════════════════════════════════════════════════════════
+document.addEventListener('DOMContentLoaded', function() {
+  initSearch();
+
+  // Back to top
+  window.addEventListener('scroll', function() {
+    document.getElementById('backTop').classList.toggle('show', window.scrollY > 400);
+  });
+
+  // Enter key for search
+  document.getElementById('searchInput').addEventListener('keydown', function(e) { if (e.key === 'Enter') doSearch(); });
+  document.getElementById('distCityInput').addEventListener('keydown', function(e) { if (e.key === 'Enter') distSearch(); });
+  document.getElementById('aiCategory').addEventListener('keydown', function(e) { if (e.key === 'Enter') aiMatch(); });
+  document.getElementById('aiAddress').addEventListener('keydown', function(e) { if (e.key === 'Enter') aiMatch(); });
+
+  // Close modal on overlay click
+  document.getElementById('settingsModal').addEventListener('click', function(e) { if (e.target === this) this.classList.remove('show'); });
 });
-
-init();
 </script>
 </body>
 </html>
